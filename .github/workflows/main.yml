@@ -1,0 +1,73 @@
+name: Daily HKEX Portfolio Update & Deploy
+
+on:
+  schedule:
+    # Every weekday at 09:00 UTC = 17:00 HKT (after HKEX 16:08 close)
+    - cron: "0 9 * * 1-5"
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "data/portfolio.json"
+      - "public/index.html"
+      - "public/styles.css"
+      - "public/app.js"
+      - "scripts/update_daily.py"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  update-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Fetch live HKEX prices, daily news & generate AI/Quant analysis
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python3 scripts/update_daily.py
+
+      - name: Commit updated daily snapshot to repo
+        run: |
+          git config user.name "Carl Portfolio Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add public/data/
+          git diff --staged --quiet || git commit -m "chore: daily HKEX portfolio & news update ($(TZ=Asia/Hong_Kong date +%Y-%m-%d))"
+          git push
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static dashboard artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "public"
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
