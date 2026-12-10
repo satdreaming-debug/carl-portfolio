@@ -2,18 +2,18 @@
   "schemaVersion": "1.0",
   "meta": {
     "reportDate": "2026-12-10",
-    "updatedAt": "2026-12-10 16:08 HKT",
-    "liveQuotesFetched": 13,
-    "liveNewsFetched": 13,
-    "aiAnalyzedStocks": 13,
-    "mode": "curated_live"
+    "updatedAt": "2026-12-10 18:53 HKT",
+    "liveQuotesFetched": 0,
+    "liveNewsFetched": 11,
+    "aiAnalyzedStocks": 0,
+    "mode": "online"
   },
   "summary": {
     "portfolioName": "Carl",
     "currency": "HKD",
     "reportDate": "2026-12-10",
-    "updatedAt": "2026-12-10 16:08 HKT",
-    "analysisEngine": "AI 深度研究報告 + 自動在線更新引擎",
+    "updatedAt": "2026-12-10 18:53 HKT",
+    "analysisEngine": "量化多因子評估模型（填入 GEMINI_API_KEY 可啟用深度 AI）",
     "stockCount": 13,
     "lotCount": 16,
     "totalCost": 1223485,
@@ -111,7 +111,7 @@
         "detail": "中國石油股份(-48.2%)、阿里巴巴－Ｗ(-63.4%)、京東健康(-73.6%)、賽力斯(-80.1%) 合計市值佔比約 5.6%，對總組合拖累有限，但宜趁反彈作紀律檢討。"
       }
     ],
-    "cioBrief": "截至 2026-12-10 16:08 HKT，Carl 投資組合總市值 HK$1,495,448，總帳面盈利 HK$+271,963（+22.23%），今日組合變動 HK$+12（+0.001%）。組合核心由高息銀行股（金融佔比 70.8%）及公用事業支撐，估算全年現金股息約 HK$62,467（現價股息率 4.18%，成本股息率 5.11%）。今日領漲個股為京東健康（+4.33%），受壓較大為中國石油股份（-2.96%）。"
+    "cioBrief": "截至 2026-12-10 18:53 HKT，Carl 投資組合總市值 HK$1,495,448，總帳面盈利 HK$+271,963（+22.23%），今日組合變動 HK$+12（+0.001%）。組合核心由高息銀行股（金融佔比 70.8%）及公用事業支撐，估算全年現金股息約 HK$62,467（現價股息率 4.18%，成本股息率 5.11%）。今日領漲個股為京東健康（+4.33%），受壓較大為中國石油股份（-2.96%）。"
   },
   "stocks": [
     {
@@ -126,23 +126,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        121.8,
-        122.5,
-        123.1,
-        122.9,
-        124.0,
-        124.8,
-        125.2,
-        124.7,
-        125.9,
-        126.3,
-        126.8,
-        127.1,
-        126.9,
-        127.5,
-        127.9
-      ],
+      "sparkline": [],
       "pe": 13.57,
       "pb": 1.59,
       "exDivDate": "2026/11/05",
@@ -174,56 +158,70 @@
       "weightPct": 37.63,
       "news": [
         {
-          "title": "匯豐控股第三季列賬除稅前利潤96億美元按年增32%，首三季年化RoTE達18%",
-          "source": "經濟日報 / MoneyHero",
-          "publishedAt": "2026-12-10 11:20",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00005",
-          "sentiment": "positive",
-          "impact": "盈利增速遠超市場預期，18% 有形股本回報率有力支撐高估值與持續派息。"
-        },
-        {
-          "title": "匯豐第三次中期息每股0.10美元將於12月17日派發，維持50%目標派息率",
-          "source": "經濟通 ETNet",
-          "publishedAt": "2026-12-09 17:45",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00005",
-          "sentiment": "positive",
-          "impact": "穩定季度現金流即將到帳，高派息政策令匯控續成港股收息核心標的。"
-        },
-        {
-          "title": "行政總裁艾橋智推進在港穩定幣及深化AI應用，大行同時關注香港商廈信貸撥備",
-          "source": "Now 財經 / 星島頭條",
-          "publishedAt": "2026-12-08 15:10",
-          "link": "https://finance.now.com/stock/index.php?s=00005",
+          "title": "匯豐控股 | 0005.HK 股價走勢與即時報價",
+          "source": "BigGo 財經",
+          "publishedAt": "2026-12-08 10:46",
+          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE10RHkyQUlfUmxzaU5teG1rYjBhV1QyaTltdDIwX1hHV0c5QU5wSUZXN25nbTJvbUl0WUFmT3A3RUcteERCUUJWS05PWHlCWEVFQnFoMg?oc=5",
           "sentiment": "neutral",
-          "impact": "數碼轉型提升長線效率，但需持續監察本地商業房地產撥備節奏。"
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "聯想匯豐七四購Ａ(@EC) (18377.HK)",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-07 16:00",
+          "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1TV2F1ZTR2R3NfdGRMTm9zWGxlMC01WGZhVk51LTRiWTZUQTZ5Nk83aFUyVm02bWRKY2p4X2pPa2owdGFrNm9hQUMweWtLZkxlLUpUSHBvTDdBWERyejAwR2M4Tmw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "HSBC Portfolios World Sel 3 AMFLXHSGD (0P0001H6MI.SI) 公司概況及事件",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-07 16:00",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9HY2U1ZW9hUXJJV2JXRzZXQXlkdVpqT0FIbXVLdG85QzBWLTVfWWVVXzNuM2YzaHZZVDJvcjh6b2sxbEpHZGdFR0NqZzlodWNVbFM3UjFXbWJGQUNTTlBsT0YzYV85N3pL?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "HSBC GIF Global IG Sec Credit Bd ZM1HJPY (0P0001D3FP.T) 持股",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-07 16:00",
+          "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ZSk5qa3R1WDNsQkRHdFRGMHpFanRrN1Q1OHBoYUYzQkNsTENHeFNGNFQwTEJQNmNsR0cyY0UtTUF1UDRLUmlKaTh3RmJqWGNTQmsyM1liaEcyX3BJNXdZczJNemdZT1E4?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "(O5K9H.NX) 的分析師見解、目標價與建議",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 12:22",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0zeUxIZk0wZzFwWHpVYUQtcl9jX3dNRE9iUFlRT3FUbFNkVXdGUGs5TU1qWUhKb0JJc1BLN3hCYkhYZVdGQVByblE3VDhxcWxfbDVDY2pfdzFHbnpmLXRFdTVDbEYtOVNlWUE2NXBR?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
+        "engine": "量化多因子評估模型",
         "rating": "核心持有・適度鎖利",
         "ratingCode": "core_hold",
-        "score": 84,
-        "riskLevel": "中",
-        "sentiment": "positive",
-        "headlineVerdict": "盈利與RoTE極為強勁，惟佔組合近38%，宜續抱收息並適度防範單一集中風險。",
-        "fundamentals": "匯控2026年首三季表現亮麗，第三季列賬除稅前利潤達96億美元（按年升32%），上半年更錄得195億美元（+23%），首三季年化RoTE高達18.0%。在行政總裁艾橋智領導下，資本配置效率顯著改善，並積極拓展財富管理、AI營運及香港穩定幣等新引擎。",
-        "valuation": "現價HK$127.90對應市盈率13.57倍、市帳率1.59倍，處於近年偏高水平，反映市場已充分定價其高RoTE及回購效益。按你入市成本HK$60.00計算，成本股息率（YoC）高達約8.6%，長線收息護城河極深。",
-        "newsImpact": "今日股價穩升0.31%，市場焦點落於12月17日派發的第三次中期息（0.10美元）及強勁季績延續性。大行報告雖維持偏正面展望，但同步提示留意香港商業地產信貸成本，短線或限制單邊急升空間。",
-        "positionStrategy": "你持有4,400股（平均成本HK$60），現市值HK$562,760，帳面大賺+HK$298,760（+113.2%），單一持股佔總組合達37.6%，是整個投資組合最核心的盈利來源。建議保留絕大部分倉位作長期收息壓艙石，切忌高位追買；若股價進一步衝上HK$135以上，可考慮分批減持400–800股鎖定利潤，把資金分散至非金融板塊以降低集中度風險。",
+        "score": 66,
+        "riskLevel": "中高",
+        "sentiment": "neutral",
+        "headlineVerdict": "估值 13.57x PE / 1.59x PB，現價股息率約 4.0%，建議「核心持有・適度鎖利」。",
+        "fundamentals": "匯豐控股屬國際銀行板塊，現價 HK$127.900（今日 +0.31%）。目前持有 4,400 股，市值 HK$562,760，佔投資組合 37.6%。",
+        "valuation": "現時市盈率 13.57 倍（行業基準約 11.5 倍）、市帳率 1.59 倍（行業基準約 1.25 倍）。估算全年派息約 HK$22,660，現價股息率 4.03%，按你入市成本計算的股息率（YoC）達 8.58%。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向中性。",
+        "positionStrategy": "此股佔總組合高達 37.6%，帳面已錄得 +113.2% 豐厚盈利（成本股息率約 8.6%）。建議作為核心收息壓艙石繼續持有，但避免再追高加倉，若升勢過急可分階段沽出 10%–15% 鎖定利潤並分散單一持股風險。",
         "catalysts": [
-          "首三季RoTE達18%且維持50%派息比率，股份回購持續增厚每股盈利",
-          "亞洲財富管理及跨境資金流入帶動非利息收入增長",
-          "12月17日現金股息派發在即，長線機構配置需求穩固"
+          "估值處於 13.6x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "單一持股佔總組合37.6%，集中度偏高",
-          "全球減息週期深化可能逐步壓縮淨息差（NIM）",
-          "香港及內地商業房地產信貸撥備波動風險"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "單一持倉佔比 37.6%，需留意倉位集中風險"
         ],
         "keyLevels": {
-          "support": "HK$120.00",
-          "resistance": "HK$134.00",
-          "targetConsensus": "HK$135.00"
+          "support": "HK$118.95",
+          "resistance": "HK$138.13",
+          "targetConsensus": "HK$143.25"
         }
       }
     },
@@ -239,23 +237,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        5.42,
-        5.45,
-        5.48,
-        5.5,
-        5.49,
-        5.53,
-        5.56,
-        5.58,
-        5.6,
-        5.59,
-        5.62,
-        5.64,
-        5.66,
-        5.675,
-        5.72
-      ],
+      "sparkline": [],
       "pe": 6.94,
       "pb": 0.61,
       "exDivDate": "2026/12/02",
@@ -307,56 +289,70 @@
       "weightPct": 16.06,
       "news": [
         {
-          "title": "中國銀行2026年中期純利1,153.25億人幣按年增6.9%，增幅冠絕五大國有行",
-          "source": "星島頭條 / StockFisher",
-          "publishedAt": "2026-12-10 09:40",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=03988",
+          "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+          "source": "香港01",
+          "publishedAt": "2026-12-07 16:52",
+          "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
           "sentiment": "positive",
-          "impact": "盈利與淨利息收入（+10.2%）雙雙領跑同業，基本面具強大防守力。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         },
         {
-          "title": "中行中期息每股派0.119元人幣按年增8.8%，H股貨幣選擇期延至2027年1月上旬",
-          "source": "富途資訊",
-          "publishedAt": "2026-12-09 14:30",
-          "link": "https://www.futunn.com/hk/stock/03988-HK",
-          "sentiment": "positive",
-          "impact": "股息穩步上調兼已於12月2日除淨，填權走勢理想。"
+          "title": "中國銀行(03988.HK)完成發行390億元固定利率債券",
+          "source": "TradingView",
+          "publishedAt": "2026-12-08 18:03",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE41eGpjVHdyWWNHa2s5cW9EVV95RG1fUC1hSlJEVDRIZnQ1dFVFcmhhZXAwZ1dSQXlMN3RlYXNETHhjWDV0UVY4ZThMM05udmVBQlZ3VUc3MlV3X0tjRmZua1BnQnhpQ1VJaGc?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "中行持續擴大跨境金融、貿易融資及綠色信貸佈局，不良貸款率維持微降趨勢",
-          "source": "香港經濟日報",
-          "publishedAt": "2026-12-07 16:20",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=03988",
-          "sentiment": "positive",
-          "impact": "海外及外匯業務優勢獨具，有效對沖內地單一市場息差波動。"
+          "title": "拆股日曆:",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-04 02:45",
+          "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMl8yakxnZThGS3hzSVJmQ2dIWFd4T2lxUnR2RXljNXRQNC1Wb2VsWVRTR2dGNFlTaDZpaS1HTERpMGl5cGlDaHY4WXRpZWZXVmFmV1hSUG5ERFkwejF4X2ZMSVV6N3Z0T0dmaWVvSnNsaWJaeXdPN21BcHZ0aVNzaG9FT2RKQmxqemg1SWVBLVVvR2c?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "中國銀行(03988.HK)：2029年到期30億票據將於2026年12月11日上市生效",
+          "source": "TradingView",
+          "publishedAt": "2026-12-10 18:21",
+          "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54NzFQVHpaRXJqLUVoMTFnQkpvV01lQVIyZWFkeUFPRmZpeWhzNUxMeVlkOGdKd000MWxianhkcVN5ME9JaW00NE9fWUU2TTEzZDFSbXAzMnlZdE9sa2FHN0MtaEVMSGxnN3c?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "字節巴西數據中心融資生變 銀行團擬暫緩該項目貸款",
+          "source": "台視全球資訊網",
+          "publishedAt": "2026-12-04 12:35",
+          "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa1VCNnNNTlI5MkprX1BuaVFwWTJ6VWdVMmltWXdzaE9wVFJ1QlluRll3NjBmdm9mbmc2a0xVUHc3MFJ2Y3R3M041TTVDclk3OU9kSWx3TkJfWEhyb0pDZ3ZVMU1OanU2eWlaQWdDY2ZlNjVaTGczY1pwU1lZZUZPc1B0QUVMQ0I2Q3Uxbl9yMkttQQ?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "核心持有",
-        "ratingCode": "core_hold",
-        "score": 85,
-        "riskLevel": "中低",
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 74,
+        "riskLevel": "中",
         "sentiment": "positive",
-        "headlineVerdict": "五大行盈利增長最強且股息增幅亮眼，三批建倉全線錄得正回報，續作穩健收息主力。",
-        "fundamentals": "中行2026年上半年純利1,153.25億元人民幣，按年增長6.9%跑贏四大行同業，利息淨收入升10.2%至2,367億元，不良貸款率穩中微降。憑藉最高的海外資產及跨境結算佔比，中行在全球利率結構變化中展現優異韌性。",
-        "valuation": "現價HK$5.72對應市盈率僅6.94倍、市帳率0.61倍，仍處深度折讓估值區間。中期息每股0.119元人民幣（按年升8.8%），維持三成以上穩定派息率，按你綜合平均成本HK$4.483計算，成本股息率接近6.0%。",
-        "newsImpact": "今日逆市走強+0.79%，顯示12月2日除淨後填權動能充足，市場對中行中期業績與派息增長給予明確正面定價。",
-        "positionStrategy": "你分三批共持有42,000股（HK$3.95 / 5.04 / 5.47），平均成本HK$4.483，總市值HK$240,240（佔組合16.1%），全部三批皆已獲利，合共帳面盈利+HK$51,940（+27.6%）。由於你同時重倉工行與建行（三大內銀合佔33.2%），建議目前「只守不加」，安穩收取1月派發的中期股息；若未來要釋放現金，可優先考慮獲利了結成本最高的第三批（HK$5.47）。",
+        "headlineVerdict": "估值 6.94x PE / 0.61x PB，現價股息率約 4.6%，建議「逢低吸納」。",
+        "fundamentals": "中國銀行屬內銀金融板塊，現價 HK$5.720（今日 +0.79%）。目前持有 42,000 股，市值 HK$240,240，佔投資組合 16.1%。",
+        "valuation": "現時市盈率 6.94 倍（行業基準約 6.5 倍）、市帳率 0.61 倍（行業基準約 0.60 倍）。估算全年派息約 HK$11,130，現價股息率 4.63%，按你入市成本計算的股息率（YoC）達 5.91%。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價高於平均成本 HK$4.483（帳面 +27.6%），具備良好安全邊際與約 5.9% 成本股息率。建議續抱收息，利用除息後回調再評估是否微調倉位。",
         "catalysts": [
-          "中期純利+6.9%及派息+8.8%，領先國有大行",
-          "除淨後迅速展現填權走勢，南向險資配置需求穩健",
-          "PB 0.61倍具中長線估值修復空間"
+          "估值處於 6.9x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "組合內銀三股合計佔比達33.2%，同質性偏高",
-          "內地LPR下調及信貸需求節奏對息差的邊際影響",
-          "人民幣匯率波動影響港幣折算股息"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "單一持倉佔比 16.1%，需留意倉位集中風險"
         ],
         "keyLevels": {
-          "support": "HK$5.40",
-          "resistance": "HK$6.05",
-          "targetConsensus": "HK$6.20"
+          "support": "HK$5.32",
+          "resistance": "HK$6.18",
+          "targetConsensus": "HK$6.41"
         }
       }
     },
@@ -372,23 +368,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        7.22,
-        7.26,
-        7.3,
-        7.28,
-        7.34,
-        7.38,
-        7.41,
-        7.44,
-        7.46,
-        7.48,
-        7.5,
-        7.52,
-        7.51,
-        7.51,
-        7.505
-      ],
+      "sparkline": [],
       "pe": 6.74,
       "pb": 0.62,
       "exDivDate": "2026/10/09",
@@ -430,56 +410,70 @@
       "weightPct": 10.54,
       "news": [
         {
-          "title": "工商銀行2026年中期純利1,736.82億人幣按年增3.32%，利息淨收入升8.82%",
-          "source": "星島頭條 / 老虎證券",
-          "publishedAt": "2026-12-10 10:05",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=01398",
-          "sentiment": "positive",
-          "impact": "宇宙行盈利底盤極度穩固，淨利息收入增長展現強大定價能力。"
-        },
-        {
-          "title": "工行中期息每股0.1511元人幣（約0.1773港元）已於11月25日派發，派息比率約31%",
-          "source": "信報 HKEJ / 經濟通",
-          "publishedAt": "2026-12-08 16:30",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=01398",
-          "sentiment": "positive",
-          "impact": "半年一次穩定現金分紅已落袋，增強長線收息吸引力。"
-        },
-        {
-          "title": "工銀亞洲深化香港大宗商品貿易、供應鏈金融及綠色轉型服務佈局",
-          "source": "致富證券資訊",
-          "publishedAt": "2026-12-06 11:15",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=01398",
+          "title": "65名​​​​​​​行員收受地政士回扣 金管會重罰15家銀行共3800萬元",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-10 17:26",
+          "link": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxOSGJIdFYxd0g5THBENDk3Z1hfSGZsSnNYTVpvd1ptT1RPaFdnV2NUaElEbHZZdkZpelQxaEh0OVVpWTZaUy1nX1NXY3Y3eU1mRkZMWUtJYUsyX0hrekNwRlktLVNYdHhkTkFPSWNsWlpaU2MyTnhiYVRDMFp2czBvaWRnZkdqSzVLSVU3V01aUncwcThZQzBlVXRNdTd5VUhVSnNudExYMkI5TzRXUjZ5WGFJd214MGR5UFBLUld4SFk5Nm9NWF9YLVZHQkRLckt1MTl0djJYRnk2bjBwaVIzT3NyYnRJMmc2SG1BQVF0T1ByV3dRRTBtZXp5UWhWODI2X1g0b19MQWNEWnJRNk4weUY1VUprLUp0ODNaSU05ZktLX0dXUS04Z3FFRDNfMHNBZ0R6S2dCT1FlNXJyQmFWb0RFWUl0cy1EbmE3MWdKZHVuVVpPN3VUQWJJMGQwODBFWnRkdERoQQ?oc=5",
           "sentiment": "neutral",
-          "impact": "拓展香港離岸非息收入來源，屬中長線正面結構性舉措。"
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+          "source": "香港01",
+          "publishedAt": "2026-12-07 16:52",
+          "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
+          "sentiment": "positive",
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
+        },
+        {
+          "title": "〈港股盤後〉 內房股與CXO領跌 恒指收挫0.49% 石油公用股逆勢走強",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 16:36",
+          "link": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxOa2REOUx2SWJmZ2tGU3FwMmszbnA2VGdKX00yNHFQUGRGSzNlUm9sN1lPQkRYRjAwZGxKSUNxanZkV2xHeDc4czlXa2JXZ05fdzZ6TGRsV2tILW1OWnVLdXpMMHdjQ21nZGJEQmNyd3MtMHlFaFVlVFlRZnIzM1g1QW1KTDJ2MXhlQXBMbDgtVUtybHcwMXBaUWFBVGlWNFJHYmJzcXNWUGFZaEdSUmlVdGVrdUpfNThlcHVqT1hwSTRoempjaUdjWGZMSEZicHg3SW5uRHk1VGZYM0xDaGJ6VExaRmpMYlhTR1hQR3lBWHYxZ3FCbG5objNvbTdrUVRUUjI4dlM3U2lHcnllUEUzUEFhWTVCT3VzcmZKODY2NDlCNzNkZ2xkbmVUUHd1REtiakxpbmJ3MGxvcFdzbWZvSUdwSjJEdVlzN0xpRVJaQ1BMWDZlY2NJc2d1QklDbTdhTzYtWlMxdGM2VHA2UERocHlVa1lTUjd3dUx3RzFZZw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "滶晨兩期32伙待售 造價料再創新高",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-10 00:15",
+          "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNMUJ1akxyTnJWWHFkZDZPWTNlNGJ3RjNBWDlsVlZqQVpsNFJOWnhCU0Z4Q294RG1OcnZROU80dkJfN1dLTktzRklITGx2ak1jZ0F2SjMtMlpKb2pDX2hucW9vVC0zX0VXRFV0UlREQlV6THpJTGlURzZpQzFPRmwzSmI5bHRndDFWS3FmUXNMaWtMYkRWSjFLclV0dVlDb0ZOQzg1NVdtaFZwQTJBMzh5SWFxWFFVTi1EZ3FXcEdlNjB5M3RCOTNfLUZHZFhZa29odGhMRnBadXNzR083ZDAzVmROMW9wUTJWNzN6ZzdXd0tRRDU3TDZpZXRPVzNiTlhuaW9veW9uR1JvZw?oc=5",
+          "sentiment": "positive",
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
+        },
+        {
+          "title": "巴菲特20歲時把65%積蓄押在1隻股票上 後來變成了甚麼",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-10 17:35",
+          "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxObmo5YWp5clJBYzUwSWdTdURibTBaMFlBUmR5cUNIY3l0VGtUNG1xZW42Um4wbTZiOHExT1hwSHdHLUZoTGlfb3hheDZZa2tldVZobzRUSXdnRnR1WTM1ZWZDZE1rdXJLUlp6NW1hNmxoLW92czMwVUFVN25XQUNyWVdVOUFGMkxtQlpFXy1mU21ITnRhbGJKZU5xY1c2U2R2eEg3YldOQ19xUXJleUNtRDdIWXV3QVpTT3FlWjNYYUJ6MGtFcVF3ZmVmdUNocjdJcFlhbnFOakFLcmJaQVhSTVMzal91UjhDRzZwcEc1MWNra1dqWXVNYURvWTNPV1l1aEMyQ3kxSGpIMXlUS09hSDJVYnloOUtPV3c5Z1Y5a3k5ZHNTWlBTaVhOSlJtQ2ZBQU5ZU0NZV2xoWTFHR2xHVzB0bXpXeUVjWDQxdmRhZEt4bGJYVWJib3IxYzNJbUtRLVBv?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "核心持有",
-        "ratingCode": "core_hold",
-        "score": 82,
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 77,
         "riskLevel": "中低",
         "sentiment": "positive",
-        "headlineVerdict": "全球最大銀行盈利穩如磐石，估值低廉兼已收取中期息，宜長線持有收息。",
-        "fundamentals": "工行2026年上半年錄得純利1,736.82億元人民幣（+3.32%），淨利息收入按年大升8.82%至3,412億元，資產規模與撥備覆蓋率穩居行業龍頭，具備極強的逆週期抗風險能力。",
-        "valuation": "現價HK$7.505對應6.74倍市盈率及0.62倍市帳率，屬四大行中估值最穩健的一檔。按平均成本HK$5.833計，你的成本股息率接近5.9%，且可選收港幣或人民幣股息，靈活性佳。",
-        "newsImpact": "今日股價平穩微調-0.07%，在11月25日派息後走勢保持在高位橫行整理，交投理性，市場仍視其為中特估高息壓艙石。",
-        "positionStrategy": "你分兩批持有21,000股（11,000股 @ HK$4.862 及 10,000股 @ HK$6.900），合併帳面獲利+HK$35,123（+28.7%），佔組合10.5%。兩批均已見紅利潤並安全墊厚實，建議繼續持有收息，無需急於操作；如未來希望優化內銀重複配置，只需在中、工、建三股中維持總內銀比重不高於35%即可。",
+        "headlineVerdict": "估值 6.74x PE / 0.62x PB，現價股息率約 4.6%，建議「逢低吸納」。",
+        "fundamentals": "工商銀行屬內銀金融板塊，現價 HK$7.505（今日 -0.07%）。目前持有 21,000 股，市值 HK$157,605，佔投資組合 10.5%。",
+        "valuation": "現時市盈率 6.74 倍（行業基準約 6.5 倍）、市帳率 0.62 倍（行業基準約 0.60 倍）。估算全年派息約 HK$7,245，現價股息率 4.60%，按你入市成本計算的股息率（YoC）達 5.92%。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價高於平均成本 HK$5.832（帳面 +28.7%），具備良好安全邊際與約 5.9% 成本股息率。建議續抱收息，利用除息後回調再評估是否微調倉位。",
         "catalysts": [
-          "淨利息收入按年增長8.82%，盈利質量優於預期",
-          "中特估資金及內地保險長線資金持續偏好低波高息國有行",
-          "全年兩次穩定派息，現金回報能見度極高"
+          "估值處於 6.7x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "與中行、建行高度相關，板塊輪動時容易同步回調",
-          "大型國企讓利實體經濟對淨息差的潛在壓力",
-          "港股通紅利稅（如經港股通持有）或H股股息稅影響實收息率"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$7.10",
-          "resistance": "HK$7.85",
-          "targetConsensus": "HK$8.10"
+          "support": "HK$6.98",
+          "resistance": "HK$8.11",
+          "targetConsensus": "HK$8.41"
         }
       }
     },
@@ -495,23 +489,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        76.5,
-        76.9,
-        77.2,
-        77.8,
-        78.1,
-        78.4,
-        78.9,
-        79.2,
-        79.6,
-        80.1,
-        79.8,
-        79.9,
-        80.0,
-        79.8,
-        79.4
-      ],
+      "sparkline": [],
       "pe": 19.16,
       "pb": 1.86,
       "exDivDate": "2026/12/02",
@@ -543,56 +521,46 @@
       "weightPct": 7.96,
       "news": [
         {
-          "title": "港府批准中電2024–2028發展計劃額外增加13.15億港元資本開支，支援北都及數據中心供電",
-          "source": "富途資訊 / 港交所公告",
-          "publishedAt": "2026-12-10 08:50",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00002",
-          "sentiment": "positive",
-          "impact": "受規管准許利潤直接與固定資產掛鉤，獲批追加資本開支直接增厚未來香港盈利。"
+          "title": "【002】中電2024至2028年發展計劃資本開支獲准增至約542億元 新增開支用於加快北都發展",
+          "source": "香港經濟日報HKET",
+          "publishedAt": "2026-12-03 21:05",
+          "link": "https://news.google.com/rss/articles/CBMi-wNBVV95cUxPUjRCWWpuTlB4bTBQUGxWVlhPOGFtQlVlRlpvdjlvcWdxc1BLSkNnbHBVQ0ZfeTJWbmZSY2UxMlpVM1cwTFFVZmUzWUE5aWNZUHcwdG43aGFROEp0bEtoZjQtV01WaEFDT296OVNzYi14S09YVkxxSUhLbXItLWZrc2hwR0JpbUZKNXBsdTJPNGR1eUlWWmp6X1VzcnRsT2wxbmc4b3o2V2oxRFZRdk5sRE8zU2dNak4tSXVLb2tGbnJxYS02WWFKVjY0VE80OFUtYlZWMW1QVDVNMnR6bC1rMGE4NHNqRkM0OVEyRHM0Rkl3aUFraTJiakpnS1dud0RuNUtLZEJlRklYQkJxbnRYRlBvT29XaVpYdElkdE1Jb19TbEtuTklNbEE4WllkYUlmZEhyQmRza0M0ZlJKYTRad3dud2dUZDQtOGxZa2VGZklVTXZ0V3diUzdRblpnaVB4aVpIemkwRnRRN29rOS1lZ0hfNy1vVHE3OTl6TXlMNGJpLWQ4WG9zTjBDVl9JcXNjRW1UMDE0b3dJaldLUjJtc3NCbEgzOEJrZ0NhLXV1bTFCUGVMNlhrY0Eyc1hIbWhfcXRHVU0zWVNvQkNoMTRuTlhoWTRKTEdoMElpMGs4WWZMWE1sMklwSzVwdW1mbXR6T3JORzRodzhHS0E?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "中電第三期中期息每股0.63港元定於12月15日派發，全年維持季度派息節奏",
-          "source": "中電集團 / 經濟通",
-          "publishedAt": "2026-12-09 13:15",
-          "link": "https://www.clpgroup.com/zh_hk/investors-information/shareholder-information/dividends",
+          "title": "中電捐助河北省贊皇縣殘疾人綜合服務中心提升改造工程竣工(22:39) - 20261209 - 即時財經新聞",
+          "source": "明報財經網",
+          "publishedAt": "2026-12-09 22:48",
+          "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxOTDZCQjFCbHo2NkRJcjJZVGVGSGlsRUtLR2hFaWg5LU93TkZ4RXh5bnhzUGhQLVZyQkp3UW5EUGlmWVFRXzhqU0JkZHFIc1dhVHlpbldxV1BENHNpejJFN3Vwd3NYLWQwWmZhX1A4TmYxWHowMUI0YjhpYURnU242Rml1WTVLRmFueXZaR1FQWFJYT3g2SWlydkxtVlU0ay15V2U3aURGaEpmbm1sQ2VKSU9hMUkyUGpmS09wYjZCamZvVGFzNkZCMXVqblpKTmY4bWw1d2hqREtJbGNIMEhsZzBaV29DOVRwT25nZmREeGJhOGxDLXdLQzBMYjJveXZRY0M5MUs2Ym1fdUtVVDlGQk5SUFIwdnJjWXpCWURUZUljellZWkhadWFUcllWRU40YjNFdkE5Sk9vLVdNN1J5VEN2RnNlWjZQT2lRTjlxWlVkbzIxWnhaN1I2NzdVQTVHYmJnYXVIYWN3VGc2YjdHTFlmTXNSN2ZrdDFFU3VWZDF4TFFYaVFSMEQ4V3RwZHJ6UVFjOFU0V19sVTZOR1ozZlJiTUJ5U0lfMXlGSWJMYmxXdzlLU0E?oc=5",
           "sentiment": "positive",
-          "impact": "穩定季息將於下週二入帳，強化防禦性現金流。"
-        },
-        {
-          "title": "沙嶺數據中心預計明年中分階段供電，AI算力用電需求成香港電力增長新引擎",
-          "source": "香港財經新聞",
-          "publishedAt": "2026-12-07 18:00",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=00002",
-          "sentiment": "positive",
-          "impact": "香港本地數據中心用電需求上升，改善長期電網投資回報能見度。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "核心持有",
-        "ratingCode": "core_hold",
-        "score": 83,
-        "riskLevel": "低",
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 70,
+        "riskLevel": "中低",
         "sentiment": "positive",
-        "headlineVerdict": "獲批追加13.15億元北都資本開支強化受規管盈利，是組合極佳的防禦壓艙石。",
-        "fundamentals": "中電香港核心電力業務受《管制計劃協議》保護，享有穩定准許回報率。最新獲港府批准追加13.15億港元資本開支，用於北部都會區電網、沙嶺數據中心供電及零碳電力進口前期工程，為未來數年核心盈利提供結構性增長確定性。",
-        "valuation": "現價HK$79.40對應市盈率19.16倍、市帳率1.86倍，現價股息率約4.0%（一年派息四次）。按你的入市成本HK$65.805計，成本股息率達4.79%，加上澳洲業務拖累逐步減弱，整體風險回報極為均衡。",
-        "newsImpact": "今日股價小幅回吐-0.50%，主要屬12月2日除淨後的正常整固。政府批准額外資本開支對中電屬明確基本面利好，大行普遍看好其長遠受規管資產基數擴張。",
-        "positionStrategy": "你持有1,500股（成本HK$65.805），現市值HK$119,100（佔組合8.0%），帳面獲利+HK$20,393（+20.7%）。由於你的投資組合高度集中於金融股，中電這8%公用事業倉位能有效平抑組合波幅並提供極穩定的季度港元現金流（12月15日將收息HK$945），強烈建議長線核心持有。",
+        "headlineVerdict": "估值 19.16x PE / 1.86x PB，現價股息率約 4.0%，建議「逢低吸納」。",
+        "fundamentals": "中電控股屬公用事業板塊，現價 HK$79.400（今日 -0.50%）。目前持有 1,500 股，市值 HK$119,100，佔投資組合 8.0%。",
+        "valuation": "現時市盈率 19.16 倍（行業基準約 18.0 倍）、市帳率 1.86 倍（行業基準約 1.75 倍）。估算全年派息約 HK$4,725，現價股息率 3.97%，按你入市成本計算的股息率（YoC）達 4.79%。",
+        "newsImpact": "今日聚合 2 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價高於平均成本 HK$65.805（帳面 +20.7%），具備良好安全邊際與約 4.8% 成本股息率。建議續抱收息，利用除息後回調再評估是否微調倉位。",
         "catalysts": [
-          "港府批准額外13.15億港元資本開支，直接擴大准許利潤基數",
-          "北部都會區及AI數據中心帶動香港電力需求結構性提升",
-          "若美息進一步回落，公用收息股估值具向上重估空間"
+          "估值處於 19.2x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "澳洲EnergyAustralia業務受批發電價及能源轉型成本波動影響",
-          "現價市盈率約19倍，若美債息反彈短線或現估值回吐",
-          "極端天氣或燃料成本變化對營運的短期干擾"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$75.50",
-          "resistance": "HK$83.50",
-          "targetConsensus": "HK$85.00"
+          "support": "HK$73.84",
+          "resistance": "HK$85.75",
+          "targetConsensus": "HK$88.93"
         }
       }
     },
@@ -608,23 +576,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        9.45,
-        9.5,
-        9.54,
-        9.58,
-        9.6,
-        9.64,
-        9.68,
-        9.72,
-        9.75,
-        9.77,
-        9.79,
-        9.8,
-        9.81,
-        9.81,
-        9.83
-      ],
+      "sparkline": [],
       "pe": 6.78,
       "pb": 0.67,
       "exDivDate": "2026/12/03",
@@ -656,56 +608,70 @@
       "weightPct": 6.57,
       "news": [
         {
-          "title": "建設銀行2026年中期純利1,695.64億人幣增4.62%，不良貸款率降至1.29%",
-          "source": "信報 HKEJ",
-          "publishedAt": "2026-12-10 09:15",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00939",
+          "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+          "source": "香港01",
+          "publishedAt": "2026-12-07 16:52",
+          "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
           "sentiment": "positive",
-          "impact": "營收增10.48%兼不良率續降，顯示資產質素與盈利韌性俱佳。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         },
         {
-          "title": "建行中期息每股派0.201元人幣按年增8.2%，摩根大通維持「增持」評級",
-          "source": "星島頭條 / 富途資訊",
-          "publishedAt": "2026-12-09 11:40",
-          "link": "https://www.futunn.com/hk/stock/00939-HK",
-          "sentiment": "positive",
-          "impact": "派息增幅高於純利增速，獲外資大行唱好支撐股價穩步上行。"
-        },
-        {
-          "title": "建行完成董事會及核數師相應換屆安排，A/H股中期分紅流程12月上旬有序推進",
-          "source": "財聞網 / 公告",
-          "publishedAt": "2026-12-07 17:20",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00939",
+          "title": "ANZ Bank New Zealand Limited (ANBHC.NZ) 股價、新聞、報價和記錄",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-04 06:04",
+          "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9XbC1ucXRXQlNsNjdJV19EdUxwWlJUOHp1S2RkWC1FU2JKcXZlZFlBSndhZDItTXpOQTg5MFVBRWVhRDg0RXNrQmc0bVJVWktZeXR1UmRLdw?oc=5",
           "sentiment": "neutral",
-          "impact": "管治運作平穩，12月3日除淨後走勢硬淨。"
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "Xtract One Technologies Inc (0PL.HA) 分析師評級、估計和預測",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-06 15:18",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MWF9yelJsSGlKQ050QVJ3YWtmV2NUWngtYUVmTkVFanJXbUs4c1dveUhhcWx5elhnVHBjRWozSk15Nk9rYzc0b1A3X0NzalN0RWtlckZHQUVzcUpNTEJPSw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "Meteoric Resources Ltd (RNF.HA) 股價、新聞、報價和記錄",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-04 07:34",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1rZERVSVlSWnE2N0Z3U2NPU1hCaGpjYmpFZ2d2ZW9VNVBlVjd0dC1jbmpFcW5SZkFYWHR3NWhlVjdPTENnVkVPRjUxbjJmeUVGcUEwTDRDZ1dGdGVEQUg1XzFSSQ?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "Barclays Bank PLC Capped Point to Point Worst Of Buffer Note ADESRXX (ADESRXX) 公司概況及事件",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 07:29",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JOEI0MzZOdFNUUlBJWXhEUTFkT3lSYjdWQWZQenViTFNNNkZqSkd3TVpOWUc1N1RCRkU0b003TFZ2VkNVbzAxTUJrYVZteVhJMF9aVU5JWl9PWDhCTU4tZw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "核心持有",
-        "ratingCode": "core_hold",
-        "score": 84,
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 74,
         "riskLevel": "中低",
         "sentiment": "positive",
-        "headlineVerdict": "不良率微降至1.29%兼中期息增8.2%，帳面大賺近五成，屬高質內銀核心持倉。",
-        "fundamentals": "建行2026年上半年股東應佔盈利1,695.64億元人民幣（+4.62%），經營收入大增10.48%至4,263億元，不良貸款率微跌至1.29%，資產質素與資本充足率均居國有大行前列。",
-        "valuation": "現價HK$9.83對應市盈率6.78倍、市帳率0.67倍，估值略高於工行與中行反映其優異ROE及派息增速。按你入市成本HK$6.58計，成本股息率高達約6.8%，防守力極強。",
-        "newsImpact": "今日上升+0.20%報HK$9.83，12月3日除淨後走勢穩健，加上摩根大通維持「增持」評級，市場情緒維持正面。",
-        "positionStrategy": "你持有10,000股（成本HK$6.58），現市值HK$98,300（佔組合6.6%），帳面大賺+HK$32,500（+49.4%）。建行在你三隻內銀股中回報率最高且倉位適中，建議繼續穩健持有收息，毋須高位加碼，待日後若股價突破HK$10.50以上再評估是否作組合再平衡。",
+        "headlineVerdict": "估值 6.78x PE / 0.67x PB，現價股息率約 4.5%，建議「逢低吸納」。",
+        "fundamentals": "建設銀行屬內銀金融板塊，現價 HK$9.830（今日 +0.20%）。目前持有 10,000 股，市值 HK$98,300，佔投資組合 6.6%。",
+        "valuation": "現時市盈率 6.78 倍（行業基準約 6.5 倍）、市帳率 0.67 倍（行業基準約 0.60 倍）。估算全年派息約 HK$4,450，現價股息率 4.53%，按你入市成本計算的股息率（YoC）達 6.76%。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價高於平均成本 HK$6.580（帳面 +49.4%），具備良好安全邊際與約 6.8% 成本股息率。建議續抱收息，利用除息後回調再評估是否微調倉位。",
         "catalysts": [
-          "中期息按年大增8.2%，分紅回報持續提升",
-          "不良貸款率降至1.29%，資產質素表現領先",
-          "外資大行（如摩根大通）維持增持評級吸引機構資金"
+          "估值處於 6.8x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "基建及個人房貸定價下調帶來淨息差考驗",
-          "組合內銀三行合共比重逾三成，需注意板塊集中度",
-          "股價累計升幅較大，短線HK$10關口或有獲利盤整固"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$9.20",
-          "resistance": "HK$10.20",
-          "targetConsensus": "HK$10.60"
+          "support": "HK$9.14",
+          "resistance": "HK$10.62",
+          "targetConsensus": "HK$11.01"
         }
       }
     },
@@ -721,23 +687,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        7.3,
-        7.28,
-        7.25,
-        7.26,
-        7.22,
-        7.2,
-        7.24,
-        7.21,
-        7.19,
-        7.22,
-        7.2,
-        7.18,
-        7.21,
-        7.21,
-        7.155
-      ],
+      "sparkline": [],
       "pe": 23.46,
       "pb": 2.25,
       "exDivDate": "2026/08/31",
@@ -769,56 +719,38 @@
       "weightPct": 5.26,
       "news": [
         {
-          "title": "香港中華煤氣2026年中期純利36.4億港元按年大增22.8%，營業額升7.3%",
-          "source": "Business Times HK / 星島頭條",
-          "publishedAt": "2026-12-10 09:00",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00003",
+          "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+          "source": "香港01",
+          "publishedAt": "2026-12-07 16:52",
+          "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
           "sentiment": "positive",
-          "impact": "盈利增長顯著提速，印證內地順價工作及綠色能源業務開始收成。"
-        },
-        {
-          "title": "煤氣拓展「海陸空」綠色燃料（SAF可持續航空燃料與氫能），強化長期增長曲線",
-          "source": "星島頭條",
-          "publishedAt": "2026-12-08 15:40",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=00003",
-          "sentiment": "positive",
-          "impact": "綠色燃料成為傳統燃氣以外的新估值催化劑。"
-        },
-        {
-          "title": "煤氣委任楊軍出任執行董事兼數智化及智慧生活業務營運總裁（12月1日生效）",
-          "source": "富途資訊",
-          "publishedAt": "2026-12-02 18:10",
-          "link": "https://www.futunn.com/hk/stock/00003-HK",
-          "sentiment": "neutral",
-          "impact": "管理層強化數碼化與延伸業務變現能力，屬正面管治微調。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
+        "engine": "量化多因子評估模型",
         "rating": "謹慎持有",
         "ratingCode": "hold",
-        "score": 68,
-        "riskLevel": "中低",
+        "score": 57,
+        "riskLevel": "中",
         "sentiment": "positive",
-        "headlineVerdict": "中期純利大增22.8%現復甦跡象，惟估值23.5倍PE不便宜，續抱收約4.9%息待修復。",
-        "fundamentals": "中華煤氣2026年上半年業績令人驚喜，營業額升7.3%至295.26億港元，純利按年勁升22.8%至36.4億港元。內地城市燃氣順價機制落實改善綜合價差，同時「海陸空」綠色燃料（SAF、氫能）等增長型業務開始貢獻業績突破。",
-        "valuation": "現價HK$7.155對應市盈率23.46倍、市帳率2.25倍，在公用股中估值仍屬偏貴（高於中電的19.2倍），主要靠約4.8%–4.9%的穩定股息率（全年HK$0.35）提供估值底部支撐。",
-        "newsImpact": "今日微跌-0.76%，表現略遜中電。雖然中期業績亮眼及管理層加強數智化佈局，但因過往取消紅股後投資者信心仍處修復期，市場等待全年業績確認自由現金流與負債比率進一步改善。",
-        "positionStrategy": "你持有11,000股（成本HK$8.00），現市值HK$78,705（佔組合5.3%），帳面微虧-HK$9,295（-10.6%，只需升11.8%即可回本）。計及每年收息約HK$3,850（成本息率4.38%），整體持倉壓力不大。建議續抱收息，等待業績改善帶動股價重上HK$7.80–8.00區間時再檢視是否保留全部倉位。",
+        "headlineVerdict": "估值 23.46x PE / 2.25x PB，現價股息率約 4.9%，建議「謹慎持有」。",
+        "fundamentals": "香港中華煤氣屬公用事業板塊，現價 HK$7.155（今日 -0.76%）。目前持有 11,000 股，市值 HK$78,705，佔投資組合 5.3%。",
+        "valuation": "現時市盈率 23.46 倍（行業基準約 18.0 倍）、市帳率 2.25 倍（行業基準約 1.75 倍）。估算全年派息約 HK$3,850，現價股息率 4.89%，按你入市成本計算的股息率（YoC）達 4.38%。",
+        "newsImpact": "今日聚合 1 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價較成本 HK$8.000 輕微浮虧 -10.6%（需升約 11.8% 回本）。跌幅仍屬可控範圍，建議以基本面業績及派息穩定度為依歸，暫以持有觀察為主。",
         "catalysts": [
-          "內地燃氣順價持續推進，毛差修復直接提振現金流",
-          "SAF可持續航空燃料及氫能等綠色業務進入規模商業化",
-          "美息回落環境下，接近5%股息率對香港收息資金具吸引力"
+          "估值處於 23.5x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "23.5倍市盈率估值偏高，限制上行空間",
-          "派息長年維持每股0.35港元未見增長，抗通脹能力一般",
-          "內地工業用氣需求及房地產接駁業務復甦偏慢"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$6.80",
-          "resistance": "HK$7.65",
-          "targetConsensus": "HK$7.80"
+          "support": "HK$6.65",
+          "resistance": "HK$7.73",
+          "targetConsensus": "HK$7.44"
         }
       }
     },
@@ -834,23 +766,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        26.8,
-        26.5,
-        26.1,
-        25.9,
-        26.2,
-        25.75,
-        25.4,
-        25.6,
-        25.2,
-        24.95,
-        25.1,
-        24.8,
-        24.75,
-        24.66,
-        24.28
-      ],
+      "sparkline": [],
       "pe": 13.44,
       "pb": 2.13,
       "exDivDate": "N/A",
@@ -882,56 +798,70 @@
       "weightPct": 4.55,
       "news": [
         {
-          "title": "小米推進「人車家全生態」及電動車出海部署，高端化策略帶動手機ASP創歷史新高",
-          "source": "FSMOne / 星島頭條",
-          "publishedAt": "2026-12-10 10:30",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=01810",
-          "sentiment": "positive",
-          "impact": "汽車與高端手機雙引擎持續拉升品牌溢價，中長線成長邏輯清晰。"
+          "title": "小米（1810.HK）業績｜盈利受壓仍獲追捧，復甦訊號是否已經顯現？",
+          "source": "www.fsmglobal.hk",
+          "publishedAt": "2026-12-06 02:29",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3QU1pVklyR3pUTVcyOHlldE5uYmlKdjFOV1ZWdWE4aU5mRGhyekpkNS0wVGZydjBUOUtmNm1MSXlsc3B6Rjg3X3ZzdWxiSFF3QkFOVmpYTlY1SDdIdm5rcHNLZGtUUQ?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "全球記憶體晶片成本上揚壓抑手機毛利率，短線引發科技股估值消化",
-          "source": "星島頭條",
-          "publishedAt": "2026-12-09 16:05",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=01810",
-          "sentiment": "negative",
-          "impact": "上游零部件漲價為近月股價由高位回調的主要基本面阻力。"
+          "title": "全球手機｜內存成本暴漲400% 「小米18」周四發佈兼預告加價 惟股價一個月蒸發兩成",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-07 13:09",
+          "link": "https://news.google.com/rss/articles/CBMiigNBVV95cUxPQUV0YkROVlk5N24tTDVVYXBtaWRGT2kzZG1rZUlNcUVfWWxjOXVsZWZSQTlqYnduYlBfQzdEWWNoeWhLdUNTZ0RPNWJnanZEV0hVUVdSN1RWUW9QVTNITDY0R0hXS01wTmVCMG05WmZ3NjBQZkhUdE1vOGEwUGg3YXkxbXdFY09aMHU0TGR2TDRSZzBLZFVFbGJWTm9oLTRnb1pOTm1jbmVBLTNYemU0WDJ5bEVpb0NQYnMtU2dkekE1TlV5WXIzaXU0cjV6ZGxCT1NIVEVoZ1pSUzhneU1qUVZYUkF1WExjT3pEbllJZElqQzZibjdwaTNER0hvc1lMR3djWmprdElrR3I1aV9KOGxwSFBCanJQRll6cDhzcjlPdUdUZk11dHlITW9rbG5yZGNMc2JCWXI0VFJqcVBmT1NUNXpPVGRmSC10VGNvUUowM0RNNlc4R29BclNDZ0tDNXB0MjFwbDAyS21pMjEyY0c0bDhUSHgwQlVFLU10T3ZPbnBZUFAwQjZB?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "小米持續推進百億級股份回購計劃並發表MiMo開源大模型，大行平均目標價看逾37港元",
-          "source": "經濟通 / 富途資訊",
-          "publishedAt": "2026-12-08 14:20",
-          "link": "https://www.futunn.com/hk/stock/01810-HK",
-          "sentiment": "positive",
-          "impact": "強勁回購展現管理層對現價低估的信心，大行共識目標價較現價具逾五成空間。"
+          "title": "(F87249.MI) 公司概況及事件",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 01:45",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE41ZVRvQl9zUTZPR1I2Z0VkQUoxZkxMUGt6WFhCWnZvM1dfMlZrTnVUZk5RdE9EbXRyS3g5bklFbFA1cUdONlZwYVZfT1BsOFd0S3lrYi1ZcE9TSkNLQjdmZ2Fvaw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "Argyle Resources Corp (ME00.HA) 公司概況及事件",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-07 16:00",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBxZmhLUnRxLVZWT2FDelVuWWNCRHRTbTl4M0tobEtSTENhaVB0QnlBWldOMVV5cGpycm5hQzl1OEVmSnFzUXU1bVRUek0ybDNMYW5lWWhpWlY2emEzRFZBYg?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "(P43724.MI) 公司概況及事件",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 02:58",
+          "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ON05Dc1Z1UlVqalRUcDNobU04Y0R0b1BTVEI0TnVWZTZQWE54RlFXcEpNLVV0S2tLZXV1VnJQQmQ5cm9ENHZPWVFSQmstb1RRM2I4a2F3LUtHb0F3Z3duUWFycw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
+        "engine": "量化多因子評估模型",
         "rating": "逢低吸納",
         "ratingCode": "buy",
-        "score": 76,
+        "score": 68,
         "riskLevel": "中高",
         "sentiment": "neutral",
-        "headlineVerdict": "估值回落至13.4倍PE配合百億回購與汽車成長，短線受記憶體成本壓抑但中線性價比浮現。",
-        "fundamentals": "小米季度營收穩站千億人民幣級別，「人車家全生態」戰略執行力冠絕同業。電動汽車業務（SU7及後續車型）交付與毛利持續爬坡並籌備出海，手機高端化令平均售價（ASP）創歷史新高，AI大模型（MiMo系列）亦加速賦能終端生態。",
-        "valuation": "現價HK$24.28對應市盈率僅13.44倍、市帳率2.13倍，對比同業及自身成長增速顯著折讓；大行平均目標價看逾HK$37。雖然小米不派息，但百億級股份回購等同為股東提供實質資本回報。",
-        "newsImpact": "今日隨科技股回落-1.54%，主因市場仍擔憂記憶體晶片漲價擠壓短期智能手機毛利率。但基本面並未惡化，反為中長線投資者帶來估值重整窗口。",
-        "positionStrategy": "你持有2,800股（成本HK$31.659），現市值HK$67,984（佔組合4.5%），帳面浮虧-HK$20,661（-23.3%，回本需升30.4%）。在你以高息舊經濟為主的組合中，小米是最具質素的科技與電動車成長引擎，建議堅定持有；若未來回測HK$22以下支撐位且你想為組合增加成長股權重，可考慮小注分批攤低成本至HK$28附近。",
+        "headlineVerdict": "估值 13.44x PE / 2.13x PB，現價股息率約 0.0%，建議「逢低吸納」。",
+        "fundamentals": "小米集團－Ｗ屬科技與電動車板塊，現價 HK$24.280（今日 -1.54%）。目前持有 2,800 股，市值 HK$67,984，佔投資組合 4.5%。",
+        "valuation": "現時市盈率 13.44 倍（行業基準約 16.0 倍）、市帳率 2.13 倍（行業基準約 2.00 倍）。現階段不派發常規現金股息，回報主要依賴盈利增長與估值重估。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向中性。",
+        "positionStrategy": "現價較成本 HK$31.659 輕微浮虧 -23.3%（需升約 30.4% 回本）。跌幅仍屬可控範圍，建議以基本面業績及派息穩定度為依歸，暫以持有觀察為主。",
         "catalysts": [
-          "電動汽車產能釋放、新車型放量及海外市場正式破局",
-          "百億級股份回購提供持續買盤支撐",
-          "現價13.4倍PE對比大行逾37港元目標價存在明顯折讓"
+          "估值處於 13.4x PE 水平，具備板塊修復或資金輪動空間",
+          "業務轉型及盈利增速超預期將帶動估值重估"
         ],
         "risks": [
-          "記憶體晶片等上游元件漲價短期壓縮手機硬體毛利",
-          "內地新能源汽車價格戰及行業競爭加劇",
-          "不派發現金股息，股價波動度顯著高於銀行與公用股"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$22.50",
-          "resistance": "HK$27.50",
-          "targetConsensus": "HK$37.50"
+          "support": "HK$22.58",
+          "resistance": "HK$26.22",
+          "targetConsensus": "HK$27.19"
         }
       }
     },
@@ -947,23 +877,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        4.62,
-        4.6,
-        4.58,
-        4.61,
-        4.57,
-        4.55,
-        4.59,
-        4.56,
-        4.54,
-        4.52,
-        4.55,
-        4.53,
-        4.52,
-        4.51,
-        4.43
-      ],
+      "sparkline": [],
       "pe": 14.87,
       "pb": 0.58,
       "exDivDate": "2026/09/21",
@@ -995,56 +909,38 @@
       "weightPct": 2.96,
       "news": [
         {
-          "title": "布蘭特原油失守90美元關口，摩根士丹利下調油價預測拖累三桶油回軟",
-          "source": "Mitrade / Investing.com",
-          "publishedAt": "2026-12-10 13:45",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00386",
-          "sentiment": "negative",
-          "impact": "國際油價受供應過剩預期壓抑，短線拖累石油板塊投資情緒。"
-        },
-        {
-          "title": "中國石化第三季純利錄得約133.6億人幣按年大升逾50%，上游天然氣與乙烯表現亮眼",
-          "source": "富途資訊 / 匯業財經",
-          "publishedAt": "2026-12-09 10:15",
-          "link": "https://www.futunn.com/hk/stock/00386-HK",
+          "title": "中國石化：12月8日回購537.6萬股H股 擬用於註銷",
+          "source": "AAstocks",
+          "publishedAt": "2026-12-08 18:03",
+          "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZWo3eGlXLXR3c2JhV2U4QmI5VHJSbGZ0OGZFUGVvd3B2WnVUdmRaZ3J3ZUxHQVphbjlDT1NhQlBCNDRST1lFd3pBTm1FZF9wNzBFVlVPbmtuRmZmR0tWSVZxZEltNElSQURPZGREcHV1alJlNkZUdmRvOWhrYlRPWXlB?oc=5",
           "sentiment": "positive",
-          "impact": "中石化下游煉化比例高，油價溫和回落反而有利煉油與化工毛利修復。"
-        },
-        {
-          "title": "中石化2026年中期息每股派0.105元人幣（約0.1223港元）按年提升，現價股息率逾5%",
-          "source": "經濟通 / StockFisher",
-          "publishedAt": "2026-12-06 15:00",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00386",
-          "sentiment": "positive",
-          "impact": "PB僅0.58倍兼高派息政策，提供充足下行安全墊。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "核心持有",
-        "ratingCode": "core_hold",
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
         "score": 73,
         "riskLevel": "中",
-        "sentiment": "neutral",
-        "headlineVerdict": "第三季純利反彈逾50%兼PB僅0.58倍，油價回落對下游煉化反具對沖優勢，續抱收息。",
-        "fundamentals": "中石化第三季純利達133.6億元人民幣（按年大升逾50%），在化工週期磨底環境下展現出色精細化管理能力，上游天然氣產量穩增，高附加值乙烯等化工產品毛利回暖。",
-        "valuation": "現價HK$4.43對應市帳率僅0.58倍（全組合最低PB之一），估算全年股息率逾6%（按你HK$4.00成本計算，成本股息率高達7.5%），安全邊際非常紮實。",
-        "newsImpact": "今日受國際布油跌穿90美元及大摩下調油價預測拖累下跌-1.77%。但需注意中石化屬一體化煉化龍頭，溫和油價環境（75–85美元）反而有助降低煉油原料成本及減少庫存減值風險，抗跌力優於純上游油企。",
-        "positionStrategy": "你持有10,000股（成本HK$4.00），現市值HK$44,300（佔組合3.0%），帳面盈利+HK$4,300（+10.8%）。你的入市價極具優勢，倉位規模適中且與中石油形成上下游互補，建議繼續安心持有收息。",
+        "sentiment": "positive",
+        "headlineVerdict": "估值 14.87x PE / 0.58x PB，現價股息率約 6.8%，建議「逢低吸納」。",
+        "fundamentals": "中國石油化工股份屬能源石油板塊，現價 HK$4.430（今日 -1.77%）。目前持有 10,000 股，市值 HK$44,300，佔投資組合 3.0%。",
+        "valuation": "現時市盈率 14.87 倍（行業基準約 10.5 倍）、市帳率 0.58 倍（行業基準約 0.80 倍）。估算全年派息約 HK$3,000，現價股息率 6.77%，按你入市成本計算的股息率（YoC）達 7.50%。",
+        "newsImpact": "今日聚合 1 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價高於平均成本 HK$4.000（帳面 +10.8%），具備良好安全邊際與約 7.5% 成本股息率。建議續抱收息，利用除息後回調再評估是否微調倉位。",
         "catalysts": [
-          "油價溫和回調至80美元區間利好下游煉油與化工裂解價差",
-          "0.58倍極低PB配合國企市值管理與高分紅承諾",
-          "天然氣與氫能加注站網絡打開能源轉型空間"
+          "估值處於 14.9x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "若國際油價急跌引發一次性原油庫存跌價損失",
-          "新能源車滲透率上升長期壓抑成品油（汽油）消費增速",
-          "內地化工產能過剩拖累化工板塊復甦速度"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$4.20",
-          "resistance": "HK$4.75",
-          "targetConsensus": "HK$4.95"
+          "support": "HK$4.12",
+          "resistance": "HK$4.78",
+          "targetConsensus": "HK$4.96"
         }
       }
     },
@@ -1060,23 +956,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        4.48,
-        4.46,
-        4.44,
-        4.45,
-        4.42,
-        4.4,
-        4.38,
-        4.41,
-        4.39,
-        4.37,
-        4.36,
-        4.35,
-        4.34,
-        4.33,
-        4.31
-      ],
+      "sparkline": [],
       "pe": 10.67,
       "pb": 0.77,
       "exDivDate": "2026/09/02",
@@ -1108,56 +988,70 @@
       "weightPct": 2.88,
       "news": [
         {
-          "title": "中國電信首三季營收3,801億人幣按年降3.5%，傳統電訊受壓但智算業務維持高速增長",
-          "source": "富途資訊",
-          "publishedAt": "2026-12-10 10:15",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00728",
+          "title": "中國電信香港AI智算中心揭幕孫東：致力發展AI成香港關鍵產業- 財經",
+          "source": "香港文匯報",
+          "publishedAt": "2026-12-07 17:32",
+          "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIdE5jZ2lxWDA0cmdBS0JJYXlnOUJkTGQwVVJ5NndKZDVZTzFDRXBGZFJrdUtLQnRTWjRscG1PQ0hvelpubDJ5cnlqSTdLb0xVbHdUUzlXU21WTXR6UGZ1X040dlJzWXZmUXNhaG9IMS10eWxzaFdv?oc=5",
+          "sentiment": "positive",
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
+        },
+        {
+          "title": "Boss Energy Ltd (B8Y.DU) 的分析師見解、目標價與建議",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-08 09:42",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55ZFlPMS1UWXdKa1AtM21zcmhYRXJjWHZqR1IwTDFMYnZHRjNuUHJwLVNXbHdtUkQwMEJXRFdZUzZmTHdyNXdRWC14aEdBV01ta0s1UFRsdzc4WFdwVHlrUnVkVmluVVB0WDFJ?oc=5",
           "sentiment": "neutral",
-          "impact": "傳統通信增長放緩已反映在股價中，AI算力網成為中長線核心觀察點。"
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "中電信將中期派息率由72%進一步提升至75%，中期息派0.1606元人幣（約0.1856港元）",
-          "source": "星島頭條 / 經濟通",
-          "publishedAt": "2026-12-08 16:40",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00728",
+          "title": "美銀力挺中國電信H股 目標價6港幣、看好雲與AIDC領先地位",
+          "source": "BigGo 財經",
+          "publishedAt": "2026-12-08 15:05",
+          "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54dFpDZlJmY2pwMlZ6emQxeUtSZ3FDcVh5SmVLY002azZ0YmdiM3BxN1FqNjF3VnZicWtkNFc2SWw0czI3bTM4ZkFRVnVsZUpWbEp4WlBGOXpmaUp5QXMzUHlpU2RBZG5xb0pkYmMwS05jcGgyci04Sk53?oc=5",
           "sentiment": "positive",
-          "impact": "即使盈利短暫承壓仍主動提高派息率至75%，對股東回報誠意十足。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         },
         {
-          "title": "瑞銀維持中國電信「買入」評級及目標價5.70港元，看好成本控制與主業韌性",
-          "source": "富途資訊 / 瑞銀報告",
-          "publishedAt": "2026-12-06 11:00",
-          "link": "https://www.futunn.com/hk/stock/00728-HK",
-          "sentiment": "positive",
-          "impact": "外資大行目標價較現價存在逾30%潛在空間，有助穩定估值中樞。"
+          "title": "Groupe LDLC SA (6CE.HA) 互動股市圖表",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-08 09:22",
+          "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBzR05HVG1FbW5lalhKaG5YSkJybFRpVF9haDhEVE15VUV5cUx6TG1adTlZZ2RKbDY1cXZrQnV3Y1k0QmhXZEUyZUhoOF8xbjJva2RsSlZfT3JVMllv?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "INTC Jul 2027 55.000 call (INTC270716C00055000) 股價、新聞、報價和記錄",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-05 12:37",
+          "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE45U3AyRm82QVY5YldlZzNmS0w2QW10c3k3eFNmNkNrVk9FQ241NThGOXRXTldYQUtHSEx4ZktnV0lZNUFfZ01QSnpYeU9kaC1MZzBvYVN1RnRXajlabGJab3JSX1NQQQ?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
+        "engine": "量化多因子評估模型",
         "rating": "核心持有",
         "ratingCode": "core_hold",
-        "score": 74,
+        "score": 78,
         "riskLevel": "中低",
-        "sentiment": "neutral",
-        "headlineVerdict": "傳統業務短暫承壓但主動加碼派息率至75%，逾6.5%高息配合智算轉型具防守價值。",
-        "fundamentals": "中電信2026年首三季收入按年略降3.5%至3,801億元人民幣，上半年純利受政企項目節奏及傳統語音/寬頻飽和拖累錄得下滑；惟天翼雲與國家級「智算算力網」保持高增速，加上5G資本開支見頂回落，自由現金流依然充沛。",
-        "valuation": "現價HK$4.31對應市盈率10.67倍、市帳率0.77倍。公司逆勢將派息率由72%提高至75%，現價股息率約6.6%，按你成本HK$4.50計成本息率亦有6.3%，估值具顯著防守吸引力。",
-        "newsImpact": "今日微跌-0.46%，近期股價隨三季報營收小降而緩步調整，但瑞銀維持買入及HK$5.70目標價，反映大行認可其成本管控與高派息承諾。",
-        "positionStrategy": "你持有10,000股（成本HK$4.50），現市值HK$43,100（佔組合2.9%），帳面僅微虧-HK$1,900（-4.2%），幾乎打和且一年收息近HK$2,850已覆蓋浮虧。作為組合內唯一的電訊板塊配置，建議安心持有收息，等待AI雲與智算盈利釋放帶動估值重回HK$5.00以上。",
+        "sentiment": "positive",
+        "headlineVerdict": "估值 10.67x PE / 0.77x PB，現價股息率約 6.6%，建議「核心持有」。",
+        "fundamentals": "中國電信屬電訊營運板塊，現價 HK$4.310（今日 -0.46%）。目前持有 10,000 股，市值 HK$43,100，佔投資組合 2.9%。",
+        "valuation": "現時市盈率 10.67 倍（行業基準約 11.0 倍）、市帳率 0.77 倍（行業基準約 0.85 倍）。估算全年派息約 HK$2,850，現價股息率 6.61%，按你入市成本計算的股息率（YoC）達 6.33%。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價較成本 HK$4.500 輕微浮虧 -4.2%（需升約 4.4% 回本）。跌幅仍屬可控範圍，建議以基本面業績及派息穩定度為依歸，暫以持有觀察為主。",
         "catalysts": [
-          "派息率進一步上調至75%，高股息率為股價築底",
-          "天翼雲與AI智算中心業務高速增長，帶動第二成長曲線",
-          "5G基建高峰期已過，資本開支縮減持續釋放自由現金流"
+          "估值處於 10.7x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "傳統移動及固網ARPU見頂，短期營收面臨負增長壓力",
-          "政企客戶應收帳款回款週期拉長風險",
-          "與中移動、中聯通在雲計算領域的價格競爭"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$4.10",
-          "resistance": "HK$4.75",
-          "targetConsensus": "HK$5.70"
+          "support": "HK$4.01",
+          "resistance": "HK$4.65",
+          "targetConsensus": "HK$4.83"
         }
       }
     },
@@ -1173,23 +1067,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        9.95,
-        9.9,
-        9.86,
-        9.92,
-        9.85,
-        9.8,
-        9.76,
-        9.78,
-        9.72,
-        9.7,
-        9.68,
-        9.65,
-        9.63,
-        9.615,
-        9.33
-      ],
+      "sparkline": [],
       "pe": 9.75,
       "pb": 0.95,
       "exDivDate": "2026/09/10",
@@ -1246,31 +1124,29 @@
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "謹慎持有",
-        "ratingCode": "hold",
-        "score": 66,
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 75,
         "riskLevel": "中",
-        "sentiment": "negative",
-        "headlineVerdict": "受油價失守90美元拖累今日挫近3%，但現金流與近6%股息率仍穩，建議收息持有勿盲目追高。",
-        "fundamentals": "中石油為中國最大上游油氣生產商，近年憑藉嚴格成本控制及內地天然氣市場化改革紅利，即使油價波動仍能創造龐大自由現金流，業務結構較過往歷史週期已顯著優化。",
-        "valuation": "現價HK$9.33對應市盈率9.75倍、市帳率0.95倍，估算全年股息率約5.8%，在現價水平具備合理價值與高息防守性。",
-        "newsImpact": "今日大跌-2.96%（組合今日表現最弱），主因海灣原油出口恢復疊加美國產量創新高，布蘭特原油失守90美元及大摩下調明年油價預測，觸發上游石油股集體回吐。",
-        "positionStrategy": "你持有4,000股，入市價為歷史極高位HK$18.00（相信已長線持有多時並累積收取不少歷年股息），現帳面浮虧-HK$34,680（-48.2%），佔組合僅2.5%。純靠股價重返HK$18難度極高（需升93%），建議將心態由「等回本」轉為「以現價HK$9.33收取近6%高息的現金牛」，只要油價不跌破70美元長線仍可保留收息，但不宜為了拉低均價而盲目加倉。",
+        "sentiment": "positive",
+        "headlineVerdict": "估值 9.75x PE / 0.95x PB，現價股息率約 5.8%，建議「逢低吸納」。",
+        "fundamentals": "中國石油股份屬能源石油板塊，現價 HK$9.330（今日 -2.96%）。目前持有 4,000 股，市值 HK$37,320，佔投資組合 2.5%。",
+        "valuation": "現時市盈率 9.75 倍（行業基準約 10.5 倍）、市帳率 0.95 倍（行業基準約 0.80 倍）。估算全年派息約 HK$2,160，現價股息率 5.79%，按你入市成本計算的股息率（YoC）達 3.00%。",
+        "newsImpact": "今日聚合 3 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價較歷史入市成本 HK$18.000 深度折讓 -48.2%（純靠股價回本需升 92.9%），現佔組合比重 2.5%。切忌盲目攤平，建議以現價估值重新審視機會成本，逢反彈檢討是否換馬至盈利能見度更高的核心資產。",
         "catalysts": [
-          "內地天然氣銷售順價紅利持續增厚穩定盈利",
-          "近6%現金股息率在港股高息資產中仍具吸引力",
-          "中東地緣局勢若再度升溫將快速反彈油價與股價"
+          "估值處於 9.8x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "2027年全球原油供應過剩預期壓抑油價中樞",
-          "今日跌勢較急，短線需觀察HK$9.00心理關口支撐",
-          "歷史成本HK$18.00距離現價甚遠，純價差回本不易"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$8.90",
-          "resistance": "HK$9.95",
-          "targetConsensus": "HK$10.40"
+          "support": "HK$8.68",
+          "resistance": "HK$10.08",
+          "targetConsensus": "HK$10.45"
         }
       }
     },
@@ -1286,23 +1162,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        88.4,
-        87.9,
-        88.2,
-        87.5,
-        86.9,
-        87.1,
-        86.5,
-        86.0,
-        86.4,
-        85.9,
-        86.1,
-        85.7,
-        86.0,
-        85.8,
-        85.3
-      ],
+      "sparkline": [],
       "pe": 13.18,
       "pb": 1.36,
       "exDivDate": "2026/06/10",
@@ -1334,56 +1194,70 @@
       "weightPct": 1.71,
       "news": [
         {
-          "title": "阿里雲外部商業化及AI相關產品收入持續強勁加速，惟AI與即時零售投入令短期自由現金流承壓",
-          "source": "Now 財經 / 信報 HKEJ",
-          "publishedAt": "2026-12-10 11:05",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=09988",
+          "title": "美團摩通七一牛Ｃ(RC) (65915.HK) 股價、新聞、報價和記錄",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 11:01",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SWXFsTlQ3VndZeS1adG1jcUZsdEVybnl0X2RpbzI5TnJxbVR5ekJ4anU4TmVkdGlhelp5b2VrdlBObjFEV1FhTTUyZjBNYlE0b0l0QVhFVGZtSzFuSklEUmloazl5NTlSX3Nr?oc=5",
           "sentiment": "neutral",
-          "impact": "AI雲已成為核心重估敘事，但龐大資本開支短期拖累利潤釋放節奏。"
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "淘寶閃購與盒馬等即時零售業務虧損大幅收窄，核心電商份額趨向穩健",
-          "source": "Now 財經",
-          "publishedAt": "2026-12-09 15:20",
-          "link": "https://finance.now.com/stock/index.php?s=09988",
-          "sentiment": "positive",
-          "impact": "減虧成效顯現，有助緩解市場對無底洞補貼戰的憂慮。"
+          "title": "(CMWCD) 股份主要持股人",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-04 16:00",
+          "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE12a1JlQ0h1WjNnVTcyTlN3M25yWERYdWRYcTJLc2w5VUxYWk9xX0sxYnhUX3ZEYkk3VEdBSVJRSFR6eHU4UVV5MmJlY2VCdkpoZ291Z3NjVlRXa09YX3c?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "機構共識仍看好阿里巴巴低估值與龐大現金儲備，大行平均目標價約159港元",
-          "source": "富途資訊",
-          "publishedAt": "2026-12-07 10:45",
-          "link": "https://www.futunn.com/hk/stock/09988-HK",
-          "sentiment": "positive",
-          "impact": "估值已消化大量悲觀預期，一旦AI變現提速具備顯著估值彈性。"
+          "title": "與「0K7E.DE」類似的股票代號",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-08 12:39",
+          "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44ald0dDczeDFGc0ZNbFExSHo4RDdOSmVITVlvNVpmRXYxU3p5Zm9udkstYUY0ZXBDOHRfOEt6RFl3YlNoSEZxLU1KZ1JjcUdaLTVLTnBhNEhMNGJQVXJ1LQ?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "BABA Dec 2026 89.000 put (BABA261211P00089000) 互動股市圖表",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 10:25",
+          "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5DQjR4b1YwSmQwZUpmWUQ5ZFcxdHdadTBSLWFQUFdoSk5UQVhLQW02N0hKR1g3ejhSQ3gxOGZpX01Ec01oN1FISXdiZHRiUTNNMU83NUFlSDhQU2pVU2JnSXZRRURhYnlJQnN5U2Zn?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
+        },
+        {
+          "title": "建板摩通六甲購Ａ(@EC) (28923.HK) 內幕人士擁有權和持股",
+          "source": "Yahoo 財經",
+          "publishedAt": "2026-12-09 10:08",
+          "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5kLVZqaXZRQ2xYa2NRazllMndqSnVNdkJITl82amtNNWp6bFJQZTFVemZHRjAyTlVMaml0M09tRU1OcmtOS2lwM1AtNFdpazFVUFM2aGZRam1FSGViX1VxaEREeldINW1peU9J?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "謹慎持有",
-        "ratingCode": "hold",
-        "score": 67,
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 70,
         "riskLevel": "中高",
         "sentiment": "neutral",
-        "headlineVerdict": "AI雲業務加速兼估值僅13.2倍PE具修復潛力，惟你歷史成本高達HK$233，宜耐心等催化而非盲目攤平。",
-        "fundamentals": "阿里巴巴正處於「AI雲基建 + 即時零售轉型」的關鍵投入期。亮點在於阿里雲外部商業化及AI相關收入連續多季高速增長，且即時零售虧損已大幅收窄；挑戰則是國內電商競爭依然激烈，龐大AI資本開支短期壓抑自由現金流。",
-        "valuation": "現價HK$85.30對應市盈率13.18倍、市帳率1.36倍，坐擁充裕淨現金及穩定股東回報（派息+回購），對比大行平均約HK$159目標價存在極大折讓，向下空間相對受限。",
-        "newsImpact": "今日微跌-0.58%，走勢偏弱反映市場仍等待AI資本開支轉化為實質自由現金流的更強證據，但機構對其長期估值底線共識頗高。",
-        "positionStrategy": "你持有300股（歷史成本HK$233.00），現市值HK$25,590（僅佔總組合1.7%），帳面虧損-HK$44,310（-63.4%，回本需升173%）。由於現市值對總資產影響極小，且現價HK$85附近已屬深度價值區間，**不建議在低位割肉沽出**；宜以長線心態保留作AI雲期權持倉，若未來反彈至HK$110–130區間再決定是否減倉收回資金。",
+        "headlineVerdict": "估值 13.18x PE / 1.36x PB，現價股息率約 1.2%，建議「逢低吸納」。",
+        "fundamentals": "阿里巴巴－Ｗ屬科技與電商板塊，現價 HK$85.300（今日 -0.58%）。目前持有 300 股，市值 HK$25,590，佔投資組合 1.7%。",
+        "valuation": "現時市盈率 13.18 倍（行業基準約 15.0 倍）、市帳率 1.36 倍（行業基準約 1.80 倍）。估算全年派息約 HK$306，現價股息率 1.20%，按你入市成本計算的股息率（YoC）達 0.44%。",
+        "newsImpact": "今日聚合 5 則相關新聞，情緒整體偏向中性。",
+        "positionStrategy": "現價較歷史入市成本 HK$233.000 深度折讓 -63.4%（純靠股價回本需升 173.2%），現佔組合比重 1.7%。切忌盲目攤平，建議以現價估值重新審視機會成本，逢反彈檢討是否換馬至盈利能見度更高的核心資產。",
         "catalysts": [
-          "阿里雲AI算力與通義大模型商業化收入持續超預期",
-          "即時零售與非核心業務減虧帶動整體利潤率回升",
-          "持續股份回購與派息改善每股收益"
+          "估值處於 13.2x PE 水平，具備板塊修復或資金輪動空間",
+          "業務轉型及盈利增速超預期將帶動估值重估"
         ],
         "risks": [
-          "中國電商（拼多多、抖音、京東）價格與流量競爭長期化",
-          "AI資本開支回報週期長，短期持續壓抑自由現金流",
-          "中概科網板塊受地緣政治及外資情緒波動影響大"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$80.00",
-          "resistance": "HK$96.00",
-          "targetConsensus": "HK$159.00"
+          "support": "HK$79.33",
+          "resistance": "HK$92.12",
+          "targetConsensus": "HK$95.54"
         }
       }
     },
@@ -1399,23 +1273,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        33.8,
-        33.4,
-        33.9,
-        34.1,
-        33.6,
-        33.2,
-        33.5,
-        33.95,
-        34.2,
-        33.85,
-        34.1,
-        34.05,
-        34.3,
-        34.18,
-        35.66
-      ],
+      "sparkline": [],
       "pe": 18.86,
       "pb": 1.71,
       "exDivDate": "N/A",
@@ -1447,56 +1305,54 @@
       "weightPct": 1.19,
       "news": [
         {
-          "title": "京東健康今日勁升4.33%領漲組合，「AI+供應鏈」雙輪驅動實現增收更增利",
-          "source": "TradingView / Business Times HK",
-          "publishedAt": "2026-12-10 16:05",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=06618",
+          "title": "港股異動丨京東健康漲超5%，健康金選大會啟動雙聯盟，品類標準化卡位+AI協同",
+          "source": "AAstocks",
+          "publishedAt": "2026-12-10 15:59",
+          "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DSEZ6YWQ0RXRkalhGQldxOUpGLWhKZndaMVc5QWRaRVpYLTItMjlqU3dqUUJoV2ZIVGh3QkhNd3lOWTIyU2ttTUxHUHM1a2pjaGZleGNjREMtOWt5MjBFbjJvZ3UxTGdaQmh5UGlJZw?oc=5",
           "sentiment": "positive",
-          "impact": "今日強勢反彈反映資金重新青睞其盈利能力與互聯網醫療龍頭地位。"
+          "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。"
         },
         {
-          "title": "冷鏈物流覆蓋全國數百城市次日達、強化創新藥首發優勢，並持續推進股份回購",
-          "source": "Business Times HK",
-          "publishedAt": "2026-12-09 13:50",
-          "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=06618",
-          "sentiment": "positive",
-          "impact": "供應鏈壁壘高築配合回購註銷，增強中長線底部承接力。"
+          "title": "中國平安 | 2318.HK 股價走勢與即時報價",
+          "source": "BigGo 財經",
+          "publishedAt": "2026-12-05 10:44",
+          "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBZcEVxNmpqYW02Q0Z0b2tKakxuTHNOaHZhN2kwMi1VSU5jdFo2YWMxYlBxWHVRNWpXenRTVG93QUJtMnh5VTZiVndHMXhRbVF3Wm53Xw?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         },
         {
-          "title": "高盛、野村、中金等大行維持京東健康「買入」評級，目標價區間看51至62港元",
-          "source": "富途資訊 / Investing.com",
-          "publishedAt": "2026-12-07 15:10",
-          "link": "https://www.futunn.com/hk/stock/06618-HK",
-          "sentiment": "positive",
-          "impact": "機構目標價較現價具逾四至七成修復空間。"
+          "title": "台新MSCI中國(00703)持股明細總覽",
+          "source": "口袋證券",
+          "publishedAt": "2026-12-04 16:00",
+          "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXem5XS2dfTlJsN3JSSU1UZGFnZnlwSHg2VjRRa3lKSEE5RW5CMkVYRXpoWmlKbjlDMGtNM0ZMR3k1LXZGUWNHdUhwdlNQRGxMNjdwOWk4UWJXN2s?oc=5",
+          "sentiment": "neutral",
+          "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。"
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
+        "engine": "量化多因子評估模型",
         "rating": "謹慎持有",
         "ratingCode": "hold",
-        "score": 66,
+        "score": 59,
         "riskLevel": "中高",
         "sentiment": "positive",
-        "headlineVerdict": "今日勁升4.33%領漲組合，盈利質量與供應鏈優勢穩固，惟距離HK$135成本極遠宜逢反彈檢討。",
-        "fundamentals": "京東健康作為內地醫藥電商雙寡頭龍頭，在自營供應鏈、全國冷鏈次日達網絡及新特藥線上首發領域具備強大護城河。Non-IFRS盈利增速持續跑贏收入增速，並積極透過AI醫療問診與股份回購提升股東價值。",
-        "valuation": "現價HK$35.66對應市盈率18.86倍、市帳率1.71倍，估值已由當年疫情泡沫期大幅回歸理性；主流大行（高盛、野村、中金）給予HK$51–62目標價，反映現價具顯著估值修復空間。",
-        "newsImpact": "今日大漲+4.33%成為你組合單日升幅冠軍，資金追捧其回購動作及基本面「增收更增利」的穩健表現。",
-        "positionStrategy": "你持有500股（疫情高位成本HK$135.00），現市值HK$17,830（僅佔總組合1.2%），帳面虧損-HK$49,670（-73.6%，回本需升278.6%）。此股目前佔比極輕且基本面其實相當健康，切勿在估值低位恐慌沽出，但也無須盲目重注攤平；建議持有乘着醫藥電商與回購反彈，若重返HK$48–55目標區間再考慮換馬至高息核心股。",
+        "headlineVerdict": "估值 18.86x PE / 1.71x PB，現價股息率約 0.0%，建議「謹慎持有」。",
+        "fundamentals": "京東健康屬互聯網醫療板塊，現價 HK$35.660（今日 +4.33%）。目前持有 500 股，市值 HK$17,830，佔投資組合 1.2%。",
+        "valuation": "現時市盈率 18.86 倍（行業基準約 20.0 倍）、市帳率 1.71 倍（行業基準約 2.00 倍）。現階段不派發常規現金股息，回報主要依賴盈利增長與估值重估。",
+        "newsImpact": "今日聚合 3 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價較歷史入市成本 HK$135.000 深度折讓 -73.6%（純靠股價回本需升 278.6%），現佔組合比重 1.2%。切忌盲目攤平，建議以現價估值重新審視機會成本，逢反彈檢討是否換馬至盈利能見度更高的核心資產。",
         "catalysts": [
-          "處方藥外流與線上醫保支付覆蓋城市擴大",
-          "公司持續執行股份回購改善每股盈利",
-          "高盛、野村等外資大行一致維持買入評級"
+          "估值處於 18.9x PE 水平，具備板塊修復或資金輪動空間",
+          "業務轉型及盈利增速超預期將帶動估值重估"
         ],
         "risks": [
-          "不派發股息，長線持有缺乏現金流補償",
-          "阿里健康、美團買藥及線下連鎖藥房的即時配送競爭",
-          "歷史成本過高，情緒上易受短期波動影響"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$32.50",
-          "resistance": "HK$40.00",
-          "targetConsensus": "HK$55.00"
+          "support": "HK$33.16",
+          "resistance": "HK$38.51",
+          "targetConsensus": "HK$37.09"
         }
       }
     },
@@ -1512,23 +1368,7 @@
       "quoteSource": "本地快照數據",
       "fiftyTwoWeekHigh": null,
       "fiftyTwoWeekLow": null,
-      "sparkline": [
-        28.4,
-        27.9,
-        27.5,
-        27.1,
-        26.8,
-        26.3,
-        25.9,
-        25.5,
-        25.8,
-        25.4,
-        25.1,
-        25.35,
-        25.15,
-        25.28,
-        26.14
-      ],
+      "sparkline": [],
       "pe": 6.39,
       "pb": 1.0,
       "exDivDate": "2026/05/06",
@@ -1585,43 +1425,77 @@
         }
       ],
       "analysis": {
-        "engine": "AI 深度研究報告（2026-12-10）",
-        "rating": "深度檢討",
-        "ratingCode": "review",
-        "score": 48,
+        "engine": "量化多因子評估模型",
+        "rating": "逢低吸納",
+        "ratingCode": "buy",
+        "score": 73,
         "riskLevel": "高",
-        "sentiment": "neutral",
-        "headlineVerdict": "帳面大虧80%惟市值僅餘HK$2,614（0.17%），今日反彈3.4%，屬極小觀察倉宜檢討去留。",
-        "fundamentals": "賽力斯作為華為鴻蒙智行（問界）核心整車合作夥伴，近年銷量與品牌定位一度躍升，亦積極佈局海外市場及人形機器人智能製造；但近期受新能源車激烈內捲及主力車型迭代期影響，階段性營收與盈利出現明顯調整壓力，大行意見高度分歧。",
-        "valuation": "現價HK$26.14對應歷史市盈率僅6.39倍、市帳率1.00倍，表面估值看似便宜，但需高度警惕週期股在盈利下行期的「低PE陷阱」。",
-        "newsImpact": "今日受回購註銷股份及機器人智造消息刺激反彈+3.40%，但屬於超跌後的高波動技術反彈，趨勢反轉仍需看到連續月度銷量與毛利率回穩。",
-        "positionStrategy": "你僅持有100股（成本HK$131.50），現市值僅剩HK$2,614（佔總組合微不足道的0.17%），帳面虧損-HK$10,536（-80.1%，回本需升403%）。由於剩餘市值極微，繼續持有不會傷及組合根本，可當作「保留觀察倉」留待新能源車反彈或華為新車催化衝上HK$32–35附近順勢清倉，整理投資組合焦點，**切勿追加資金攤平**。",
+        "sentiment": "positive",
+        "headlineVerdict": "估值 6.39x PE / 1.00x PB，現價股息率約 3.5%，建議「逢低吸納」。",
+        "fundamentals": "賽力斯屬科技與電動車板塊，現價 HK$26.140（今日 +3.40%）。目前持有 100 股，市值 HK$2,614，佔投資組合 0.2%。",
+        "valuation": "現時市盈率 6.39 倍（行業基準約 16.0 倍）、市帳率 1.00 倍（行業基準約 2.00 倍）。估算全年派息約 HK$91，現價股息率 3.49%，按你入市成本計算的股息率（YoC）達 0.69%。",
+        "newsImpact": "今日聚合 3 則相關新聞，情緒整體偏向利好。",
+        "positionStrategy": "現價較歷史入市成本 HK$131.500 深度折讓 -80.1%（純靠股價回本需升 403.1%），現佔組合比重 0.2%。切忌盲目攤平，建議以現價估值重新審視機會成本，逢反彈檢討是否換馬至盈利能見度更高的核心資產。",
         "catalysts": [
-          "問界新車型週期啟動及月度交付量重拾增長",
-          "股份回購註銷及人形機器人智造主題催化",
-          "大行平均目標價約HK$35，較現價具反彈空間"
+          "估值處於 6.4x PE 水平，具備板塊修復或資金輪動空間",
+          "高息防禦或股份回購政策有助支撐中長線股價底部"
         ],
         "risks": [
-          "中國高端新能源車價格戰持續，毛利率修復慢於預期",
-          "高度依賴單一合作夥伴（華為智選車生態）的議價與分潤結構",
-          "港股流動性及波幅遠高於組合其他藍籌股"
+          "宏觀利率、人民幣匯率及港股整體流動性波動風險",
+          "行業競爭加劇或盈利增長不及預期風險"
         ],
         "keyLevels": {
-          "support": "HK$23.00",
-          "resistance": "HK$30.50",
-          "targetConsensus": "HK$35.00"
+          "support": "HK$24.31",
+          "resistance": "HK$28.23",
+          "targetConsensus": "HK$29.28"
         }
       }
     }
   ],
   "newsFeed": [
     {
-      "title": "京東健康今日勁升4.33%領漲組合，「AI+供應鏈」雙輪驅動實現增收更增利",
-      "source": "TradingView / Business Times HK",
-      "publishedAt": "2026-12-10 16:05",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=06618",
+      "title": "中國銀行(03988.HK)：2029年到期30億票據將於2026年12月11日上市生效",
+      "source": "TradingView",
+      "publishedAt": "2026-12-10 18:21",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54NzFQVHpaRXJqLUVoMTFnQkpvV01lQVIyZWFkeUFPRmZpeWhzNUxMeVlkOGdKd000MWxianhkcVN5ME9JaW00NE9fWUU2TTEzZDFSbXAzMnlZdE9sa2FHN0MtaEVMSGxnN3c?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "03988.HK",
+      "stockName": "中國銀行",
+      "sector": "內銀金融",
+      "weightPct": 16.06
+    },
+    {
+      "title": "巴菲特20歲時把65%積蓄押在1隻股票上 後來變成了甚麼",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-10 17:35",
+      "link": "https://news.google.com/rss/articles/CBMi4wJBVV95cUxObmo5YWp5clJBYzUwSWdTdURibTBaMFlBUmR5cUNIY3l0VGtUNG1xZW42Um4wbTZiOHExT1hwSHdHLUZoTGlfb3hheDZZa2tldVZobzRUSXdnRnR1WTM1ZWZDZE1rdXJLUlp6NW1hNmxoLW92czMwVUFVN25XQUNyWVdVOUFGMkxtQlpFXy1mU21ITnRhbGJKZU5xY1c2U2R2eEg3YldOQ19xUXJleUNtRDdIWXV3QVpTT3FlWjNYYUJ6MGtFcVF3ZmVmdUNocjdJcFlhbnFOakFLcmJaQVhSTVMzal91UjhDRzZwcEc1MWNra1dqWXVNYURvWTNPV1l1aEMyQ3kxSGpIMXlUS09hSDJVYnloOUtPV3c5Z1Y5a3k5ZHNTWlBTaVhOSlJtQ2ZBQU5ZU0NZV2xoWTFHR2xHVzB0bXpXeUVjWDQxdmRhZEt4bGJYVWJib3IxYzNJbUtRLVBv?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01398.HK",
+      "stockName": "工商銀行",
+      "sector": "內銀金融",
+      "weightPct": 10.54
+    },
+    {
+      "title": "65名​​​​​​​行員收受地政士回扣 金管會重罰15家銀行共3800萬元",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-10 17:26",
+      "link": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxOSGJIdFYxd0g5THBENDk3Z1hfSGZsSnNYTVpvd1ptT1RPaFdnV2NUaElEbHZZdkZpelQxaEh0OVVpWTZaUy1nX1NXY3Y3eU1mRkZMWUtJYUsyX0hrekNwRlktLVNYdHhkTkFPSWNsWlpaU2MyTnhiYVRDMFp2czBvaWRnZkdqSzVLSVU3V01aUncwcThZQzBlVXRNdTd5VUhVSnNudExYMkI5TzRXUjZ5WGFJd214MGR5UFBLUld4SFk5Nm9NWF9YLVZHQkRLckt1MTl0djJYRnk2bjBwaVIzT3NyYnRJMmc2SG1BQVF0T1ByV3dRRTBtZXp5UWhWODI2X1g0b19MQWNEWnJRNk4weUY1VUprLUp0ODNaSU05ZktLX0dXUS04Z3FFRDNfMHNBZ0R6S2dCT1FlNXJyQmFWb0RFWUl0cy1EbmE3MWdKZHVuVVpPN3VUQWJJMGQwODBFWnRkdERoQQ?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01398.HK",
+      "stockName": "工商銀行",
+      "sector": "內銀金融",
+      "weightPct": 10.54
+    },
+    {
+      "title": "港股異動丨京東健康漲超5%，健康金選大會啟動雙聯盟，品類標準化卡位+AI協同",
+      "source": "AAstocks",
+      "publishedAt": "2026-12-10 15:59",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5DSEZ6YWQ0RXRkalhGQldxOUpGLWhKZndaMVc5QWRaRVpYLTItMjlqU3dqUUJoV2ZIVGh3QkhNd3lOWTIyU2ttTUxHUHM1a2pjaGZleGNjREMtOWt5MjBFbjJvZ3UxTGdaQmh5UGlJZw?oc=5",
       "sentiment": "positive",
-      "impact": "今日強勢反彈反映資金重新青睞其盈利能力與互聯網醫療龍頭地位。",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
       "stockCode": "06618.HK",
       "stockName": "京東健康",
       "sector": "互聯網醫療",
@@ -1652,208 +1526,52 @@
       "weightPct": 0.17
     },
     {
-      "title": "布蘭特原油失守90美元關口，摩根士丹利下調油價預測拖累三桶油回軟",
-      "source": "Mitrade / Investing.com",
-      "publishedAt": "2026-12-10 13:45",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00386",
-      "sentiment": "negative",
-      "impact": "國際油價受供應過剩預期壓抑，短線拖累石油板塊投資情緒。",
-      "stockCode": "00386.HK",
-      "stockName": "中國石油化工股份",
-      "sector": "能源石油",
-      "weightPct": 2.96
-    },
-    {
-      "title": "匯豐控股第三季列賬除稅前利潤96億美元按年增32%，首三季年化RoTE達18%",
-      "source": "經濟日報 / MoneyHero",
-      "publishedAt": "2026-12-10 11:20",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00005",
+      "title": "滶晨兩期32伙待售 造價料再創新高",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-10 00:15",
+      "link": "https://news.google.com/rss/articles/CBMiigJBVV95cUxNMUJ1akxyTnJWWHFkZDZPWTNlNGJ3RjNBWDlsVlZqQVpsNFJOWnhCU0Z4Q294RG1OcnZROU80dkJfN1dLTktzRklITGx2ak1jZ0F2SjMtMlpKb2pDX2hucW9vVC0zX0VXRFV0UlREQlV6THpJTGlURzZpQzFPRmwzSmI5bHRndDFWS3FmUXNMaWtMYkRWSjFLclV0dVlDb0ZOQzg1NVdtaFZwQTJBMzh5SWFxWFFVTi1EZ3FXcEdlNjB5M3RCOTNfLUZHZFhZa29odGhMRnBadXNzR083ZDAzVmROMW9wUTJWNzN6ZzdXd0tRRDU3TDZpZXRPVzNiTlhuaW9veW9uR1JvZw?oc=5",
       "sentiment": "positive",
-      "impact": "盈利增速遠超市場預期，18% 有形股本回報率有力支撐高估值與持續派息。",
-      "stockCode": "00005.HK",
-      "stockName": "匯豐控股",
-      "sector": "國際銀行",
-      "weightPct": 37.63
-    },
-    {
-      "title": "阿里雲外部商業化及AI相關產品收入持續強勁加速，惟AI與即時零售投入令短期自由現金流承壓",
-      "source": "Now 財經 / 信報 HKEJ",
-      "publishedAt": "2026-12-10 11:05",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=09988",
-      "sentiment": "neutral",
-      "impact": "AI雲已成為核心重估敘事，但龐大資本開支短期拖累利潤釋放節奏。",
-      "stockCode": "09988.HK",
-      "stockName": "阿里巴巴－Ｗ",
-      "sector": "科技與電商",
-      "weightPct": 1.71
-    },
-    {
-      "title": "小米推進「人車家全生態」及電動車出海部署，高端化策略帶動手機ASP創歷史新高",
-      "source": "FSMOne / 星島頭條",
-      "publishedAt": "2026-12-10 10:30",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=01810",
-      "sentiment": "positive",
-      "impact": "汽車與高端手機雙引擎持續拉升品牌溢價，中長線成長邏輯清晰。",
-      "stockCode": "01810.HK",
-      "stockName": "小米集團－Ｗ",
-      "sector": "科技與電動車",
-      "weightPct": 4.55
-    },
-    {
-      "title": "中國電信首三季營收3,801億人幣按年降3.5%，傳統電訊受壓但智算業務維持高速增長",
-      "source": "富途資訊",
-      "publishedAt": "2026-12-10 10:15",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00728",
-      "sentiment": "neutral",
-      "impact": "傳統通信增長放緩已反映在股價中，AI算力網成為中長線核心觀察點。",
-      "stockCode": "00728.HK",
-      "stockName": "中國電信",
-      "sector": "電訊營運",
-      "weightPct": 2.88
-    },
-    {
-      "title": "工商銀行2026年中期純利1,736.82億人幣按年增3.32%，利息淨收入升8.82%",
-      "source": "星島頭條 / 老虎證券",
-      "publishedAt": "2026-12-10 10:05",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=01398",
-      "sentiment": "positive",
-      "impact": "宇宙行盈利底盤極度穩固，淨利息收入增長展現強大定價能力。",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
       "stockCode": "01398.HK",
       "stockName": "工商銀行",
       "sector": "內銀金融",
       "weightPct": 10.54
     },
     {
-      "title": "中國銀行2026年中期純利1,153.25億人幣按年增6.9%，增幅冠絕五大國有行",
-      "source": "星島頭條 / StockFisher",
-      "publishedAt": "2026-12-10 09:40",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=03988",
+      "title": "中電捐助河北省贊皇縣殘疾人綜合服務中心提升改造工程竣工(22:39) - 20261209 - 即時財經新聞",
+      "source": "明報財經網",
+      "publishedAt": "2026-12-09 22:48",
+      "link": "https://news.google.com/rss/articles/CBMitgNBVV95cUxOTDZCQjFCbHo2NkRJcjJZVGVGSGlsRUtLR2hFaWg5LU93TkZ4RXh5bnhzUGhQLVZyQkp3UW5EUGlmWVFRXzhqU0JkZHFIc1dhVHlpbldxV1BENHNpejJFN3Vwd3NYLWQwWmZhX1A4TmYxWHowMUI0YjhpYURnU242Rml1WTVLRmFueXZaR1FQWFJYT3g2SWlydkxtVlU0ay15V2U3aURGaEpmbm1sQ2VKSU9hMUkyUGpmS09wYjZCamZvVGFzNkZCMXVqblpKTmY4bWw1d2hqREtJbGNIMEhsZzBaV29DOVRwT25nZmREeGJhOGxDLXdLQzBMYjJveXZRY0M5MUs2Ym1fdUtVVDlGQk5SUFIwdnJjWXpCWURUZUljellZWkhadWFUcllWRU40YjNFdkE5Sk9vLVdNN1J5VEN2RnNlWjZQT2lRTjlxWlVkbzIxWnhaN1I2NzdVQTVHYmJnYXVIYWN3VGc2YjdHTFlmTXNSN2ZrdDFFU3VWZDF4TFFYaVFSMEQ4V3RwZHJ6UVFjOFU0V19sVTZOR1ozZlJiTUJ5U0lfMXlGSWJMYmxXdzlLU0E?oc=5",
       "sentiment": "positive",
-      "impact": "盈利與淨利息收入（+10.2%）雙雙領跑同業，基本面具強大防守力。",
-      "stockCode": "03988.HK",
-      "stockName": "中國銀行",
-      "sector": "內銀金融",
-      "weightPct": 16.06
-    },
-    {
-      "title": "建設銀行2026年中期純利1,695.64億人幣增4.62%，不良貸款率降至1.29%",
-      "source": "信報 HKEJ",
-      "publishedAt": "2026-12-10 09:15",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00939",
-      "sentiment": "positive",
-      "impact": "營收增10.48%兼不良率續降，顯示資產質素與盈利韌性俱佳。",
-      "stockCode": "00939.HK",
-      "stockName": "建設銀行",
-      "sector": "內銀金融",
-      "weightPct": 6.57
-    },
-    {
-      "title": "香港中華煤氣2026年中期純利36.4億港元按年大增22.8%，營業額升7.3%",
-      "source": "Business Times HK / 星島頭條",
-      "publishedAt": "2026-12-10 09:00",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00003",
-      "sentiment": "positive",
-      "impact": "盈利增長顯著提速，印證內地順價工作及綠色能源業務開始收成。",
-      "stockCode": "00003.HK",
-      "stockName": "香港中華煤氣",
-      "sector": "公用事業",
-      "weightPct": 5.26
-    },
-    {
-      "title": "港府批准中電2024–2028發展計劃額外增加13.15億港元資本開支，支援北都及數據中心供電",
-      "source": "富途資訊 / 港交所公告",
-      "publishedAt": "2026-12-10 08:50",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote.php?code=00002",
-      "sentiment": "positive",
-      "impact": "受規管准許利潤直接與固定資產掛鉤，獲批追加資本開支直接增厚未來香港盈利。",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
       "stockCode": "00002.HK",
       "stockName": "中電控股",
       "sector": "公用事業",
       "weightPct": 7.96
     },
     {
-      "title": "匯豐第三次中期息每股0.10美元將於12月17日派發，維持50%目標派息率",
-      "source": "經濟通 ETNet",
-      "publishedAt": "2026-12-09 17:45",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00005",
-      "sentiment": "positive",
-      "impact": "穩定季度現金流即將到帳，高派息政策令匯控續成港股收息核心標的。",
+      "title": "〈港股盤後〉 內房股與CXO領跌 恒指收挫0.49% 石油公用股逆勢走強",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 16:36",
+      "link": "https://news.google.com/rss/articles/CBMi_wJBVV95cUxOa2REOUx2SWJmZ2tGU3FwMmszbnA2VGdKX00yNHFQUGRGSzNlUm9sN1lPQkRYRjAwZGxKSUNxanZkV2xHeDc4czlXa2JXZ05fdzZ6TGRsV2tILW1OWnVLdXpMMHdjQ21nZGJEQmNyd3MtMHlFaFVlVFlRZnIzM1g1QW1KTDJ2MXhlQXBMbDgtVUtybHcwMXBaUWFBVGlWNFJHYmJzcXNWUGFZaEdSUmlVdGVrdUpfNThlcHVqT1hwSTRoempjaUdjWGZMSEZicHg3SW5uRHk1VGZYM0xDaGJ6VExaRmpMYlhTR1hQR3lBWHYxZ3FCbG5objNvbTdrUVRUUjI4dlM3U2lHcnllUEUzUEFhWTVCT3VzcmZKODY2NDlCNzNkZ2xkbmVUUHd1REtiakxpbmJ3MGxvcFdzbWZvSUdwSjJEdVlzN0xpRVJaQ1BMWDZlY2NJc2d1QklDbTdhTzYtWlMxdGM2VHA2UERocHlVa1lTUjd3dUx3RzFZZw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01398.HK",
+      "stockName": "工商銀行",
+      "sector": "內銀金融",
+      "weightPct": 10.54
+    },
+    {
+      "title": "(O5K9H.NX) 的分析師見解、目標價與建議",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 12:22",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE0zeUxIZk0wZzFwWHpVYUQtcl9jX3dNRE9iUFlRT3FUbFNkVXdGUGs5TU1qWUhKb0JJc1BLN3hCYkhYZVdGQVByblE3VDhxcWxfbDVDY2pfdzFHbnpmLXRFdTVDbEYtOVNlWUE2NXBR?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
       "stockCode": "00005.HK",
       "stockName": "匯豐控股",
       "sector": "國際銀行",
       "weightPct": 37.63
-    },
-    {
-      "title": "全球記憶體晶片成本上揚壓抑手機毛利率，短線引發科技股估值消化",
-      "source": "星島頭條",
-      "publishedAt": "2026-12-09 16:05",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=01810",
-      "sentiment": "negative",
-      "impact": "上游零部件漲價為近月股價由高位回調的主要基本面阻力。",
-      "stockCode": "01810.HK",
-      "stockName": "小米集團－Ｗ",
-      "sector": "科技與電動車",
-      "weightPct": 4.55
-    },
-    {
-      "title": "淘寶閃購與盒馬等即時零售業務虧損大幅收窄，核心電商份額趨向穩健",
-      "source": "Now 財經",
-      "publishedAt": "2026-12-09 15:20",
-      "link": "https://finance.now.com/stock/index.php?s=09988",
-      "sentiment": "positive",
-      "impact": "減虧成效顯現，有助緩解市場對無底洞補貼戰的憂慮。",
-      "stockCode": "09988.HK",
-      "stockName": "阿里巴巴－Ｗ",
-      "sector": "科技與電商",
-      "weightPct": 1.71
-    },
-    {
-      "title": "中行中期息每股派0.119元人幣按年增8.8%，H股貨幣選擇期延至2027年1月上旬",
-      "source": "富途資訊",
-      "publishedAt": "2026-12-09 14:30",
-      "link": "https://www.futunn.com/hk/stock/03988-HK",
-      "sentiment": "positive",
-      "impact": "股息穩步上調兼已於12月2日除淨，填權走勢理想。",
-      "stockCode": "03988.HK",
-      "stockName": "中國銀行",
-      "sector": "內銀金融",
-      "weightPct": 16.06
-    },
-    {
-      "title": "冷鏈物流覆蓋全國數百城市次日達、強化創新藥首發優勢，並持續推進股份回購",
-      "source": "Business Times HK",
-      "publishedAt": "2026-12-09 13:50",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=06618",
-      "sentiment": "positive",
-      "impact": "供應鏈壁壘高築配合回購註銷，增強中長線底部承接力。",
-      "stockCode": "06618.HK",
-      "stockName": "京東健康",
-      "sector": "互聯網醫療",
-      "weightPct": 1.19
-    },
-    {
-      "title": "中電第三期中期息每股0.63港元定於12月15日派發，全年維持季度派息節奏",
-      "source": "中電集團 / 經濟通",
-      "publishedAt": "2026-12-09 13:15",
-      "link": "https://www.clpgroup.com/zh_hk/investors-information/shareholder-information/dividends",
-      "sentiment": "positive",
-      "impact": "穩定季息將於下週二入帳，強化防禦性現金流。",
-      "stockCode": "00002.HK",
-      "stockName": "中電控股",
-      "sector": "公用事業",
-      "weightPct": 7.96
-    },
-    {
-      "title": "建行中期息每股派0.201元人幣按年增8.2%，摩根大通維持「增持」評級",
-      "source": "星島頭條 / 富途資訊",
-      "publishedAt": "2026-12-09 11:40",
-      "link": "https://www.futunn.com/hk/stock/00939-HK",
-      "sentiment": "positive",
-      "impact": "派息增幅高於純利增速，獲外資大行唱好支撐股價穩步上行。",
-      "stockCode": "00939.HK",
-      "stockName": "建設銀行",
-      "sector": "內銀金融",
-      "weightPct": 6.57
     },
     {
       "title": "賽力斯探索人形機器人融入整車智能製造流程，並推進問界車型出海計劃",
@@ -1868,76 +1586,124 @@
       "weightPct": 0.17
     },
     {
-      "title": "中國石化第三季純利錄得約133.6億人幣按年大升逾50%，上游天然氣與乙烯表現亮眼",
-      "source": "富途資訊 / 匯業財經",
-      "publishedAt": "2026-12-09 10:15",
-      "link": "https://www.futunn.com/hk/stock/00386-HK",
+      "title": "美團摩通七一牛Ｃ(RC) (65915.HK) 股價、新聞、報價和記錄",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 11:01",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SWXFsTlQ3VndZeS1adG1jcUZsdEVybnl0X2RpbzI5TnJxbVR5ekJ4anU4TmVkdGlhelp5b2VrdlBObjFEV1FhTTUyZjBNYlE0b0l0QVhFVGZtSzFuSklEUmloazl5NTlSX3Nr?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "09988.HK",
+      "stockName": "阿里巴巴－Ｗ",
+      "sector": "科技與電商",
+      "weightPct": 1.71
+    },
+    {
+      "title": "BABA Dec 2026 89.000 put (BABA261211P00089000) 互動股市圖表",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 10:25",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5DQjR4b1YwSmQwZUpmWUQ5ZFcxdHdadTBSLWFQUFdoSk5UQVhLQW02N0hKR1g3ejhSQ3gxOGZpX01Ec01oN1FISXdiZHRiUTNNMU83NUFlSDhQU2pVU2JnSXZRRURhYnlJQnN5U2Zn?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "09988.HK",
+      "stockName": "阿里巴巴－Ｗ",
+      "sector": "科技與電商",
+      "weightPct": 1.71
+    },
+    {
+      "title": "建板摩通六甲購Ａ(@EC) (28923.HK) 內幕人士擁有權和持股",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 10:08",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5kLVZqaXZRQ2xYa2NRazllMndqSnVNdkJITl82amtNNWp6bFJQZTFVemZHRjAyTlVMaml0M09tRU1OcmtOS2lwM1AtNFdpazFVUFM2aGZRam1FSGViX1VxaEREeldINW1peU9J?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "09988.HK",
+      "stockName": "阿里巴巴－Ｗ",
+      "sector": "科技與電商",
+      "weightPct": 1.71
+    },
+    {
+      "title": "Barclays Bank PLC Capped Point to Point Worst Of Buffer Note ADESRXX (ADESRXX) 公司概況及事件",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 07:29",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5JOEI0MzZOdFNUUlBJWXhEUTFkT3lSYjdWQWZQenViTFNNNkZqSkd3TVpOWUc1N1RCRkU0b003TFZ2VkNVbzAxTUJrYVZteVhJMF9aVU5JWl9PWDhCTU4tZw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00939.HK",
+      "stockName": "建設銀行",
+      "sector": "內銀金融",
+      "weightPct": 6.57
+    },
+    {
+      "title": "(P43724.MI) 公司概況及事件",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 02:58",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1ON05Dc1Z1UlVqalRUcDNobU04Y0R0b1BTVEI0TnVWZTZQWE54RlFXcEpNLVV0S2tLZXV1VnJQQmQ5cm9ENHZPWVFSQmstb1RRM2I4a2F3LUtHb0F3Z3duUWFycw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01810.HK",
+      "stockName": "小米集團－Ｗ",
+      "sector": "科技與電動車",
+      "weightPct": 4.55
+    },
+    {
+      "title": "(F87249.MI) 公司概況及事件",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-09 01:45",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE41ZVRvQl9zUTZPR1I2Z0VkQUoxZkxMUGt6WFhCWnZvM1dfMlZrTnVUZk5RdE9EbXRyS3g5bklFbFA1cUdONlZwYVZfT1BsOFd0S3lrYi1ZcE9TSkNLQjdmZ2Fvaw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01810.HK",
+      "stockName": "小米集團－Ｗ",
+      "sector": "科技與電動車",
+      "weightPct": 4.55
+    },
+    {
+      "title": "中國銀行(03988.HK)完成發行390億元固定利率債券",
+      "source": "TradingView",
+      "publishedAt": "2026-12-08 18:03",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE41eGpjVHdyWWNHa2s5cW9EVV95RG1fUC1hSlJEVDRIZnQ1dFVFcmhhZXAwZ1dSQXlMN3RlYXNETHhjWDV0UVY4ZThMM05udmVBQlZ3VUc3MlV3X0tjRmZua1BnQnhpQ1VJaGc?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "03988.HK",
+      "stockName": "中國銀行",
+      "sector": "內銀金融",
+      "weightPct": 16.06
+    },
+    {
+      "title": "中國石化：12月8日回購537.6萬股H股 擬用於註銷",
+      "source": "AAstocks",
+      "publishedAt": "2026-12-08 18:03",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPZWo3eGlXLXR3c2JhV2U4QmI5VHJSbGZ0OGZFUGVvd3B2WnVUdmRaZ3J3ZUxHQVphbjlDT1NhQlBCNDRST1lFd3pBTm1FZF9wNzBFVlVPbmtuRmZmR0tWSVZxZEltNElSQURPZGREcHV1alJlNkZUdmRvOWhrYlRPWXlB?oc=5",
       "sentiment": "positive",
-      "impact": "中石化下游煉化比例高，油價溫和回落反而有利煉油與化工毛利修復。",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
       "stockCode": "00386.HK",
       "stockName": "中國石油化工股份",
       "sector": "能源石油",
       "weightPct": 2.96
     },
     {
-      "title": "中電信將中期派息率由72%進一步提升至75%，中期息派0.1606元人幣（約0.1856港元）",
-      "source": "星島頭條 / 經濟通",
-      "publishedAt": "2026-12-08 16:40",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00728",
+      "title": "美銀力挺中國電信H股 目標價6港幣、看好雲與AIDC領先地位",
+      "source": "BigGo 財經",
+      "publishedAt": "2026-12-08 15:05",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE54dFpDZlJmY2pwMlZ6emQxeUtSZ3FDcVh5SmVLY002azZ0YmdiM3BxN1FqNjF3VnZicWtkNFc2SWw0czI3bTM4ZkFRVnVsZUpWbEp4WlBGOXpmaUp5QXMzUHlpU2RBZG5xb0pkYmMwS05jcGgyci04Sk53?oc=5",
       "sentiment": "positive",
-      "impact": "即使盈利短暫承壓仍主動提高派息率至75%，對股東回報誠意十足。",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
       "stockCode": "00728.HK",
       "stockName": "中國電信",
       "sector": "電訊營運",
       "weightPct": 2.88
     },
     {
-      "title": "工行中期息每股0.1511元人幣（約0.1773港元）已於11月25日派發，派息比率約31%",
-      "source": "信報 HKEJ / 經濟通",
-      "publishedAt": "2026-12-08 16:30",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=01398",
-      "sentiment": "positive",
-      "impact": "半年一次穩定現金分紅已落袋，增強長線收息吸引力。",
-      "stockCode": "01398.HK",
-      "stockName": "工商銀行",
-      "sector": "內銀金融",
-      "weightPct": 10.54
-    },
-    {
-      "title": "煤氣拓展「海陸空」綠色燃料（SAF可持續航空燃料與氫能），強化長期增長曲線",
-      "source": "星島頭條",
-      "publishedAt": "2026-12-08 15:40",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=00003",
-      "sentiment": "positive",
-      "impact": "綠色燃料成為傳統燃氣以外的新估值催化劑。",
-      "stockCode": "00003.HK",
-      "stockName": "香港中華煤氣",
-      "sector": "公用事業",
-      "weightPct": 5.26
-    },
-    {
-      "title": "行政總裁艾橋智推進在港穩定幣及深化AI應用，大行同時關注香港商廈信貸撥備",
-      "source": "Now 財經 / 星島頭條",
-      "publishedAt": "2026-12-08 15:10",
-      "link": "https://finance.now.com/stock/index.php?s=00005",
+      "title": "與「0K7E.DE」類似的股票代號",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-08 12:39",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE44ald0dDczeDFGc0ZNbFExSHo4RDdOSmVITVlvNVpmRXYxU3p5Zm9udkstYUY0ZXBDOHRfOEt6RFl3YlNoSEZxLU1KZ1JjcUdaLTVLTnBhNEhMNGJQVXJ1LQ?oc=5",
       "sentiment": "neutral",
-      "impact": "數碼轉型提升長線效率，但需持續監察本地商業房地產撥備節奏。",
-      "stockCode": "00005.HK",
-      "stockName": "匯豐控股",
-      "sector": "國際銀行",
-      "weightPct": 37.63
-    },
-    {
-      "title": "小米持續推進百億級股份回購計劃並發表MiMo開源大模型，大行平均目標價看逾37港元",
-      "source": "經濟通 / 富途資訊",
-      "publishedAt": "2026-12-08 14:20",
-      "link": "https://www.futunn.com/hk/stock/01810-HK",
-      "sentiment": "positive",
-      "impact": "強勁回購展現管理層對現價低估的信心，大行共識目標價較現價具逾五成空間。",
-      "stockCode": "01810.HK",
-      "stockName": "小米集團－Ｗ",
-      "sector": "科技與電動車",
-      "weightPct": 4.55
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "09988.HK",
+      "stockName": "阿里巴巴－Ｗ",
+      "sector": "科技與電商",
+      "weightPct": 1.71
     },
     {
       "title": "中石油受惠天然氣順價改革紅利，自由現金流保持強勁，中期息0.26元人幣已於10月派發",
@@ -1952,28 +1718,100 @@
       "weightPct": 2.5
     },
     {
-      "title": "沙嶺數據中心預計明年中分階段供電，AI算力用電需求成香港電力增長新引擎",
-      "source": "香港財經新聞",
-      "publishedAt": "2026-12-07 18:00",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=00002",
-      "sentiment": "positive",
-      "impact": "香港本地數據中心用電需求上升，改善長期電網投資回報能見度。",
-      "stockCode": "00002.HK",
-      "stockName": "中電控股",
-      "sector": "公用事業",
-      "weightPct": 7.96
+      "title": "匯豐控股 | 0005.HK 股價走勢與即時報價",
+      "source": "BigGo 財經",
+      "publishedAt": "2026-12-08 10:46",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE10RHkyQUlfUmxzaU5teG1rYjBhV1QyaTltdDIwX1hHV0c5QU5wSUZXN25nbTJvbUl0WUFmT3A3RUcteERCUUJWS05PWHlCWEVFQnFoMg?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00005.HK",
+      "stockName": "匯豐控股",
+      "sector": "國際銀行",
+      "weightPct": 37.63
     },
     {
-      "title": "建行完成董事會及核數師相應換屆安排，A/H股中期分紅流程12月上旬有序推進",
-      "source": "財聞網 / 公告",
-      "publishedAt": "2026-12-07 17:20",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00939",
+      "title": "Boss Energy Ltd (B8Y.DU) 的分析師見解、目標價與建議",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-08 09:42",
+      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE55ZFlPMS1UWXdKa1AtM21zcmhYRXJjWHZqR1IwTDFMYnZHRjNuUHJwLVNXbHdtUkQwMEJXRFdZUzZmTHdyNXdRWC14aEdBV01ta0s1UFRsdzc4WFdwVHlrUnVkVmluVVB0WDFJ?oc=5",
       "sentiment": "neutral",
-      "impact": "管治運作平穩，12月3日除淨後走勢硬淨。",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00728.HK",
+      "stockName": "中國電信",
+      "sector": "電訊營運",
+      "weightPct": 2.88
+    },
+    {
+      "title": "Groupe LDLC SA (6CE.HA) 互動股市圖表",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-08 09:22",
+      "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBzR05HVG1FbW5lalhKaG5YSkJybFRpVF9haDhEVE15VUV5cUx6TG1adTlZZ2RKbDY1cXZrQnV3Y1k0QmhXZEUyZUhoOF8xbjJva2RsSlZfT3JVMllv?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00728.HK",
+      "stockName": "中國電信",
+      "sector": "電訊營運",
+      "weightPct": 2.88
+    },
+    {
+      "title": "中國電信香港AI智算中心揭幕孫東：致力發展AI成香港關鍵產業- 財經",
+      "source": "香港文匯報",
+      "publishedAt": "2026-12-07 17:32",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBIdE5jZ2lxWDA0cmdBS0JJYXlnOUJkTGQwVVJ5NndKZDVZTzFDRXBGZFJrdUtLQnRTWjRscG1PQ0hvelpubDJ5cnlqSTdLb0xVbHdUUzlXU21WTXR6UGZ1X040dlJzWXZmUXNhaG9IMS10eWxzaFdv?oc=5",
+      "sentiment": "positive",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
+      "stockCode": "00728.HK",
+      "stockName": "中國電信",
+      "sector": "電訊營運",
+      "weightPct": 2.88
+    },
+    {
+      "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+      "source": "香港01",
+      "publishedAt": "2026-12-07 16:52",
+      "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
+      "sentiment": "positive",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
+      "stockCode": "03988.HK",
+      "stockName": "中國銀行",
+      "sector": "內銀金融",
+      "weightPct": 16.06
+    },
+    {
+      "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+      "source": "香港01",
+      "publishedAt": "2026-12-07 16:52",
+      "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
+      "sentiment": "positive",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
+      "stockCode": "01398.HK",
+      "stockName": "工商銀行",
+      "sector": "內銀金融",
+      "weightPct": 10.54
+    },
+    {
+      "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+      "source": "香港01",
+      "publishedAt": "2026-12-07 16:52",
+      "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
+      "sentiment": "positive",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
       "stockCode": "00939.HK",
       "stockName": "建設銀行",
       "sector": "內銀金融",
       "weightPct": 6.57
+    },
+    {
+      "title": "收息股2026│盤點20隻高息股 派息高達8厘 入場費股息率一文看清",
+      "source": "香港01",
+      "publishedAt": "2026-12-07 16:52",
+      "link": "https://news.google.com/rss/articles/CBMilwNBVV95cUxNYzZkSkVrR3JQZ2NEeVZ3clJSLW4xNjdPZDd6YkVkTWJaOWdmbi01b0tFQl9mcGFWWTI3X1hvWnBZWlJOZEpsWUt3YXFkRS1OZFdrM1VtMFB3Z0w1eFgxY09TVEpQUGg2OUNfNVRCdG9jWk9pQklwM2ZqR2RUTHM4b0V5UnJSU3VCaVVlUXEwMXF0ZkpSM1Z2NWZCSVRQUHNXeng0REJNeFFzUXk4NWQzTDhlNVVsZjk1UmZLOWxPT1h6czJKRXl0S3BQVVl0WFp1TEUzUWZDUy1jdkUxM2xEbVVLNUNkSzc0ZE1YYWUxT3pEMi0xTDFZT1FmQ2hHM05DX2RzNkhtLUF2S1RoUWtsUmpBNDQ4WFZGa194LXNuaXVlcjJzalRaR1JJTktwTjAyVURfQnB3ZFA4NUpXN1pOcHFKMHlIUjVHaDVXUFQzZWJtVlpUTGVNRlhWcGdZX1VfWTlET3htd3M5Y1RzUDdzRHlvZXRnZHFIdVpZUWVRUGYtLTRyaVB4VlZYTjZoVEt3M0x6bElyaw?oc=5",
+      "sentiment": "positive",
+      "impact": "消息偏向正面，有助支撐市場對盈利或派息前景的信心。",
+      "stockCode": "00003.HK",
+      "stockName": "香港中華煤氣",
+      "sector": "公用事業",
+      "weightPct": 5.26
     },
     {
       "title": "受新能源車行業週期及車型迭代影響，階段性營收與利潤承壓，機構評級存在分歧",
@@ -1988,28 +1826,52 @@
       "weightPct": 0.17
     },
     {
-      "title": "中行持續擴大跨境金融、貿易融資及綠色信貸佈局，不良貸款率維持微降趨勢",
-      "source": "香港經濟日報",
-      "publishedAt": "2026-12-07 16:20",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=03988",
-      "sentiment": "positive",
-      "impact": "海外及外匯業務優勢獨具，有效對沖內地單一市場息差波動。",
-      "stockCode": "03988.HK",
-      "stockName": "中國銀行",
-      "sector": "內銀金融",
-      "weightPct": 16.06
+      "title": "聯想匯豐七四購Ａ(@EC) (18377.HK)",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-07 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1TV2F1ZTR2R3NfdGRMTm9zWGxlMC01WGZhVk51LTRiWTZUQTZ5Nk83aFUyVm02bWRKY2p4X2pPa2owdGFrNm9hQUMweWtLZkxlLUpUSHBvTDdBWERyejAwR2M4Tmw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00005.HK",
+      "stockName": "匯豐控股",
+      "sector": "國際銀行",
+      "weightPct": 37.63
     },
     {
-      "title": "高盛、野村、中金等大行維持京東健康「買入」評級，目標價區間看51至62港元",
-      "source": "富途資訊 / Investing.com",
-      "publishedAt": "2026-12-07 15:10",
-      "link": "https://www.futunn.com/hk/stock/06618-HK",
-      "sentiment": "positive",
-      "impact": "機構目標價較現價具逾四至七成修復空間。",
-      "stockCode": "06618.HK",
-      "stockName": "京東健康",
-      "sector": "互聯網醫療",
-      "weightPct": 1.19
+      "title": "HSBC Portfolios World Sel 3 AMFLXHSGD (0P0001H6MI.SI) 公司概況及事件",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-07 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9HY2U1ZW9hUXJJV2JXRzZXQXlkdVpqT0FIbXVLdG85QzBWLTVfWWVVXzNuM2YzaHZZVDJvcjh6b2sxbEpHZGdFR0NqZzlodWNVbFM3UjFXbWJGQUNTTlBsT0YzYV85N3pL?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00005.HK",
+      "stockName": "匯豐控股",
+      "sector": "國際銀行",
+      "weightPct": 37.63
+    },
+    {
+      "title": "HSBC GIF Global IG Sec Credit Bd ZM1HJPY (0P0001D3FP.T) 持股",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-07 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9ZSk5qa3R1WDNsQkRHdFRGMHpFanRrN1Q1OHBoYUYzQkNsTENHeFNGNFQwTEJQNmNsR0cyY0UtTUF1UDRLUmlKaTh3RmJqWGNTQmsyM1liaEcyX3BJNXdZczJNemdZT1E4?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00005.HK",
+      "stockName": "匯豐控股",
+      "sector": "國際銀行",
+      "weightPct": 37.63
+    },
+    {
+      "title": "Argyle Resources Corp (ME00.HA) 公司概況及事件",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-07 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBxZmhLUnRxLVZWT2FDelVuWWNCRHRTbTl4M0tobEtSTENhaVB0QnlBWldOMVV5cGpycm5hQzl1OEVmSnFzUXU1bVRUek0ybDNMYW5lWWhpWlY2emEzRFZBYg?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01810.HK",
+      "stockName": "小米集團－Ｗ",
+      "sector": "科技與電動車",
+      "weightPct": 4.55
     },
     {
       "title": "現價對應股息率達5.6%–6.0%，中長線高息價值吸引部分價值資金逢低關注",
@@ -2024,64 +1886,148 @@
       "weightPct": 2.5
     },
     {
-      "title": "機構共識仍看好阿里巴巴低估值與龐大現金儲備，大行平均目標價約159港元",
-      "source": "富途資訊",
-      "publishedAt": "2026-12-07 10:45",
-      "link": "https://www.futunn.com/hk/stock/09988-HK",
-      "sentiment": "positive",
-      "impact": "估值已消化大量悲觀預期，一旦AI變現提速具備顯著估值彈性。",
-      "stockCode": "09988.HK",
-      "stockName": "阿里巴巴－Ｗ",
-      "sector": "科技與電商",
-      "weightPct": 1.71
-    },
-    {
-      "title": "中石化2026年中期息每股派0.105元人幣（約0.1223港元）按年提升，現價股息率逾5%",
-      "source": "經濟通 / StockFisher",
-      "publishedAt": "2026-12-06 15:00",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_dividend.php?code=00386",
-      "sentiment": "positive",
-      "impact": "PB僅0.58倍兼高派息政策，提供充足下行安全墊。",
-      "stockCode": "00386.HK",
-      "stockName": "中國石油化工股份",
-      "sector": "能源石油",
-      "weightPct": 2.96
-    },
-    {
-      "title": "工銀亞洲深化香港大宗商品貿易、供應鏈金融及綠色轉型服務佈局",
-      "source": "致富證券資訊",
-      "publishedAt": "2026-12-06 11:15",
-      "link": "https://www.etnet.com.hk/www/tc/stocks/realtime/quote_news.php?code=01398",
+      "title": "全球手機｜內存成本暴漲400% 「小米18」周四發佈兼預告加價 惟股價一個月蒸發兩成",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-07 13:09",
+      "link": "https://news.google.com/rss/articles/CBMiigNBVV95cUxPQUV0YkROVlk5N24tTDVVYXBtaWRGT2kzZG1rZUlNcUVfWWxjOXVsZWZSQTlqYnduYlBfQzdEWWNoeWhLdUNTZ0RPNWJnanZEV0hVUVdSN1RWUW9QVTNITDY0R0hXS01wTmVCMG05WmZ3NjBQZkhUdE1vOGEwUGg3YXkxbXdFY09aMHU0TGR2TDRSZzBLZFVFbGJWTm9oLTRnb1pOTm1jbmVBLTNYemU0WDJ5bEVpb0NQYnMtU2dkekE1TlV5WXIzaXU0cjV6ZGxCT1NIVEVoZ1pSUzhneU1qUVZYUkF1WExjT3pEbllJZElqQzZibjdwaTNER0hvc1lMR3djWmprdElrR3I1aV9KOGxwSFBCanJQRll6cDhzcjlPdUdUZk11dHlITW9rbG5yZGNMc2JCWXI0VFJqcVBmT1NUNXpPVGRmSC10VGNvUUowM0RNNlc4R29BclNDZ0tDNXB0MjFwbDAyS21pMjEyY0c0bDhUSHgwQlVFLU10T3ZPbnBZUFAwQjZB?oc=5",
       "sentiment": "neutral",
-      "impact": "拓展香港離岸非息收入來源，屬中長線正面結構性舉措。",
-      "stockCode": "01398.HK",
-      "stockName": "工商銀行",
-      "sector": "內銀金融",
-      "weightPct": 10.54
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01810.HK",
+      "stockName": "小米集團－Ｗ",
+      "sector": "科技與電動車",
+      "weightPct": 4.55
     },
     {
-      "title": "瑞銀維持中國電信「買入」評級及目標價5.70港元，看好成本控制與主業韌性",
-      "source": "富途資訊 / 瑞銀報告",
-      "publishedAt": "2026-12-06 11:00",
-      "link": "https://www.futunn.com/hk/stock/00728-HK",
-      "sentiment": "positive",
-      "impact": "外資大行目標價較現價存在逾30%潛在空間，有助穩定估值中樞。",
+      "title": "Xtract One Technologies Inc (0PL.HA) 分析師評級、估計和預測",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-06 15:18",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MWF9yelJsSGlKQ050QVJ3YWtmV2NUWngtYUVmTkVFanJXbUs4c1dveUhhcWx5elhnVHBjRWozSk15Nk9rYzc0b1A3X0NzalN0RWtlckZHQUVzcUpNTEJPSw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00939.HK",
+      "stockName": "建設銀行",
+      "sector": "內銀金融",
+      "weightPct": 6.57
+    },
+    {
+      "title": "小米（1810.HK）業績｜盈利受壓仍獲追捧，復甦訊號是否已經顯現？",
+      "source": "www.fsmglobal.hk",
+      "publishedAt": "2026-12-06 02:29",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA3QU1pVklyR3pUTVcyOHlldE5uYmlKdjFOV1ZWdWE4aU5mRGhyekpkNS0wVGZydjBUOUtmNm1MSXlsc3B6Rjg3X3ZzdWxiSFF3QkFOVmpYTlY1SDdIdm5rcHNLZGtUUQ?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "01810.HK",
+      "stockName": "小米集團－Ｗ",
+      "sector": "科技與電動車",
+      "weightPct": 4.55
+    },
+    {
+      "title": "INTC Jul 2027 55.000 call (INTC270716C00055000) 股價、新聞、報價和記錄",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-05 12:37",
+      "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE45U3AyRm82QVY5YldlZzNmS0w2QW10c3k3eFNmNkNrVk9FQ241NThGOXRXTldYQUtHSEx4ZktnV0lZNUFfZ01QSnpYeU9kaC1MZzBvYVN1RnRXajlabGJab3JSX1NQQQ?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
       "stockCode": "00728.HK",
       "stockName": "中國電信",
       "sector": "電訊營運",
       "weightPct": 2.88
     },
     {
-      "title": "煤氣委任楊軍出任執行董事兼數智化及智慧生活業務營運總裁（12月1日生效）",
-      "source": "富途資訊",
-      "publishedAt": "2026-12-02 18:10",
-      "link": "https://www.futunn.com/hk/stock/00003-HK",
+      "title": "中國平安 | 2318.HK 股價走勢與即時報價",
+      "source": "BigGo 財經",
+      "publishedAt": "2026-12-05 10:44",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBZcEVxNmpqYW02Q0Z0b2tKakxuTHNOaHZhN2kwMi1VSU5jdFo2YWMxYlBxWHVRNWpXenRTVG93QUJtMnh5VTZiVndHMXhRbVF3Wm53Xw?oc=5",
       "sentiment": "neutral",
-      "impact": "管理層強化數碼化與延伸業務變現能力，屬正面管治微調。",
-      "stockCode": "00003.HK",
-      "stockName": "香港中華煤氣",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "06618.HK",
+      "stockName": "京東健康",
+      "sector": "互聯網醫療",
+      "weightPct": 1.19
+    },
+    {
+      "title": "(CMWCD) 股份主要持股人",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-04 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE12a1JlQ0h1WjNnVTcyTlN3M25yWERYdWRYcTJLc2w5VUxYWk9xX0sxYnhUX3ZEYkk3VEdBSVJRSFR6eHU4UVV5MmJlY2VCdkpoZ291Z3NjVlRXa09YX3c?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "09988.HK",
+      "stockName": "阿里巴巴－Ｗ",
+      "sector": "科技與電商",
+      "weightPct": 1.71
+    },
+    {
+      "title": "台新MSCI中國(00703)持股明細總覽",
+      "source": "口袋證券",
+      "publishedAt": "2026-12-04 16:00",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXem5XS2dfTlJsN3JSSU1UZGFnZnlwSHg2VjRRa3lKSEE5RW5CMkVYRXpoWmlKbjlDMGtNM0ZMR3k1LXZGUWNHdUhwdlNQRGxMNjdwOWk4UWJXN2s?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "06618.HK",
+      "stockName": "京東健康",
+      "sector": "互聯網醫療",
+      "weightPct": 1.19
+    },
+    {
+      "title": "字節巴西數據中心融資生變 銀行團擬暫緩該項目貸款",
+      "source": "台視全球資訊網",
+      "publishedAt": "2026-12-04 12:35",
+      "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa1VCNnNNTlI5MkprX1BuaVFwWTJ6VWdVMmltWXdzaE9wVFJ1QlluRll3NjBmdm9mbmc2a0xVUHc3MFJ2Y3R3M041TTVDclk3OU9kSWx3TkJfWEhyb0pDZ3ZVMU1OanU2eWlaQWdDY2ZlNjVaTGczY1pwU1lZZUZPc1B0QUVMQ0I2Q3Uxbl9yMkttQQ?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "03988.HK",
+      "stockName": "中國銀行",
+      "sector": "內銀金融",
+      "weightPct": 16.06
+    },
+    {
+      "title": "Meteoric Resources Ltd (RNF.HA) 股價、新聞、報價和記錄",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-04 07:34",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1rZERVSVlSWnE2N0Z3U2NPU1hCaGpjYmpFZ2d2ZW9VNVBlVjd0dC1jbmpFcW5SZkFYWHR3NWhlVjdPTENnVkVPRjUxbjJmeUVGcUEwTDRDZ1dGdGVEQUg1XzFSSQ?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00939.HK",
+      "stockName": "建設銀行",
+      "sector": "內銀金融",
+      "weightPct": 6.57
+    },
+    {
+      "title": "ANZ Bank New Zealand Limited (ANBHC.NZ) 股價、新聞、報價和記錄",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-04 06:04",
+      "link": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9XbC1ucXRXQlNsNjdJV19EdUxwWlJUOHp1S2RkWC1FU2JKcXZlZFlBSndhZDItTXpOQTg5MFVBRWVhRDg0RXNrQmc0bVJVWktZeXR1UmRLdw?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00939.HK",
+      "stockName": "建設銀行",
+      "sector": "內銀金融",
+      "weightPct": 6.57
+    },
+    {
+      "title": "拆股日曆:",
+      "source": "Yahoo 財經",
+      "publishedAt": "2026-12-04 02:45",
+      "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNMl8yakxnZThGS3hzSVJmQ2dIWFd4T2lxUnR2RXljNXRQNC1Wb2VsWVRTR2dGNFlTaDZpaS1HTERpMGl5cGlDaHY4WXRpZWZXVmFmV1hSUG5ERFkwejF4X2ZMSVV6N3Z0T0dmaWVvSnNsaWJaeXdPN21BcHZ0aVNzaG9FT2RKQmxqemg1SWVBLVVvR2c?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "03988.HK",
+      "stockName": "中國銀行",
+      "sector": "內銀金融",
+      "weightPct": 16.06
+    },
+    {
+      "title": "【002】中電2024至2028年發展計劃資本開支獲准增至約542億元 新增開支用於加快北都發展",
+      "source": "香港經濟日報HKET",
+      "publishedAt": "2026-12-03 21:05",
+      "link": "https://news.google.com/rss/articles/CBMi-wNBVV95cUxPUjRCWWpuTlB4bTBQUGxWVlhPOGFtQlVlRlpvdjlvcWdxc1BLSkNnbHBVQ0ZfeTJWbmZSY2UxMlpVM1cwTFFVZmUzWUE5aWNZUHcwdG43aGFROEp0bEtoZjQtV01WaEFDT296OVNzYi14S09YVkxxSUhLbXItLWZrc2hwR0JpbUZKNXBsdTJPNGR1eUlWWmp6X1VzcnRsT2wxbmc4b3o2V2oxRFZRdk5sRE8zU2dNak4tSXVLb2tGbnJxYS02WWFKVjY0VE80OFUtYlZWMW1QVDVNMnR6bC1rMGE4NHNqRkM0OVEyRHM0Rkl3aUFraTJiakpnS1dud0RuNUtLZEJlRklYQkJxbnRYRlBvT29XaVpYdElkdE1Jb19TbEtuTklNbEE4WllkYUlmZEhyQmRza0M0ZlJKYTRad3dud2dUZDQtOGxZa2VGZklVTXZ0V3diUzdRblpnaVB4aVpIemkwRnRRN29rOS1lZ0hfNy1vVHE3OTl6TXlMNGJpLWQ4WG9zTjBDVl9JcXNjRW1UMDE0b3dJaldLUjJtc3NCbEgzOEJrZ0NhLXV1bTFCUGVMNlhrY0Eyc1hIbWhfcXRHVU0zWVNvQkNoMTRuTlhoWTRKTEdoMElpMGs4WWZMWE1sMklwSzVwdW1mbXR6T3JORzRodzhHS0E?oc=5",
+      "sentiment": "neutral",
+      "impact": "屬於常規營運或行業追蹤資訊，對估值中樞影響中性。",
+      "stockCode": "00002.HK",
+      "stockName": "中電控股",
       "sector": "公用事業",
-      "weightPct": 5.26
+      "weightPct": 7.96
     }
   ]
 }
