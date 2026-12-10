@@ -1,0 +1,283 @@
+{
+  "portfolioName": "Carl",
+  "currency": "HKD",
+  "lastManualUpdate": "2026-12-10 16:08",
+  "stocks": [
+    {
+      "code": "00005.HK",
+      "yahooSymbol": "0005.HK",
+      "name": "匯豐控股",
+      "nameEn": "HSBC Holdings",
+      "sector": "國際銀行",
+      "newsQueries": ["匯豐控股 0005.HK", "HSBC 0005 股價 業績 股息"],
+      "lots": [
+        { "id": "hsbc-1", "shares": 4400, "entryPrice": 60.000, "note": "核心收息長倉" }
+      ],
+      "snapshot": {
+        "price": 127.900,
+        "change": 0.400,
+        "changePct": 0.314,
+        "pe": 13.57,
+        "pb": 1.59,
+        "exDivDate": "2026/11/05",
+        "lastDividend": "美元 0.1000 (可選擇英鎊或港元)",
+        "estAnnualDivHkd": 5.15
+      }
+    },
+    {
+      "code": "03988.HK",
+      "yahooSymbol": "3988.HK",
+      "name": "中國銀行",
+      "nameEn": "Bank of China",
+      "sector": "內銀金融",
+      "newsQueries": ["中國銀行 3988.HK", "中行 03988 業績 派息"],
+      "lots": [
+        { "id": "boc-1", "shares": 25000, "entryPrice": 3.950, "note": "第一批低位建倉" },
+        { "id": "boc-2", "shares": 8000, "entryPrice": 5.040, "note": "第二批加倉" },
+        { "id": "boc-3", "shares": 9000, "entryPrice": 5.470, "note": "第三批加倉" }
+      ],
+      "snapshot": {
+        "price": 5.720,
+        "change": 0.045,
+        "changePct": 0.793,
+        "pe": 6.94,
+        "pb": 0.61,
+        "exDivDate": "2026/12/02",
+        "lastDividend": "人民幣 0.1190",
+        "estAnnualDivHkd": 0.265
+      }
+    },
+    {
+      "code": "01398.HK",
+      "yahooSymbol": "1398.HK",
+      "name": "工商銀行",
+      "nameEn": "ICBC",
+      "sector": "內銀金融",
+      "newsQueries": ["工商銀行 1398.HK", "工行 01398 業績 派息"],
+      "lots": [
+        { "id": "icbc-1", "shares": 11000, "entryPrice": 4.862, "note": "第一批建倉" },
+        { "id": "icbc-2", "shares": 10000, "entryPrice": 6.900, "note": "第二批加倉" }
+      ],
+      "snapshot": {
+        "price": 7.505,
+        "change": -0.005,
+        "changePct": -0.067,
+        "pe": 6.74,
+        "pb": 0.62,
+        "exDivDate": "2026/10/09",
+        "lastDividend": "人民幣 0.1511 (約相等於 0.177332 港元, 可選擇以人民幣或港幣收取股息)",
+        "estAnnualDivHkd": 0.345
+      }
+    },
+    {
+      "code": "00002.HK",
+      "yahooSymbol": "0002.HK",
+      "name": "中電控股",
+      "nameEn": "CLP Holdings",
+      "sector": "公用事業",
+      "newsQueries": ["中電控股 0002.HK", "中電 00002 電費 股息 業績"],
+      "lots": [
+        { "id": "clp-1", "shares": 1500, "entryPrice": 65.805, "note": "防禦公用收息" }
+      ],
+      "snapshot": {
+        "price": 79.400,
+        "change": -0.400,
+        "changePct": -0.501,
+        "pe": 19.16,
+        "pb": 1.86,
+        "exDivDate": "2026/12/02",
+        "lastDividend": "港元 0.6300",
+        "estAnnualDivHkd": 3.15
+      }
+    },
+    {
+      "code": "00939.HK",
+      "yahooSymbol": "0939.HK",
+      "name": "建設銀行",
+      "nameEn": "China Construction Bank",
+      "sector": "內銀金融",
+      "newsQueries": ["建設銀行 0939.HK", "建行 00939 業績 派息"],
+      "lots": [
+        { "id": "ccb-1", "shares": 10000, "entryPrice": 6.580, "note": "內銀高息持倉" }
+      ],
+      "snapshot": {
+        "price": 9.830,
+        "change": 0.020,
+        "changePct": 0.204,
+        "pe": 6.78,
+        "pb": 0.67,
+        "exDivDate": "2026/12/03",
+        "lastDividend": "人民幣 0.2010",
+        "estAnnualDivHkd": 0.445
+      }
+    },
+    {
+      "code": "00003.HK",
+      "yahooSymbol": "0003.HK",
+      "name": "香港中華煤氣",
+      "nameEn": "Towngas",
+      "sector": "公用事業",
+      "newsQueries": ["香港中華煤氣 0003.HK", "煤氣 00003 股息 業績 業務"],
+      "lots": [
+        { "id": "towngas-1", "shares": 11000, "entryPrice": 8.000, "note": "公用收息股" }
+      ],
+      "snapshot": {
+        "price": 7.155,
+        "change": -0.055,
+        "changePct": -0.763,
+        "pe": 23.46,
+        "pb": 2.25,
+        "exDivDate": "2026/08/31",
+        "lastDividend": "港元 0.1200",
+        "estAnnualDivHkd": 0.35
+      }
+    },
+    {
+      "code": "01810.HK",
+      "yahooSymbol": "1810.HK",
+      "name": "小米集團－Ｗ",
+      "nameEn": "Xiaomi Corp",
+      "sector": "科技與電動車",
+      "newsQueries": ["小米集團 1810.HK", "小米汽車 01810 業績 股價"],
+      "lots": [
+        { "id": "xiaomi-1", "shares": 2800, "entryPrice": 31.659, "note": "科技成長配置" }
+      ],
+      "snapshot": {
+        "price": 24.280,
+        "change": -0.380,
+        "changePct": -1.541,
+        "pe": 13.44,
+        "pb": 2.13,
+        "exDivDate": "N/A",
+        "lastDividend": "N/A",
+        "estAnnualDivHkd": 0
+      }
+    },
+    {
+      "code": "00386.HK",
+      "yahooSymbol": "0386.HK",
+      "name": "中國石油化工股份",
+      "nameEn": "Sinopec",
+      "sector": "能源石油",
+      "newsQueries": ["中國石化 0386.HK", "中石化 00386 油價 派息 業績"],
+      "lots": [
+        { "id": "sinopec-1", "shares": 10000, "entryPrice": 4.000, "note": "高息能源股" }
+      ],
+      "snapshot": {
+        "price": 4.430,
+        "change": -0.080,
+        "changePct": -1.774,
+        "pe": 14.87,
+        "pb": 0.58,
+        "exDivDate": "2026/09/21",
+        "lastDividend": "人民幣 0.1050 (約相等於 0.1223 港元)",
+        "estAnnualDivHkd": 0.30
+      }
+    },
+    {
+      "code": "00728.HK",
+      "yahooSymbol": "0728.HK",
+      "name": "中國電信",
+      "nameEn": "China Telecom",
+      "sector": "電訊營運",
+      "newsQueries": ["中國電信 0728.HK", "中電信 00728 雲業務 派息 業績"],
+      "lots": [
+        { "id": "ct-1", "shares": 10000, "entryPrice": 4.500, "note": "中特估電訊收息" }
+      ],
+      "snapshot": {
+        "price": 4.310,
+        "change": -0.020,
+        "changePct": -0.462,
+        "pe": 10.67,
+        "pb": 0.77,
+        "exDivDate": "2026/09/02",
+        "lastDividend": "人民幣 0.1606 (約相等於 0.185633 港元)",
+        "estAnnualDivHkd": 0.285
+      }
+    },
+    {
+      "code": "00857.HK",
+      "yahooSymbol": "0857.HK",
+      "name": "中國石油股份",
+      "nameEn": "PetroChina",
+      "sector": "能源石油",
+      "newsQueries": ["中國石油 0857.HK", "中石油 00857 油價 業績 派息"],
+      "lots": [
+        { "id": "petro-1", "shares": 4000, "entryPrice": 18.000, "note": "歷史高位長線持倉" }
+      ],
+      "snapshot": {
+        "price": 9.330,
+        "change": -0.285,
+        "changePct": -2.964,
+        "pe": 9.75,
+        "pb": 0.95,
+        "exDivDate": "2026/09/10",
+        "lastDividend": "人民幣 0.2600 (約相等於 0.30047 港元)",
+        "estAnnualDivHkd": 0.54
+      }
+    },
+    {
+      "code": "09988.HK",
+      "yahooSymbol": "9988.HK",
+      "name": "阿里巴巴－Ｗ",
+      "nameEn": "Alibaba Group",
+      "sector": "科技與電商",
+      "newsQueries": ["阿里巴巴 9988.HK", "阿里 09988 AI 雲業務 回購 業績"],
+      "lots": [
+        { "id": "baba-1", "shares": 300, "entryPrice": 233.000, "note": "歷史高位科技股" }
+      ],
+      "snapshot": {
+        "price": 85.300,
+        "change": -0.500,
+        "changePct": -0.583,
+        "pe": 13.18,
+        "pb": 1.36,
+        "exDivDate": "2026/06/10",
+        "lastDividend": "美元 0.1313",
+        "estAnnualDivHkd": 1.02
+      }
+    },
+    {
+      "code": "06618.HK",
+      "yahooSymbol": "6618.HK",
+      "name": "京東健康",
+      "nameEn": "JD Health",
+      "sector": "互聯網醫療",
+      "newsQueries": ["京東健康 6618.HK", "京東健康 06618 業績 醫藥電商"],
+      "lots": [
+        { "id": "jdh-1", "shares": 500, "entryPrice": 135.000, "note": "互聯網醫療長線持倉" }
+      ],
+      "snapshot": {
+        "price": 35.660,
+        "change": 1.480,
+        "changePct": 4.330,
+        "pe": 18.86,
+        "pb": 1.71,
+        "exDivDate": "N/A",
+        "lastDividend": "N/A",
+        "estAnnualDivHkd": 0
+      }
+    },
+    {
+      "code": "09927.HK",
+      "yahooSymbol": "9927.HK",
+      "name": "賽力斯",
+      "nameEn": "Seres Group",
+      "sector": "科技與電動車",
+      "newsQueries": ["賽力斯 9927.HK", "賽力斯 問界 港股 09927 銷量 業績"],
+      "lots": [
+        { "id": "seres-1", "shares": 100, "entryPrice": 131.500, "note": "新能源車觀察倉" }
+      ],
+      "snapshot": {
+        "price": 26.140,
+        "change": 0.860,
+        "changePct": 3.402,
+        "pe": 6.39,
+        "pb": 1.00,
+        "exDivDate": "2026/05/06",
+        "lastDividend": "人民幣 0.8000 (約相等於 0.913 港元)",
+        "estAnnualDivHkd": 0.913
+      }
+    }
+  ]
+}

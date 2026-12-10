@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Carl 投資組合" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Carl 港股投資組合智能分析系統｜每日新聞與深度評估</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="light" data-color-scheme="hk">
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">C</div>
+          <div>
+            <div class="brand-title">Carl 港股投資組合智能系統</div>
+            <div class="brand-sub" id="headerSubtitle">載入最新組合數據中…</div>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="date-picker-wrap" title="切換歷史每日報告">
+            <span class="sr-only">報告日期</span>
+            <select id="dateSelect" class="select-pill"></select>
+          </label>
+
+          <button id="colorSchemeBtn" class="btn-ghost" title="切換漲跌顏色習慣">
+            綠升紅跌
+          </button>
+
+          <button id="themeToggleBtn" class="btn-ghost" title="切換深淺色主題">
+            深色
+          </button>
+
+          <button id="refreshNowBtn" class="btn-primary">
+            <span class="btn-dot"></span>
+            <span id="refreshBtnText">立即在線更新</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab active" data-tab="overview" role="tab">組合總覽</button>
+        <button class="nav-tab" data-tab="holdings" role="tab">持股與每日深度分析 <span class="tab-count" id="tabStockCount">13</span></button>
+        <button class="nav-tab" data-tab="news" role="tab">每日新聞中心 <span class="tab-count" id="tabNewsCount">0</span></button>
+        <button class="nav-tab" data-tab="editor" role="tab">分批持倉管理</button>
+        <button class="nav-tab" data-tab="sync" role="tab">雲端自動更新與設定</button>
+      </nav>
+    </header>
+
+    <!-- Toast Banner -->
+    <div id="toastBanner" class="toast hidden" role="status"></div>
+
+    <!-- Main Container -->
+    <main class="main-container">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel active">
+        <div id="kpiGrid" class="kpi-grid"></div>
+
+        <!-- CIO Daily Brief -->
+        <div class="card cio-card">
+          <div class="card-header">
+            <div>
+              <div class="eyebrow">DAILY PORTFOLIO INTELLIGENCE</div>
+              <h2 class="card-title">今日投資組合總評與重點摘要</h2>
+            </div>
+            <span id="engineBadge" class="badge badge-info">AI 深度研究引擎</span>
+          </div>
+          <p id="cioBriefText" class="cio-brief"></p>
+          <div id="riskAlertsList" class="alerts-grid"></div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">行業板塊分佈與集中度</h3>
+                <p class="card-sub">按最新市值計算各行業權重</p>
+              </div>
+            </div>
+            <div id="sectorChartContainer" class="sector-chart-layout"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">個股帳面盈虧貢獻排行</h3>
+                <p class="card-sub">單位：港元（HK$）</p>
+              </div>
+            </div>
+            <div id="pnlBarContainer" class="pnl-bars"></div>
+          </div>
+        </div>
+
+        <!-- Today's Movers & Rating Overview -->
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">今日表現異動焦點</h3>
+                <p class="card-sub">按單日升跌幅排序（點擊查看深度分析）</p>
+              </div>
+            </div>
+            <div id="moversList" class="movers-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">每日個股評級矩陣</h3>
+                <p class="card-sub">快速掌握 13 隻持股的當前操作定位</p>
+              </div>
+            </div>
+            <div id="ratingMatrix" class="rating-matrix"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: HOLDINGS & DAILY ANALYSIS -->
+      <section id="tab-holdings" class="tab-panel">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" id="holdingSearch" class="input-field" placeholder="搜尋股票名稱或代號（如 匯豐、03988）…" />
+            <select id="sectorFilter" class="select-pill">
+              <option value="ALL">全部行業</option>
+            </select>
+            <select id="ratingFilter" class="select-pill">
+              <option value="ALL">全部評級</option>
+              <option value="core_hold">核心持有</option>
+              <option value="buy">逢低吸納</option>
+              <option value="hold">謹慎持有</option>
+              <option value="trim">觀察減持</option>
+              <option value="review">深度檢討</option>
+            </select>
+          </div>
+          <div class="toolbar-right">
+            <select id="sortSelect" class="select-pill">
+              <option value="marketValue">排序：市值由高至低</option>
+              <option value="pnl">排序：帳面盈利由高至低</option>
+              <option value="pnlPct">排序：盈利%由高至低</option>
+              <option value="changePct">排序：今日升跌幅</option>
+              <option value="score">排序：AI綜合評分</option>
+              <option value="divYieldPct">排序：現價股息率</option>
+            </select>
+            <button id="expandAllLotsBtn" class="btn-secondary">展開分批明細</button>
+          </div>
+        </div>
+
+        <div class="card table-card">
+          <div class="table-scroll">
+            <table class="data-table" id="holdingsTable">
+              <thead>
+                <tr>
+                  <th>股票 / 板塊</th>
+                  <th class="num">現價 / 今日</th>
+                  <th class="num">近15日走勢</th>
+                  <th class="num">持股 / 均價</th>
+                  <th class="num">市值 / 佔比</th>
+                  <th class="num">帳面盈虧</th>
+                  <th class="num">PE / PB / 股息率</th>
+                  <th>每日評級與評分</th>
+                  <th class="num">分析</th>
+                </tr>
+              </thead>
+              <tbody id="holdingsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Full 13-stock Daily Evaluation Cards Grid -->
+        <div class="section-heading">
+          <h3>全部 13 隻持股・今日詳細評估總覽卡片</h3>
+          <span class="muted">點擊任意卡片展開完整基本面、成本策略及個股新聞</span>
+        </div>
+        <div id="analysisCardsGrid" class="analysis-cards-grid"></div>
+      </section>
+
+      <!-- TAB 3: DAILY NEWS HUB -->
+      <section id="tab-news" class="tab-panel">
+        <div class="toolbar">
+          <div class="toolbar-left">
+            <input type="search" id="newsSearch" class="input-field" placeholder="搜尋新聞標題、關鍵字（如 派息、油價、AI）…" />
+            <select id="newsStockFilter" class="select-pill">
+              <option value="ALL">全部 13 隻持股</option>
+            </select>
+          </div>
+          <div class="sentiment-pills" id="newsSentimentPills">
+            <button class="pill active" data-sentiment="ALL">全部新聞</button>
+            <button class="pill" data-sentiment="positive">利好</button>
+            <button class="pill" data-sentiment="neutral">中性</button>
+            <button class="pill" data-sentiment="negative">利淡</button>
+          </div>
+        </div>
+
+        <div id="newsFeedGrid" class="news-feed-grid"></div>
+      </section>
+
+      <!-- TAB 4: PORTFOLIO LOT EDITOR -->
+      <section id="tab-editor" class="tab-panel">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">分批持倉管理（支援中行、工行等多批次紀錄）</h2>
+              <p class="card-sub">修改股數、入市價或新增批次後，系統會即時重新計算總成本、均價、盈虧及各股權重。</p>
+            </div>
+            <div class="editor-top-actions">
+              <button id="addNewStockBtn" class="btn-secondary">+ 新增港股</button>
+              <button id="exportPortfolioBtn" class="btn-secondary">匯出 portfolio.json</button>
+              <button id="resetPortfolioBtn" class="btn-ghost">還原預設</button>
+              <button id="savePortfolioBtn" class="btn-primary">儲存並即時重算</button>
+            </div>
+          </div>
+
+          <div id="editorModeNote" class="info-banner"></div>
+          <div id="editorList" class="editor-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 5: CLOUD SYNC & SETTINGS -->
+      <section id="tab-sync" class="tab-panel">
+        <div class="two-col-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">即時在線更新與 AI 分析設定</h2>
+                <p class="card-sub">系統預設結合 Yahoo Finance 港股報價 + Google News 香港財經新聞 + Gemini AI（無 Key 自動切換量化多因子模型）</p>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <div class="status-box" id="syncStatusBox"></div>
+
+              <div class="form-group">
+                <label class="form-label" for="geminiKeyInput">Gemini API Key（選填，用於一鍵即時生成 AI 深度分析）</label>
+                <input type="password" id="geminiKeyInput" class="input-field full" placeholder="AIzaSy...（留空則使用量化模型或伺服器環境變數）" />
+                <p class="form-hint">僅儲存於你的瀏覽器本機 <code>localStorage</code>，不會外洩。可於 Google AI Studio 免費申請。</p>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="geminiModelSelect">Gemini 模型選擇</label>
+                <select id="geminiModelSelect" class="select-pill full">
+                  <option value="gemini-2.5-flash">gemini-2.5-flash（推薦：速度快、免費額度高）</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro（更深層基本面推演）</option>
+                </select>
+              </div>
+
+              <div class="btn-row">
+                <button id="saveSettingsBtn" class="btn-secondary">儲存設定</button>
+                <button id="triggerFullRefreshBtn" class="btn-primary">立即抓取最新股價、新聞並分析</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">免費雲端每日自動更新部署指南</h2>
+                <p class="card-sub">一次設定，每個港股交易日 17:00 HKT 收市後自動更新在線網址</p>
+              </div>
+            </div>
+
+            <ol class="deploy-steps">
+              <li>
+                <strong>建立 GitHub 倉庫並上傳本專案</strong>
+                <p>在 GitHub 建立一個 repo（建議設為 Public 以免費使用 GitHub Pages，或部署至 Vercel 支援 Private repo），上傳整個 <code>carl-portfolio-hub</code> 資料夾。</p>
+              </li>
+              <li>
+                <strong>加入 Gemini API Secret（可選但強烈推薦）</strong>
+                <p>在 GitHub 倉庫的 <code>Settings → Secrets and variables → Actions</code> 新增 Secret：名稱 <code>GEMINI_API_KEY</code>，填入你的 Google AI Studio API Key（免費即可每日分析全部 13 隻股票）。</p>
+              </li>
+              <li>
+                <strong>啟用 GitHub Pages 或一鍵匯入 Vercel</strong>
+                <p>在 GitHub <code>Settings → Pages</code> 將 Source 設為 <code>GitHub Actions</code>；或直接登入 Vercel 匯入此倉庫即可自動上線，並同時支援線上即時 <code>/api/refresh</code> 按鈕。</p>
+              </li>
+              <li>
+                <strong>全自動排程運作</strong>
+                <p>內置 <code>.github/workflows/daily-update.yml</code> 會於每個星期一至五 <strong>17:00 HKT</strong>（港股 16:08 收市後）自動抓取最新股價、聚合當日新聞、產出 13 股深度評估並發佈新版網頁；你亦可隨時到 Actions 頁點擊 <code>Run workflow</code> 手動觸發。</p>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Stock Deep-Dive Slide-Over Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="stockDrawer" class="stock-drawer hidden" aria-modal="true" role="dialog">
+    <div class="drawer-header">
+      <div id="drawerTitleWrap"></div>
+      <button id="closeDrawerBtn" class="icon-close" aria-label="關閉">✕</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+  </aside>
+
+  <!-- Add New Stock Modal -->
+  <div id="modalBackdrop" class="drawer-backdrop hidden"></div>
+  <div id="addStockModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h3>新增港股持倉</h3>
+      <button id="closeModalBtn" class="icon-close" aria-label="關閉">✕</button>
+    </div>
+    <form id="addStockForm" class="form-stack">
+      <div class="two-col-form">
+        <div class="form-group">
+          <label class="form-label">港股代號（5位數）</label>
+          <input type="text" id="newCode" class="input-field full" placeholder="例如 00700.HK" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">股票中文名稱</label>
+          <input type="text" id="newName" class="input-field full" placeholder="例如 騰訊控股" required />
+        </div>
+      </div>
+      <div class="two-col-form">
+        <div class="form-group">
+          <label class="form-label">行業板塊</label>
+          <select id="newSector" class="select-pill full">
+            <option value="國際銀行">國際銀行</option>
+            <option value="內銀金融">內銀金融</option>
+            <option value="公用事業">公用事業</option>
+            <option value="能源石油">能源石油</option>
+            <option value="電訊營運">電訊營運</option>
+            <option value="科技與電商">科技與電商</option>
+            <option value="科技與電動車">科技與電動車</option>
+            <option value="互聯網醫療">互聯網醫療</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">估算全年每股派息 (HK$)</label>
+          <input type="number" step="0.001" id="newDiv" class="input-field full" value="0" />
+        </div>
+      </div>
+      <div class="two-col-form">
+        <div class="form-group">
+          <label class="form-label">買入股數</label>
+          <input type="number" id="newShares" class="input-field full" placeholder="例如 500" required min="1" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">入市價 (HK$)</label>
+          <input type="number" step="0.001" id="newEntry" class="input-field full" placeholder="例如 380.00" required min="0.001" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">現價快照 (HK$，留空暫同入市價，待在線更新)</label>
+        <input type="number" step="0.001" id="newPrice" class="input-field full" placeholder="選填" />
+      </div>
+      <div class="btn-row end">
+        <button type="button" id="cancelModalBtn" class="btn-ghost">取消</button>
+        <button type="submit" class="btn-primary">加入持倉清單</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
