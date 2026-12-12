@@ -3,7 +3,7 @@ name: Daily HKEX Portfolio Update & Deploy
 on:
   schedule:
     # Every weekday at 09:00 UTC = 17:00 HKT (after HKEX 16:08 close)
-    - cron: "17 0 9 * * 1-5"
+    - cron: "17 9 * * 1-5"
   workflow_dispatch:
   push:
     branches: ["main"]
