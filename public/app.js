@@ -328,14 +328,15 @@ async function detectBackend() {
 }
 
 async function loadData(dateStr = null) {
+  const bust = `t=${Date.now()}`;
   try {
-    const idxRes = await fetch("data/index.json", { cache: "no-store" });
+    const idxRes = await fetch(`data/index.json?${bust}`, { cache: "no-store" });
     if (idxRes.ok) state.index = await idxRes.json();
   } catch {
     state.index = null;
   }
 
-  const targetUrl = dateStr ? `data/history/${dateStr}.json` : "data/latest.json";
+  const targetUrl = dateStr ? `data/history/${dateStr}.json?${bust}` : `data/latest.json?${bust}`;
   const res = await fetch(targetUrl, { cache: "no-store" });
   if (!res.ok) throw new Error(`無法讀取數據檔 ${targetUrl}`);
   let data = await res.json();
