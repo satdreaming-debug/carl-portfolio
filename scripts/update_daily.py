@@ -69,81 +69,305 @@ SECTOR_BENCHMARKS = {
 }
 
 
-def http_get_text(url: str, timeout: int = 12) -> str:
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": USER_AGENT,
-            "Accept": "application/json, application/xml, text/xml, */*",
-            "Accept-Language": "zh-HK,zh-TW;q=0.9,en;q=0.8",
-        },
-    )
+def http_get_text(
+    url: str,
+    timeout: int = 12,
+    extra_headers: dict[str, str] | None = None,
+    encoding: str = "utf-8",
+) -> str:
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, application/xml, text/xml, text/plain, */*",
+        "Accept-Language": "zh-HK,zh-TW;q=0.9,en;q=0.8",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+    req = urllib.request.Request(url, headers=headers)
     ctx = ssl.create_default_context()
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        return resp.read().decode(encoding, errors="replace")
 
 
-def http_post_json(url: str, payload: dict[str, Any], timeout: int = 45) -> dict[str, Any]:
+def http_post_json(
+    url: str,
+    payload: dict[str, Any],
+    timeout: int = 45,
+    extra_headers: dict[str, str] | None = None,
+) -> dict[str, Any]:
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+    headers = {
+        "Content-Type": "application/json; charset=utf-8",
+        "User-Agent": USER_AGENT,
+    }
+    if extra_headers:
+        headers.update(extra_headers)
     req = urllib.request.Request(
         url,
         data=data,
         method="POST",
-        headers={
-            "Content-Type": "application/json; charset=utf-8",
-            "User-Agent": USER_AGENT,
-        },
+        headers=headers,
     )
     ctx = ssl.create_default_context()
     with urllib.request.urlopen(req, timeout=timeout, context=ctx) as resp:
         return json.loads(resp.read().decode("utf-8", errors="replace"))
 
 
-def fetch_yahoo_quote(yahoo_symbol: str) -> dict[str, Any] | None:
-    """Fetch latest quote and 52-week metadata from Yahoo Finance v8 chart API."""
-    url = (
-        f"https://query1.finance.yahoo.com/v8/finance/chart/"
-        f"{urllib.parse.quote(yahoo_symbol)}?interval=1d&range=1mo"
-    )
+def _to_float(val: Any) -> float | None:
     try:
-        raw = http_get_text(url, timeout=10)
-        data = json.loads(raw)
-        result = (data.get("chart", {}).get("result") or [None])[0]
-        if not result:
+        if val is None or val == "" or val == "-":
             return None
-        meta = result.get("meta", {})
-        price = meta.get("regularMarketPrice")
-        prev_close = meta.get("chartPreviousClose") or meta.get("previousClose")
-        if price is None:
-            return None
-        price = float(price)
-        prev_close = float(prev_close) if prev_close else price
-        change = round(price - prev_close, 4)
-        change_pct = round((change / prev_close) * 100, 3) if prev_close else 0.0
-
-        # Extract recent closing sparkline (up to 15 trading days)
-        closes = (
-            result.get("indicators", {})
-            .get("quote", [{}])[0]
-            .get("close", [])
-        )
-        sparkline = [round(float(c), 3) for c in closes if c is not None][-15:]
-
-        return {
-            "price": round(price, 3),
-            "prevClose": round(prev_close, 3),
-            "change": round(change, 3),
-            "changePct": change_pct,
-            "dayHigh": meta.get("regularMarketDayHigh"),
-            "dayLow": meta.get("regularMarketDayLow"),
-            "fiftyTwoWeekHigh": meta.get("fiftyTwoWeekHigh"),
-            "fiftyTwoWeekLow": meta.get("fiftyTwoWeekLow"),
-            "volume": meta.get("regularMarketVolume"),
-            "sparkline": sparkline,
-            "source": "Yahoo Finance Live",
-        }
+        f = float(val)
+        return f if f == f else None
     except Exception:
         return None
+
+
+def hk_code5(code: str) -> str:
+    return code.upper().replace(".HK", "").zfill(5)
+
+
+def fetch_tencent_sparkline(code5: str) -> list[float]:
+    url = f"https://web.ifzq.gtimg.cn/appstock/app/hkfqkline/get?param=hk{code5},day,,,15,qfq"
+    try:
+        data = json.loads(http_get_text(url, timeout=8))
+        stock_node = (data.get("data") or {}).get(f"hk{code5}") or {}
+        rows = stock_node.get("qfqday") or stock_node.get("day") or []
+        closes = []
+        for row in rows:
+            if isinstance(row, list) and len(row) >= 3:
+                c = _to_float(row[2])
+                if c and c > 0:
+                    closes.append(round(c, 3))
+        return closes[-15:]
+    except Exception:
+        return []
+
+
+def fetch_tencent_quotes_batch(stocks: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Source 1: Tencent Finance HKEX batch quote API (highly reliable from GitHub Actions)."""
+    out: dict[str, dict[str, Any]] = {}
+    code_map = {hk_code5(s["code"]): s["code"] for s in stocks}
+    query = ",".join(f"r_hk{c5}" for c5 in code_map)
+    url = f"https://qt.gtimg.cn/q={query}"
+    try:
+        text = http_get_text(
+            url,
+            timeout=12,
+            extra_headers={"Referer": "https://gu.qq.com/"},
+            encoding="gbk",
+        )
+        for line in text.splitlines():
+            m = re.match(r'^v_r_hk(\d{5})="([^"]*)";?', line.strip())
+            if not m:
+                continue
+            c5, body = m.group(1), m.group(2)
+            parts = body.split("~")
+            if len(parts) < 35:
+                continue
+            price = _to_float(parts[3])
+            prev_close = _to_float(parts[4])
+            if not price or price <= 0:
+                continue
+            prev_close = prev_close if (prev_close and prev_close > 0) else price
+            change = _to_float(parts[31])
+            change_pct = _to_float(parts[32])
+            if change is None:
+                change = round(price - prev_close, 4)
+            if change_pct is None:
+                change_pct = round((change / prev_close) * 100, 3) if prev_close else 0.0
+            pe = _to_float(parts[39]) if len(parts) > 39 else None
+            if pe is not None and pe <= 0:
+                pe = None
+            full_code = code_map.get(c5)
+            if full_code:
+                out[full_code] = {
+                    "price": round(price, 3),
+                    "prevClose": round(prev_close, 3),
+                    "change": round(change, 3),
+                    "changePct": round(change_pct, 3),
+                    "dayHigh": _to_float(parts[33]),
+                    "dayLow": _to_float(parts[34]),
+                    "fiftyTwoWeekHigh": _to_float(parts[48]) if len(parts) > 48 else None,
+                    "fiftyTwoWeekLow": _to_float(parts[49]) if len(parts) > 49 else None,
+                    "pe": round(pe, 2) if pe else None,
+                    "sparkline": fetch_tencent_sparkline(c5),
+                    "source": "Tencent HKEX Live",
+                }
+    except Exception as exc:
+        print(f"[warn] Tencent HKEX batch quote failed: {exc}", file=sys.stderr)
+    return out
+
+
+def fetch_eastmoney_quotes_batch(stocks: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Source 2: EastMoney HKEX batch API (also provides live PE & PB)."""
+    out: dict[str, dict[str, Any]] = {}
+    code_map = {hk_code5(s["code"]): s["code"] for s in stocks}
+    secids = ",".join(f"116.{c5}" for c5 in code_map)
+    url = (
+        "https://push2.eastmoney.com/api/qt/ulist.np/get?"
+        f"fltt=2&invt=2&fields=f2,f3,f4,f9,f12,f15,f16,f18,f23&secids={secids}"
+    )
+    try:
+        data = json.loads(
+            http_get_text(url, timeout=12, extra_headers={"Referer": "https://quote.eastmoney.com/"})
+        )
+        for row in (data.get("data") or {}).get("diff") or []:
+            c5 = str(row.get("f12", "")).zfill(5)
+            full_code = code_map.get(c5)
+            price = _to_float(row.get("f2"))
+            if not full_code or not price or price <= 0:
+                continue
+            prev_close = _to_float(row.get("f18")) or price
+            change = _to_float(row.get("f4"))
+            change_pct = _to_float(row.get("f3"))
+            if change is None:
+                change = round(price - prev_close, 4)
+            if change_pct is None:
+                change_pct = round((change / prev_close) * 100, 3) if prev_close else 0.0
+            pe = _to_float(row.get("f9"))
+            pb = _to_float(row.get("f23"))
+            out[full_code] = {
+                "price": round(price, 3),
+                "prevClose": round(prev_close, 3),
+                "change": round(change, 3),
+                "changePct": round(change_pct, 3),
+                "dayHigh": _to_float(row.get("f15")),
+                "dayLow": _to_float(row.get("f16")),
+                "pe": round(pe, 2) if (pe and pe > 0) else None,
+                "pb": round(pb, 2) if (pb and pb > 0) else None,
+                "sparkline": [],
+                "source": "EastMoney HKEX Live",
+            }
+    except Exception as exc:
+        print(f"[warn] EastMoney HKEX batch quote failed: {exc}", file=sys.stderr)
+    return out
+
+
+def fetch_sina_quotes_batch(stocks: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Source 3: Sina Finance HKEX batch quote API."""
+    out: dict[str, dict[str, Any]] = {}
+    code_map = {hk_code5(s["code"]): s["code"] for s in stocks}
+    query = ",".join(f"rt_hk{c5}" for c5 in code_map)
+    url = f"https://hq.sinajs.cn/list={query}"
+    try:
+        text = http_get_text(
+            url,
+            timeout=12,
+            extra_headers={"Referer": "https://finance.sina.com.cn"},
+            encoding="gbk",
+        )
+        for line in text.splitlines():
+            m = re.match(r'^var hq_str_rt_hk(\d{5})="([^"]*)";?', line.strip())
+            if not m:
+                continue
+            c5, body = m.group(1), m.group(2)
+            parts = body.split(",")
+            if len(parts) < 9:
+                continue
+            price = _to_float(parts[6])
+            prev_close = _to_float(parts[3])
+            if not price or price <= 0:
+                continue
+            prev_close = prev_close if (prev_close and prev_close > 0) else price
+            change = _to_float(parts[7])
+            change_pct = _to_float(parts[8])
+            if change is None:
+                change = round(price - prev_close, 4)
+            if change_pct is None:
+                change_pct = round((change / prev_close) * 100, 3) if prev_close else 0.0
+            full_code = code_map.get(c5)
+            if full_code:
+                out[full_code] = {
+                    "price": round(price, 3),
+                    "prevClose": round(prev_close, 3),
+                    "change": round(change, 3),
+                    "changePct": round(change_pct, 3),
+                    "dayHigh": _to_float(parts[4]),
+                    "dayLow": _to_float(parts[5]),
+                    "fiftyTwoWeekHigh": _to_float(parts[15]) if len(parts) > 15 else None,
+                    "fiftyTwoWeekLow": _to_float(parts[16]) if len(parts) > 16 else None,
+                    "sparkline": [],
+                    "source": "Sina HKEX Live",
+                }
+    except Exception as exc:
+        print(f"[warn] Sina HKEX batch quote failed: {exc}", file=sys.stderr)
+    return out
+
+
+def fetch_yahoo_quote(yahoo_symbol: str) -> dict[str, Any] | None:
+    """Source 4: Yahoo Finance v8 chart API (tries query2 & query1)."""
+    for host in ("query2.finance.yahoo.com", "query1.finance.yahoo.com"):
+        url = (
+            f"https://{host}/v8/finance/chart/"
+            f"{urllib.parse.quote(yahoo_symbol)}?interval=1d&range=1mo"
+        )
+        try:
+            raw = http_get_text(url, timeout=10)
+            data = json.loads(raw)
+            result = (data.get("chart", {}).get("result") or [None])[0]
+            if not result:
+                continue
+            meta = result.get("meta", {})
+            price = _to_float(meta.get("regularMarketPrice"))
+            prev_close = _to_float(meta.get("chartPreviousClose") or meta.get("previousClose"))
+            if not price or price <= 0:
+                continue
+            prev_close = prev_close if (prev_close and prev_close > 0) else price
+            change = round(price - prev_close, 4)
+            change_pct = round((change / prev_close) * 100, 3) if prev_close else 0.0
+
+            closes = (
+                result.get("indicators", {})
+                .get("quote", [{}])[0]
+                .get("close", [])
+            )
+            sparkline = [round(float(c), 3) for c in closes if c is not None][-15:]
+
+            return {
+                "price": round(price, 3),
+                "prevClose": round(prev_close, 3),
+                "change": round(change, 3),
+                "changePct": change_pct,
+                "dayHigh": meta.get("regularMarketDayHigh"),
+                "dayLow": meta.get("regularMarketDayLow"),
+                "fiftyTwoWeekHigh": meta.get("fiftyTwoWeekHigh"),
+                "fiftyTwoWeekLow": meta.get("fiftyTwoWeekLow"),
+                "volume": meta.get("regularMarketVolume"),
+                "sparkline": sparkline,
+                "source": "Yahoo Finance Live",
+            }
+        except Exception as exc:
+            print(f"[warn] Yahoo ({host}) quote failed for {yahoo_symbol}: {exc}", file=sys.stderr)
+    return None
+
+
+def fetch_all_hk_quotes(stocks: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    """Multi-source resilient HKEX quote engine (Tencent -> EastMoney -> Sina -> Yahoo)."""
+    quotes = fetch_tencent_quotes_batch(stocks)
+
+    # Also query EastMoney for any missing stocks (and to enrich live PB/PE if available)
+    em_quotes = fetch_eastmoney_quotes_batch(stocks)
+    for code, em in em_quotes.items():
+        if code not in quotes:
+            quotes[code] = em
+        else:
+            if em.get("pb") and not quotes[code].get("pb"):
+                quotes[code]["pb"] = em["pb"]
+            if em.get("pe") and not quotes[code].get("pe"):
+                quotes[code]["pe"] = em["pe"]
+
+    missing = [s for s in stocks if s["code"] not in quotes]
+    if missing:
+        sina_quotes = fetch_sina_quotes_batch(missing)
+        quotes.update(sina_quotes)
+
+    missing = [s for s in stocks if s["code"] not in quotes]
+    for s in missing:
+        yq = fetch_yahoo_quote(s["yahooSymbol"])
+        if yq:
+            quotes[s["code"]] = yq
+
+    return quotes
 
 
 def score_headline_sentiment(text: str) -> str:
@@ -285,8 +509,8 @@ def compute_position_metrics(stock: dict[str, Any], live_quote: dict[str, Any] |
         "fiftyTwoWeekHigh": live_quote.get("fiftyTwoWeekHigh") if live_quote else None,
         "fiftyTwoWeekLow": live_quote.get("fiftyTwoWeekLow") if live_quote else None,
         "sparkline": live_quote.get("sparkline", []) if live_quote else [],
-        "pe": snap.get("pe"),
-        "pb": snap.get("pb"),
+        "pe": (live_quote.get("pe") if (live_quote and live_quote.get("pe")) else snap.get("pe")),
+        "pb": (live_quote.get("pb") if (live_quote and live_quote.get("pb")) else snap.get("pb")),
         "exDivDate": snap.get("exDivDate", "N/A"),
         "lastDividend": snap.get("lastDividend", "N/A"),
         "estAnnualDivHkd": est_annual_div_hkd,
@@ -369,8 +593,10 @@ def quant_analyze_stock(pos: dict[str, Any], news: list[dict[str, Any]]) -> dict
         else "neutral"
     )
 
+    top_headlines = "；".join(f"「{n['title']}」" for n in news[:2] if n.get("title"))
     news_note = (
         f"今日聚合 {len(news)} 則相關新聞，情緒整體偏向{'利好' if sentiment=='positive' else '謹慎' if sentiment=='negative' else '中性'}。"
+        f"焦點消息包括：{top_headlines}。"
         if news
         else "今日暫無重大突發個股新聞，股價主要跟隨大市及板塊資金流向波動。"
     )
@@ -438,20 +664,13 @@ def est_has_div(pos: dict[str, Any]) -> bool:
     return float(pos.get("estAnnualDivHkd", 0) or 0) > 0
 
 
-def gemini_analyze_stock(
-    api_key: str,
-    model: str,
-    pos: dict[str, Any],
-    news: list[dict[str, Any]],
-    report_date: str,
-) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
-    """Use Gemini REST API to generate structured HK Traditional Chinese daily analysis."""
+def build_analysis_prompt(pos: dict[str, Any], news: list[dict[str, Any]], report_date: str) -> str:
     news_lines = "\n".join(
         f"- [{idx+1}] ({n.get('publishedAt','')}, {n.get('source','')}) {n.get('title','')}"
         for idx, n in enumerate(news[:6])
     ) or "- 今日未抓取到突發新聞，請結合該公司近期已知基本面與市場環境分析。"
 
-    prompt = f"""你是一位資深香港持牌證券分析師與財富管理顧問。今天是 {report_date}。
+    return f"""你是一位資深香港持牌證券分析師與財富管理顧問。今天是 {report_date}。
 請根據以下真實港股持倉數據與今日新聞，為客戶 Carl 撰寫【香港繁體中文（專業財經書面語）】的每日個股深度分析及評估。
 
 【持倉資料】
@@ -466,7 +685,7 @@ def gemini_analyze_stock(
 【今日聚合相關新聞】
 {news_lines}
 
-請嚴格回傳 JSON 物件（不要任何 markdown 圍欄），欄位如下：
+請嚴格回傳純 JSON 物件（不要任何 markdown 圍欄），欄位如下：
 {{
   "rating": "核心持有 | 逢低吸納 | 謹慎持有 | 逢高減持 | 深度檢討 (五選一或簡短補充)",
   "ratingCode": "core_hold | buy | hold | trim | review",
@@ -490,6 +709,128 @@ def gemini_analyze_stock(
   ]
 }}"""
 
+
+def parse_ai_json_response(
+    raw_text: str, engine_name: str, news: list[dict[str, Any]]
+) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    cleaned = raw_text.strip()
+    if cleaned.startswith("```"):
+        cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned)
+        cleaned = re.sub(r"\s*```$", "", cleaned)
+    parsed = json.loads(cleaned)
+
+    updated_news = [dict(n) for n in news]
+    for item in parsed.get("newsSentiments") or []:
+        idx = int(item.get("index", 0)) - 1
+        if 0 <= idx < len(updated_news):
+            if item.get("sentiment") in ("positive", "neutral", "negative"):
+                updated_news[idx]["sentiment"] = item["sentiment"]
+            if item.get("impact"):
+                updated_news[idx]["impact"] = str(item["impact"])
+
+    analysis = {
+        "engine": engine_name,
+        "rating": parsed.get("rating", "謹慎持有"),
+        "ratingCode": parsed.get("ratingCode", "hold"),
+        "score": max(1, min(100, int(parsed.get("score", 65)))),
+        "riskLevel": parsed.get("riskLevel", "中"),
+        "sentiment": parsed.get("sentiment", "neutral"),
+        "headlineVerdict": parsed.get("headlineVerdict", ""),
+        "fundamentals": parsed.get("fundamentals", ""),
+        "valuation": parsed.get("valuation", ""),
+        "newsImpact": parsed.get("newsImpact", ""),
+        "positionStrategy": parsed.get("positionStrategy", ""),
+        "catalysts": (parsed.get("catalysts") or [])[:3],
+        "risks": (parsed.get("risks") or [])[:3],
+        "keyLevels": parsed.get("keyLevels") or {},
+    }
+    return analysis, updated_news
+
+
+def resolve_ai_provider() -> dict[str, str] | None:
+    """Resolve active AI provider from env vars (supports HK-accessible providers first)."""
+    if os.environ.get("DEEPSEEK_API_KEY", "").strip():
+        return {
+            "kind": "openai_compat",
+            "label": "DeepSeek AI",
+            "apiKey": os.environ["DEEPSEEK_API_KEY"].strip(),
+            "baseUrl": "https://api.deepseek.com/v1/chat/completions",
+            "model": os.environ.get("AI_MODEL", "deepseek-chat").strip() or "deepseek-chat",
+        }
+    if os.environ.get("OPENROUTER_API_KEY", "").strip():
+        return {
+            "kind": "openai_compat",
+            "label": "OpenRouter AI",
+            "apiKey": os.environ["OPENROUTER_API_KEY"].strip(),
+            "baseUrl": "https://openrouter.ai/api/v1/chat/completions",
+            "model": os.environ.get("AI_MODEL", "openrouter/auto").strip() or "openrouter/auto",
+        }
+    if os.environ.get("GROQ_API_KEY", "").strip():
+        return {
+            "kind": "openai_compat",
+            "label": "Groq AI",
+            "apiKey": os.environ["GROQ_API_KEY"].strip(),
+            "baseUrl": "https://api.groq.com/openai/v1/chat/completions",
+            "model": os.environ.get("AI_MODEL", "llama-3.3-70b-versatile").strip() or "llama-3.3-70b-versatile",
+        }
+    if os.environ.get("AI_API_KEY", "").strip():
+        return {
+            "kind": "openai_compat",
+            "label": "AI 深度分析引擎",
+            "apiKey": os.environ["AI_API_KEY"].strip(),
+            "baseUrl": os.environ.get("AI_BASE_URL", "https://api.deepseek.com/v1/chat/completions").strip(),
+            "model": os.environ.get("AI_MODEL", "deepseek-chat").strip() or "deepseek-chat",
+        }
+    if os.environ.get("GEMINI_API_KEY", "").strip():
+        return {
+            "kind": "gemini",
+            "label": "Gemini AI",
+            "apiKey": os.environ["GEMINI_API_KEY"].strip(),
+            "baseUrl": "",
+            "model": os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip() or "gemini-2.5-flash",
+        }
+    return None
+
+
+def openai_compat_analyze_stock(
+    provider: dict[str, str],
+    pos: dict[str, Any],
+    news: list[dict[str, Any]],
+    report_date: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
+    """Call any OpenAI-compatible Chat Completions API (DeepSeek / OpenRouter / Groq / OpenAI)."""
+    prompt = build_analysis_prompt(pos, news, report_date)
+    payload = {
+        "model": provider["model"],
+        "temperature": 0.35,
+        "response_format": {"type": "json_object"},
+        "messages": [
+            {"role": "system", "content": "你是資深香港證券分析師，只輸出符合要求的純 JSON，使用香港繁體中文。"},
+            {"role": "user", "content": prompt},
+        ],
+    }
+    headers = {"Authorization": f"Bearer {provider['apiKey']}"}
+    if "openrouter.ai" in provider["baseUrl"]:
+        headers["HTTP-Referer"] = "https://github.com/carl-portfolio"
+        headers["X-Title"] = "Carl HKEX Portfolio Intelligence"
+    try:
+        resp = http_post_json(provider["baseUrl"], payload, timeout=60, extra_headers=headers)
+        text = resp["choices"][0]["message"]["content"]
+        return parse_ai_json_response(text, f"{provider['label']} ({provider['model']})", news)
+    except Exception as exc:
+        print(f"[warn] {provider['label']} analysis failed for {pos['code']}: {exc}", file=sys.stderr)
+        return None
+
+
+def gemini_analyze_stock(
+    api_key: str,
+    model: str,
+    pos: dict[str, Any],
+    news: list[dict[str, Any]],
+    report_date: str,
+) -> tuple[dict[str, Any], list[dict[str, Any]]] | None:
+    """Use Gemini REST API to generate structured HK Traditional Chinese daily analysis."""
+    prompt = build_analysis_prompt(pos, news, report_date)
     url = (
         f"https://generativelanguage.googleapis.com/v1beta/models/"
         f"{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
@@ -504,34 +845,7 @@ def gemini_analyze_stock(
     try:
         resp = http_post_json(url, payload, timeout=45)
         text = resp["candidates"][0]["content"]["parts"][0]["text"]
-        parsed = json.loads(text)
-
-        updated_news = [dict(n) for n in news]
-        for item in parsed.get("newsSentiments") or []:
-            idx = int(item.get("index", 0)) - 1
-            if 0 <= idx < len(updated_news):
-                if item.get("sentiment") in ("positive", "neutral", "negative"):
-                    updated_news[idx]["sentiment"] = item["sentiment"]
-                if item.get("impact"):
-                    updated_news[idx]["impact"] = str(item["impact"])
-
-        analysis = {
-            "engine": f"Gemini AI ({model})",
-            "rating": parsed.get("rating", "謹慎持有"),
-            "ratingCode": parsed.get("ratingCode", "hold"),
-            "score": max(1, min(100, int(parsed.get("score", 65)))),
-            "riskLevel": parsed.get("riskLevel", "中"),
-            "sentiment": parsed.get("sentiment", "neutral"),
-            "headlineVerdict": parsed.get("headlineVerdict", ""),
-            "fundamentals": parsed.get("fundamentals", ""),
-            "valuation": parsed.get("valuation", ""),
-            "newsImpact": parsed.get("newsImpact", ""),
-            "positionStrategy": parsed.get("positionStrategy", ""),
-            "catalysts": (parsed.get("catalysts") or [])[:3],
-            "risks": (parsed.get("risks") or [])[:3],
-            "keyLevels": parsed.get("keyLevels") or {},
-        }
-        return analysis, updated_news
+        return parse_ai_json_response(text, f"Gemini AI ({model})", news)
     except Exception as exc:
         print(f"[warn] Gemini analysis failed for {pos['code']}: {exc}", file=sys.stderr)
         return None
@@ -704,22 +1018,29 @@ def run_update(
     report_date = report_date_override or now.strftime("%Y-%m-%d")
     now_str = now.strftime("%Y-%m-%d %H:%M HKT")
 
-    api_key = os.environ.get("GEMINI_API_KEY", "").strip()
-    gemini_model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    provider = resolve_ai_provider()
 
     live_quotes_ok = 0
     live_news_ok = 0
     ai_used_count = 0
 
-    # Step 1: Compute metrics & optionally fetch live quotes
+    # Step 1: Compute metrics & optionally fetch live quotes (4-source resilient HKEX batch)
+    live_quote_map: dict[str, dict[str, Any]] = {}
+    if not offline and not recalc_only:
+        live_quote_map = fetch_all_hk_quotes(portfolio["stocks"])
+
     positions: list[dict[str, Any]] = []
     for stock in portfolio["stocks"]:
-        live_quote = None
-        if not offline and not recalc_only:
-            live_quote = fetch_yahoo_quote(stock["yahooSymbol"])
-            if live_quote:
-                live_quotes_ok += 1
+        live_quote = live_quote_map.get(stock["code"])
+        if live_quote:
+            live_quotes_ok += 1
         pos = compute_position_metrics(stock, live_quote)
+        prev_spark = (existing_by_code.get(pos["code"]) or {}).get("sparkline") or []
+        if not pos["sparkline"] and prev_spark:
+            merged = list(prev_spark)
+            if pos["price"] and (not merged or merged[-1] != pos["price"]):
+                merged.append(pos["price"])
+            pos["sparkline"] = merged[-15:]
         positions.append(pos)
 
     total_mv = sum(p["marketValue"] for p in positions)
@@ -743,8 +1064,13 @@ def run_update(
         analysis = None
         if recalc_only and prev_stock.get("analysis"):
             analysis = prev_stock["analysis"]
-        elif api_key and not offline and not recalc_only:
-            ai_result = gemini_analyze_stock(api_key, gemini_model, pos, news, report_date)
+        elif provider and not offline and not recalc_only:
+            if provider["kind"] == "openai_compat":
+                ai_result = openai_compat_analyze_stock(provider, pos, news, report_date)
+            else:
+                ai_result = gemini_analyze_stock(
+                    provider["apiKey"], provider["model"], pos, news, report_date
+                )
             if ai_result:
                 analysis, news = ai_result
                 ai_used_count += 1
@@ -763,12 +1089,12 @@ def run_update(
     stocks_out.sort(key=lambda x: x["marketValue"], reverse=True)
 
     engine_label = (
-        f"Gemini AI ({gemini_model})"
-        if ai_used_count > 0
+        f"{provider['label']} ({provider['model']})"
+        if (ai_used_count > 0 and provider)
         else (
             existing_latest.get("summary", {}).get("analysisEngine", "量化多因子評估模型")
             if (offline or recalc_only) and existing_latest
-            else "量化多因子評估模型（填入 GEMINI_API_KEY 可啟用深度 AI）"
+            else "量化多因子評估模型（可選配 DeepSeek / OpenRouter / Groq 免費 AI）"
         )
     )
 
