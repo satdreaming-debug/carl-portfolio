@@ -1023,17 +1023,221 @@ async function savePortfolioDraft() {
   }
 }
 
-/* ---------- Cloud Sync & Live Refresh ---------- */
+/* ---------- Cloud Sync & Browser-Direct Live HKEX Quote Engine ---------- */
+function hkCode5(code) {
+  return String(code || "").toUpperCase().replace(".HK", "").padStart(5, "0");
+}
+
+function formatHktNow() {
+  try {
+    const parts = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).formatToParts(new Date());
+    const get = (t) => parts.find((p) => p.type === t)?.value || "00";
+    return `${get("year")}-${get("month")}-${get("day")} ${get("hour")}:${get("minute")}:${get("second")} HKT`;
+  } catch {
+    return new Date().toLocaleString("zh-HK");
+  }
+}
+
+function fetchLiveQuotesTencentBrowser(stocks) {
+  return new Promise((resolve) => {
+    const codeMap = new Map(stocks.map((s) => [hkCode5(s.code), s.code]));
+    const keys = Array.from(codeMap.keys());
+    if (!keys.length) return resolve({});
+
+    const query = keys.map((c5) => `r_hk${c5}`).join(",");
+    const script = document.createElement("script");
+    script.charset = "gbk";
+    script.async = true;
+    script.src = `https://qt.gtimg.cn/q=${query}&_t=${Date.now()}`;
+
+    let settled = false;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      script.remove();
+      resolve(result);
+    };
+
+    const timer = setTimeout(() => finish({}), 6500);
+
+    script.onload = () => {
+      const out = {};
+      for (const [c5, fullCode] of codeMap.entries()) {
+        const varName = `v_r_hk${c5}`;
+        const raw = window[varName];
+        try {
+          delete window[varName];
+        } catch {
+          window[varName] = undefined;
+        }
+        if (typeof raw !== "string" || !raw) continue;
+        const parts = raw.split("~");
+        if (parts.length < 35) continue;
+        const price = parseFloat(parts[3]);
+        const prevClose = parseFloat(parts[4]) || price;
+        if (!Number.isFinite(price) || price <= 0) continue;
+        let change = parseFloat(parts[31]);
+        let changePct = parseFloat(parts[32]);
+        if (!Number.isFinite(change)) change = Number((price - prevClose).toFixed(4));
+        if (!Number.isFinite(changePct)) {
+          changePct = prevClose ? Number(((change / prevClose) * 100).toFixed(3)) : 0;
+        }
+        const pe = parseFloat(parts[39]);
+        out[fullCode] = {
+          price: Number(price.toFixed(3)),
+          change: Number(change.toFixed(3)),
+          changePct: Number(changePct.toFixed(3)),
+          pe: Number.isFinite(pe) && pe > 0 ? Number(pe.toFixed(2)) : null,
+          source: "騰訊港股即時報價",
+        };
+      }
+      finish(out);
+    };
+
+    script.onerror = () => finish({});
+    document.head.appendChild(script);
+  });
+}
+
+function fetchLiveQuotesEastMoneyBrowser(stocks) {
+  return new Promise((resolve) => {
+    const codeMap = new Map(stocks.map((s) => [hkCode5(s.code), s.code]));
+    const keys = Array.from(codeMap.keys());
+    if (!keys.length) return resolve({});
+
+    const cbName = `__carlEmQuotes_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+    const secids = keys.map((c5) => `116.${c5}`).join(",");
+    const script = document.createElement("script");
+    script.async = true;
+    script.src =
+      `https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&invt=2` +
+      `&fields=f2,f3,f4,f9,f12,f18,f23&secids=${secids}&cb=${cbName}&_t=${Date.now()}`;
+
+    let settled = false;
+    const finish = (result) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      script.remove();
+      try {
+        delete window[cbName];
+      } catch {
+        window[cbName] = undefined;
+      }
+      resolve(result);
+    };
+
+    const timer = setTimeout(() => finish({}), 6500);
+
+    window[cbName] = (payload) => {
+      const out = {};
+      const rows = payload?.data?.diff || [];
+      for (const row of rows) {
+        const c5 = String(row.f12 || "").padStart(5, "0");
+        const fullCode = codeMap.get(c5);
+        const price = parseFloat(row.f2);
+        if (!fullCode || !Number.isFinite(price) || price <= 0) continue;
+        const prevClose = parseFloat(row.f18) || price;
+        const change = Number.isFinite(parseFloat(row.f4))
+          ? parseFloat(row.f4)
+          : Number((price - prevClose).toFixed(4));
+        const changePct = Number.isFinite(parseFloat(row.f3))
+          ? parseFloat(row.f3)
+          : prevClose
+          ? Number(((change / prevClose) * 100).toFixed(3))
+          : 0;
+        const pe = parseFloat(row.f9);
+        const pb = parseFloat(row.f23);
+        out[fullCode] = {
+          price: Number(price.toFixed(3)),
+          change: Number(change.toFixed(3)),
+          changePct: Number(changePct.toFixed(3)),
+          pe: Number.isFinite(pe) && pe > 0 ? Number(pe.toFixed(2)) : null,
+          pb: Number.isFinite(pb) && pb > 0 ? Number(pb.toFixed(2)) : null,
+          source: "東方財富港股即時報價",
+        };
+      }
+      finish(out);
+    };
+
+    script.onerror = () => finish({});
+    document.head.appendChild(script);
+  });
+}
+
+async function fetchLiveQuotesBrowser(stocks) {
+  let quotes = await fetchLiveQuotesTencentBrowser(stocks);
+  const missing = stocks.filter((s) => !quotes[s.code]);
+  if (missing.length > 0) {
+    const emQuotes = await fetchLiveQuotesEastMoneyBrowser(missing);
+    quotes = { ...quotes, ...emQuotes };
+  }
+  return quotes;
+}
+
+function applyLiveQuotesToState(quoteMap) {
+  const updatedCodes = Object.keys(quoteMap);
+  if (!updatedCodes.length || !state.data) return 0;
+
+  // Update prices on current stocks & draft snapshots
+  const draftByCode = new Map((state.portfolioDraft?.stocks || []).map((s) => [s.code, s]));
+  state.data.stocks.forEach((s) => {
+    const q = quoteMap[s.code];
+    if (!q) return;
+    s.price = q.price;
+    s.change = q.change;
+    s.changePct = q.changePct;
+    if (q.pe) s.pe = q.pe;
+    if (q.pb) s.pb = q.pb;
+    s.quoteSource = q.source;
+    if (Array.isArray(s.sparkline) && s.sparkline.length > 0) {
+      s.sparkline = [...s.sparkline.slice(0, -1), q.price];
+    }
+    const d = draftByCode.get(s.code);
+    if (d?.snapshot) {
+      d.snapshot.price = q.price;
+      d.snapshot.change = q.change;
+      d.snapshot.changePct = q.changePct;
+      if (q.pe) d.snapshot.pe = q.pe;
+      if (q.pb) d.snapshot.pb = q.pb;
+    }
+  });
+
+  // Recalculate all lots, stock totals, weights, sectors, KPIs
+  const draft = state.portfolioDraft || buildDraftFromData(state.data);
+  const recalculated = recalcDatasetWithPortfolio(state.data, draft);
+  const nowHkt = formatHktNow();
+  recalculated.summary.updatedAt = `${nowHkt}（盤中即時價）`;
+  recalculated.meta = {
+    ...(recalculated.meta || {}),
+    updatedAt: `${nowHkt}（盤中即時價）`,
+    liveQuotesFetched: updatedCodes.length,
+    mode: "browser_live_quotes",
+  };
+  state.data = recalculated;
+  return updatedCodes.length;
+}
+
 function renderSyncPanel() {
   const meta = state.data.meta || {};
   $("geminiKeyInput").value = localStorage.getItem(STORAGE_KEYS.geminiKey) || "";
   $("geminiModelSelect").value = localStorage.getItem(STORAGE_KEYS.geminiModel) || "gemini-2.5-flash";
 
   $("syncStatusBox").innerHTML = `
-    <div><strong>運行環境：</strong>${state.backendMode === "local_live_server" ? "本機即時伺服器（支援一鍵在線抓取及直接寫入檔案）" : "靜態雲端模式（支援 Vercel /api/refresh 或 GitHub Actions 每日 17:00 HKT 自動更新）"}</div>
-    <div><strong>最近報告日期：</strong>${esc(meta.reportDate || "")}（更新於 ${esc(meta.updatedAt || "")}）</div>
+    <div><strong>運行環境：</strong>${state.backendMode === "local_live_server" ? "本機即時伺服器（支援一鍵即時報價、新聞與 AI 分析）" : "雲端網頁模式（按鈕可 1 秒即時抓取盤中港股價位；GitHub Actions 每日 17:17 HKT 自動更新新聞與分析）"}</div>
+    <div><strong>最近更新：</strong>${esc(meta.reportDate || "")}（${esc(meta.updatedAt || "")}）</div>
     <div><strong>數據覆蓋：</strong>股價 ${meta.liveQuotesFetched || 0}/${state.data.stocks.length} ｜ 新聞 ${meta.liveNewsFetched || 0}/${state.data.stocks.length} ｜ AI 分析 ${meta.aiAnalyzedStocks || 0}/${state.data.stocks.length}</div>
-    <div><strong>伺服器環境變數 GEMINI_API_KEY：</strong>${state.hasEnvGeminiKey ? "已設定 ✓" : "未設定（可於下方輸入或使用量化模型）"}</div>
+    <div><strong>伺服器環境變數 GEMINI_API_KEY：</strong>${state.hasEnvGeminiKey ? "已設定 ✓" : "未設定（可於 GitHub Secrets 加入免費 Groq 或 DeepSeek API Key）"}</div>
   `;
 }
 
@@ -1041,33 +1245,54 @@ async function triggerLiveRefresh() {
   const btn = $("refreshNowBtn");
   const text = $("refreshBtnText");
   btn.disabled = true;
-  text.textContent = "在線抓取中…";
-
-  const geminiApiKey = (localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
-  const geminiModel = localStorage.getItem(STORAGE_KEYS.geminiModel) || "gemini-2.5-flash";
+  text.textContent = "即時抓取中…";
 
   try {
-    const res = await fetch("/api/refresh", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        geminiApiKey,
-        geminiModel,
-        portfolio: state.portfolioDraft,
-      }),
-    });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
-    if (!json.ok) throw new Error(json.error || "更新失敗");
-    state.data = json.data;
-    renderAll();
-    const m = json.data.meta;
-    showToast(`在線更新完成！抓取 ${m.liveQuotesFetched} 隻股價、${m.liveNewsFetched} 股新聞，AI 分析 ${m.aiAnalyzedStocks} 股。`, 4500);
+    // 1. If running on local server / Vercel backend, do full refresh (quotes + news + AI)
+    if (state.backendMode === "local_live_server") {
+      const geminiApiKey = (localStorage.getItem(STORAGE_KEYS.geminiKey) || "").trim();
+      const geminiModel = localStorage.getItem(STORAGE_KEYS.geminiModel) || "gemini-2.5-flash";
+      const res = await fetch("/api/refresh", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          geminiApiKey,
+          geminiModel,
+          portfolio: state.portfolioDraft,
+        }),
+      });
+      if (res.ok) {
+        const json = await res.json();
+        if (json.ok) {
+          state.data = json.data;
+          renderAll();
+          const m = json.data.meta;
+          showToast(`完整更新完成！抓取 ${m.liveQuotesFetched} 隻股價、${m.liveNewsFetched} 股新聞，AI 分析 ${m.aiAnalyzedStocks} 股。`, 4500);
+          return;
+        }
+      }
+    }
+
+    // 2. Cloud Static Mode (GitHub Pages on iPad / Mac): Direct browser live HKEX quotes!
+    const quotes = await fetchLiveQuotesBrowser(state.data.stocks);
+    const count = applyLiveQuotesToState(quotes);
+    if (count > 0) {
+      renderAll();
+      if (state.selectedStockCode && !$("stockDrawer").classList.contains("hidden")) {
+        openStockDrawer(state.selectedStockCode);
+      }
+      showToast(
+        `⚡ 即時報價已更新（${count}/${state.data.stocks.length} 股）｜最新市值 HK$${fmtMoney(state.data.summary.totalMarketValue)}`,
+        4000
+      );
+    } else {
+      showToast("暫時未能連接即時報價源，請檢查網絡後重試。", 4000);
+    }
   } catch {
-    showToast("純靜態網頁（如 GitHub Pages）由 GitHub Actions 每日 17:00 HKT 自動更新；若要即時手動刷新，請在終端運行 python3 server.py 或部署至 Vercel。", 5500);
+    showToast("即時更新失敗，請稍後再試。", 4000);
   } finally {
     btn.disabled = false;
-    text.textContent = "立即在線更新";
+    text.textContent = "即時更新股價";
   }
 }
 
