@@ -443,6 +443,32 @@ function renderOverview() {
       sub: `加權市帳率 ${summary.avgPb.toFixed(2)}x PB`,
       cls: "",
     },
+    (() => {
+      const hsi = summary.hsi;
+      if (!hsi || !Number.isFinite(Number(hsi.price)) || Number(hsi.price) <= 0) {
+        return {
+          label: "恆生指數 (HSI)",
+          badge: "載入中…",
+          badgeCls: "badge-neutral",
+          value: "—",
+          sub: "點擊「即時更新股價」同步最新恒指",
+          cls: "",
+        };
+      }
+      const chg = Number(hsi.change || 0);
+      const pct = Number(hsi.changePct || 0);
+      const chgStr = `${chg >= 0 ? "+" : ""}${fmtMoney(chg, 2)} 點`;
+      const alpha = Number(summary.dayPnlPct || 0) - pct;
+      const alphaStr = `${alpha >= 0 ? "跑贏" : "跑輸"}大市 ${alpha >= 0 ? "+" : ""}${alpha.toFixed(2)}%`;
+      return {
+        label: "恆生指數 (HSI)",
+        badge: fmtSignedPct(pct, 2),
+        badgeCls: pct > 0 ? "badge-up" : pct < 0 ? "badge-down" : "badge-neutral",
+        value: fmtMoney(hsi.price, 2),
+        sub: `升跌 ${chgStr} ｜ ${alphaStr}`,
+        cls: dirClass(chg),
+      };
+    })(),
   ];
 
   $("kpiGrid").innerHTML = kpis
@@ -451,7 +477,7 @@ function renderOverview() {
       <div class="kpi-card">
         <div class="kpi-label">
           <span>${esc(k.label)}</span>
-          <span class="badge badge-neutral">${esc(k.badge)}</span>
+          <span class="badge ${k.badgeCls || "badge-neutral"}">${esc(k.badge)}</span>
         </div>
         <div class="kpi-value ${k.cls}">${esc(k.value)}</div>
         <div class="kpi-sub">${esc(k.sub)}</div>
@@ -1047,13 +1073,15 @@ function formatHktNow() {
   }
 }
 
-function fetchLiveQuotesTencentBrowser(stocks) {
+function fetchLiveQuotesTencentBrowser(stocks, includeHsi = true) {
   return new Promise((resolve) => {
-    const codeMap = new Map(stocks.map((s) => [hkCode5(s.code), s.code]));
+    const codeMap = new Map((stocks || []).map((s) => [hkCode5(s.code), s.code]));
     const keys = Array.from(codeMap.keys());
-    if (!keys.length) return resolve({});
+    const queryParts = keys.map((c5) => `r_hk${c5}`);
+    if (includeHsi) queryParts.push("r_hkHSI", "hkHSI");
+    if (!queryParts.length) return resolve({});
 
-    const query = keys.map((c5) => `r_hk${c5}`).join(",");
+    const query = queryParts.join(",");
     const script = document.createElement("script");
     script.charset = "gbk";
     script.async = true;
@@ -1101,6 +1129,38 @@ function fetchLiveQuotesTencentBrowser(stocks) {
           source: "騰訊港股即時報價",
         };
       }
+
+      if (includeHsi) {
+        for (const hsiVar of ["v_r_hkHSI", "v_hkHSI"]) {
+          const raw = window[hsiVar];
+          try {
+            delete window[hsiVar];
+          } catch {
+            window[hsiVar] = undefined;
+          }
+          if (out.__HSI__ || typeof raw !== "string" || !raw) continue;
+          const parts = raw.split("~");
+          if (parts.length < 35) continue;
+          const price = parseFloat(parts[3]);
+          const prevClose = parseFloat(parts[4]) || price;
+          if (!Number.isFinite(price) || price <= 1000) continue;
+          let change = parseFloat(parts[31]);
+          let changePct = parseFloat(parts[32]);
+          if (!Number.isFinite(change)) change = Number((price - prevClose).toFixed(2));
+          if (!Number.isFinite(changePct)) {
+            changePct = prevClose ? Number(((change / prevClose) * 100).toFixed(2)) : 0;
+          }
+          out.__HSI__ = {
+            price: Number(price.toFixed(2)),
+            prevClose: Number(prevClose.toFixed(2)),
+            change: Number(change.toFixed(2)),
+            changePct: Number(changePct.toFixed(2)),
+            dayHigh: parseFloat(parts[33]) || null,
+            dayLow: parseFloat(parts[34]) || null,
+            source: "騰訊恒指即時報價",
+          };
+        }
+      }
       finish(out);
     };
 
@@ -1109,19 +1169,21 @@ function fetchLiveQuotesTencentBrowser(stocks) {
   });
 }
 
-function fetchLiveQuotesEastMoneyBrowser(stocks) {
+function fetchLiveQuotesEastMoneyBrowser(stocks, includeHsi = false) {
   return new Promise((resolve) => {
-    const codeMap = new Map(stocks.map((s) => [hkCode5(s.code), s.code]));
+    const codeMap = new Map((stocks || []).map((s) => [hkCode5(s.code), s.code]));
     const keys = Array.from(codeMap.keys());
-    if (!keys.length) return resolve({});
+    const secidParts = keys.map((c5) => `116.${c5}`);
+    if (includeHsi) secidParts.push("100.HSI");
+    if (!secidParts.length) return resolve({});
 
     const cbName = `__carlEmQuotes_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-    const secids = keys.map((c5) => `116.${c5}`).join(",");
+    const secids = secidParts.join(",");
     const script = document.createElement("script");
     script.async = true;
     script.src =
       `https://push2.eastmoney.com/api/qt/ulist.np/get?fltt=2&invt=2` +
-      `&fields=f2,f3,f4,f9,f12,f18,f23&secids=${secids}&cb=${cbName}&_t=${Date.now()}`;
+      `&fields=f2,f3,f4,f9,f12,f15,f16,f18,f23&secids=${secids}&cb=${cbName}&_t=${Date.now()}`;
 
     let settled = false;
     const finish = (result) => {
@@ -1143,10 +1205,9 @@ function fetchLiveQuotesEastMoneyBrowser(stocks) {
       const out = {};
       const rows = payload?.data?.diff || [];
       for (const row of rows) {
-        const c5 = String(row.f12 || "").padStart(5, "0");
-        const fullCode = codeMap.get(c5);
+        const rawCode = String(row.f12 || "").toUpperCase();
         const price = parseFloat(row.f2);
-        if (!fullCode || !Number.isFinite(price) || price <= 0) continue;
+        if (!Number.isFinite(price) || price <= 0) continue;
         const prevClose = parseFloat(row.f18) || price;
         const change = Number.isFinite(parseFloat(row.f4))
           ? parseFloat(row.f4)
@@ -1156,6 +1217,23 @@ function fetchLiveQuotesEastMoneyBrowser(stocks) {
           : prevClose
           ? Number(((change / prevClose) * 100).toFixed(3))
           : 0;
+
+        if (rawCode === "HSI") {
+          out.__HSI__ = {
+            price: Number(price.toFixed(2)),
+            prevClose: Number(prevClose.toFixed(2)),
+            change: Number(change.toFixed(2)),
+            changePct: Number(changePct.toFixed(2)),
+            dayHigh: parseFloat(row.f15) || null,
+            dayLow: parseFloat(row.f16) || null,
+            source: "東方財富恒指即時報價",
+          };
+          continue;
+        }
+
+        const c5 = rawCode.padStart(5, "0");
+        const fullCode = codeMap.get(c5);
+        if (!fullCode) continue;
         const pe = parseFloat(row.f9);
         const pb = parseFloat(row.f23);
         out[fullCode] = {
@@ -1176,18 +1254,28 @@ function fetchLiveQuotesEastMoneyBrowser(stocks) {
 }
 
 async function fetchLiveQuotesBrowser(stocks) {
-  let quotes = await fetchLiveQuotesTencentBrowser(stocks);
+  let quotes = await fetchLiveQuotesTencentBrowser(stocks, true);
   const missing = stocks.filter((s) => !quotes[s.code]);
-  if (missing.length > 0) {
-    const emQuotes = await fetchLiveQuotesEastMoneyBrowser(missing);
+  const needHsi = !quotes.__HSI__;
+  if (missing.length > 0 || needHsi) {
+    const emQuotes = await fetchLiveQuotesEastMoneyBrowser(missing, needHsi);
     quotes = { ...quotes, ...emQuotes };
   }
   return quotes;
 }
 
+async function fetchLiveHsiOnlyBrowser() {
+  let res = await fetchLiveQuotesTencentBrowser([], true);
+  if (!res.__HSI__) {
+    res = await fetchLiveQuotesEastMoneyBrowser([], true);
+  }
+  return res.__HSI__ || null;
+}
+
 function applyLiveQuotesToState(quoteMap) {
-  const updatedCodes = Object.keys(quoteMap);
-  if (!updatedCodes.length || !state.data) return 0;
+  const hsiQuote = quoteMap.__HSI__ || null;
+  const updatedCodes = Object.keys(quoteMap).filter((k) => k !== "__HSI__");
+  if ((!updatedCodes.length && !hsiQuote) || !state.data) return 0;
 
   // Update prices on current stocks & draft snapshots
   const draftByCode = new Map((state.portfolioDraft?.stocks || []).map((s) => [s.code, s]));
@@ -1216,8 +1304,26 @@ function applyLiveQuotesToState(quoteMap) {
   // Recalculate all lots, stock totals, weights, sectors, KPIs
   const draft = state.portfolioDraft || buildDraftFromData(state.data);
   const recalculated = recalcDatasetWithPortfolio(state.data, draft);
+  if (hsiQuote) recalculated.summary.hsi = hsiQuote;
+
   const nowHkt = formatHktNow();
   recalculated.summary.updatedAt = `${nowHkt}（盤中即時價）`;
+
+  // Keep CIO brief numbers in sync with live intraday quotes
+  const s = recalculated.summary;
+  const topUp = [...recalculated.stocks].sort((a, b) => b.changePct - a.changePct)[0];
+  const topDn = [...recalculated.stocks].sort((a, b) => a.changePct - b.changePct)[0];
+  const hsiNote = s.hsi
+    ? `恒生指數現報 ${fmtMoney(s.hsi.price, 2)} 點（${s.hsi.change >= 0 ? "+" : ""}${fmtMoney(s.hsi.change, 2)} / ${fmtSignedPct(s.hsi.changePct, 2)}）。`
+    : "";
+  recalculated.summary.cioBrief =
+    `截至 ${nowHkt}（盤中即時價），Carl 投資組合總市值 HK$${fmtMoney(s.totalMarketValue)}，總帳面盈利 ${fmtSignedMoney(s.totalPnl)}（${fmtSignedPct(s.totalPnlPct, 2)}），` +
+    `今日組合變動 ${fmtSignedMoney(s.dayPnl)}（${fmtSignedPct(s.dayPnlPct, 3)}）。${hsiNote}` +
+    `組合核心由高息銀行股（金融佔比 ${s.financeWeightPct.toFixed(1)}%）及公用事業支撐，估算全年現金股息約 HK$${fmtMoney(s.estAnnualDividendHkd)}（現價股息率 ${s.estDivYieldPct.toFixed(2)}%，成本股息率 ${s.estYieldOnCostPct.toFixed(2)}%）。` +
+    (topUp && topDn
+      ? `今日領漲個股為${topUp.name}（${fmtSignedPct(topUp.changePct, 2)}），受壓較大為${topDn.name}（${fmtSignedPct(topDn.changePct, 2)}）。`
+      : "");
+
   recalculated.meta = {
     ...(recalculated.meta || {}),
     updatedAt: `${nowHkt}（盤中即時價）`,
@@ -1517,4 +1623,11 @@ function bindEvents() {
   bindEvents();
   await detectBackend();
   await loadData();
+  // Auto-load live Hang Seng Index immediately so the 6th KPI card is always fresh
+  fetchLiveHsiOnlyBrowser().then((hsi) => {
+    if (hsi && state.data?.summary) {
+      state.data.summary.hsi = hsi;
+      renderOverview();
+    }
+  });
 })();

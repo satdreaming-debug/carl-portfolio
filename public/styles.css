@@ -299,7 +299,7 @@ html, body {
 /* KPI Grid */
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
   margin-bottom: 18px;
 }
@@ -1090,9 +1090,14 @@ html, body {
 .hidden { display: none !important; }
 
 @media (max-width: 960px) {
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .two-col-grid, .bullets-grid { grid-template-columns: 1fr; }
   .drawer-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .analysis-cards-grid, .news-feed-grid { grid-template-columns: 1fr; }
   .lot-edit-row { grid-template-columns: 1fr 1fr; }
   .topbar-inner, .nav-tabs, .main-container { padding-left: 14px; padding-right: 14px; }
+}
+
+@media (max-width: 560px) {
+  .kpi-grid { grid-template-columns: 1fr; }
 }
