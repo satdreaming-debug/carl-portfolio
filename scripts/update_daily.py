@@ -370,6 +370,93 @@ def fetch_all_hk_quotes(stocks: list[dict[str, Any]]) -> dict[str, dict[str, Any
     return quotes
 
 
+def fetch_hsi_quote() -> dict[str, Any] | None:
+    """Fetch live Hang Seng Index (HSI) quote via Tencent -> EastMoney -> Yahoo."""
+    # 1. Tencent
+    try:
+        text = http_get_text(
+            "https://qt.gtimg.cn/q=r_hkHSI,hkHSI",
+            timeout=10,
+            extra_headers={"Referer": "https://gu.qq.com/"},
+            encoding="gbk",
+        )
+        for line in text.splitlines():
+            m = re.match(r'^v_(?:r_)?hkHSI="([^"]*)";?', line.strip())
+            if not m:
+                continue
+            parts = m.group(1).split("~")
+            if len(parts) < 35:
+                continue
+            price = _to_float(parts[3])
+            prev_close = _to_float(parts[4]) or price
+            if not price or price <= 1000:
+                continue
+            change = _to_float(parts[31])
+            change_pct = _to_float(parts[32])
+            if change is None:
+                change = round(price - prev_close, 2)
+            if change_pct is None:
+                change_pct = round((change / prev_close) * 100, 2) if prev_close else 0.0
+            return {
+                "price": round(price, 2),
+                "prevClose": round(prev_close, 2),
+                "change": round(change, 2),
+                "changePct": round(change_pct, 2),
+                "dayHigh": _to_float(parts[33]),
+                "dayLow": _to_float(parts[34]),
+                "source": "Tencent HSI Live",
+            }
+    except Exception as exc:
+        print(f"[warn] Tencent HSI fetch failed: {exc}", file=sys.stderr)
+
+    # 2. EastMoney
+    try:
+        url = (
+            "https://push2.eastmoney.com/api/qt/ulist.np/get?"
+            "fltt=2&invt=2&fields=f2,f3,f4,f12,f15,f16,f18&secids=100.HSI"
+        )
+        data = json.loads(
+            http_get_text(url, timeout=10, extra_headers={"Referer": "https://quote.eastmoney.com/"})
+        )
+        rows = (data.get("data") or {}).get("diff") or []
+        if rows:
+            row = rows[0]
+            price = _to_float(row.get("f2"))
+            if price and price > 1000:
+                prev_close = _to_float(row.get("f18")) or price
+                change = _to_float(row.get("f4"))
+                change_pct = _to_float(row.get("f3"))
+                if change is None:
+                    change = round(price - prev_close, 2)
+                if change_pct is None:
+                    change_pct = round((change / prev_close) * 100, 2) if prev_close else 0.0
+                return {
+                    "price": round(price, 2),
+                    "prevClose": round(prev_close, 2),
+                    "change": round(change, 2),
+                    "changePct": round(change_pct, 2),
+                    "dayHigh": _to_float(row.get("f15")),
+                    "dayLow": _to_float(row.get("f16")),
+                    "source": "EastMoney HSI Live",
+                }
+    except Exception as exc:
+        print(f"[warn] EastMoney HSI fetch failed: {exc}", file=sys.stderr)
+
+    # 3. Yahoo Finance
+    yq = fetch_yahoo_quote("^HSI")
+    if yq and yq.get("price", 0) > 1000:
+        return {
+            "price": round(float(yq["price"]), 2),
+            "prevClose": round(float(yq["prevClose"]), 2),
+            "change": round(float(yq["change"]), 2),
+            "changePct": round(float(yq["changePct"]), 2),
+            "dayHigh": yq.get("dayHigh"),
+            "dayLow": yq.get("dayLow"),
+            "source": "Yahoo HSI Live",
+        }
+    return None
+
+
 def score_headline_sentiment(text: str) -> str:
     pos = sum(1 for k in POSITIVE_KEYWORDS if k in text)
     neg = sum(1 for k in NEGATIVE_KEYWORDS if k in text)
@@ -1026,8 +1113,12 @@ def run_update(
 
     # Step 1: Compute metrics & optionally fetch live quotes (4-source resilient HKEX batch)
     live_quote_map: dict[str, dict[str, Any]] = {}
+    hsi_quote: dict[str, Any] | None = None
     if not offline and not recalc_only:
         live_quote_map = fetch_all_hk_quotes(portfolio["stocks"])
+        hsi_quote = fetch_hsi_quote()
+    if hsi_quote is None and existing_latest:
+        hsi_quote = (existing_latest.get("summary") or {}).get("hsi")
 
     positions: list[dict[str, Any]] = []
     for stock in portfolio["stocks"]:
@@ -1101,6 +1192,8 @@ def run_update(
     summary = build_portfolio_summary(
         stocks_out, portfolio, report_date, now_str, engine_label
     )
+    if hsi_quote:
+        summary["hsi"] = hsi_quote
 
     # Flatten daily news feed sorted by date desc
     all_news = []
