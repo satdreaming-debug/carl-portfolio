@@ -1089,6 +1089,21 @@ def send_telegram_digest(summary: dict[str, Any], stocks: list[dict[str, Any]]) 
         print(f"[warn] Telegram digest failed: {exc}", file=sys.stderr)
 
 
+def effective_hkex_report_date(now_hkt: dt.datetime) -> str:
+    """Resolve the HKEX trading date represented by current market quotes.
+
+    GitHub Actions scheduled jobs can be delayed past midnight HKT. Before 09:00 HKT
+    (pre-open), market quotes still reflect the previous trading day's close, so roll
+    back one calendar day and skip weekends (Sat/Sun -> Fri).
+    """
+    target = now_hkt.date()
+    if now_hkt.hour < 9:
+        target -= dt.timedelta(days=1)
+    while target.weekday() >= 5:
+        target -= dt.timedelta(days=1)
+    return target.isoformat()
+
+
 def run_update(
     offline: bool = False,
     recalc_only: bool = False,
@@ -1108,7 +1123,7 @@ def run_update(
     }
 
     now = dt.datetime.now(HKT)
-    report_date = report_date_override or now.strftime("%Y-%m-%d")
+    report_date = report_date_override or effective_hkex_report_date(now)
     now_str = now.strftime("%Y-%m-%d %H:%M HKT")
 
     provider = resolve_ai_provider()

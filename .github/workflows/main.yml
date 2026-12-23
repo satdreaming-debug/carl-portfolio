@@ -2,12 +2,13 @@ name: Daily HKEX Portfolio Update & Deploy
 
 on:
   schedule:
-    # Every weekday at 09:00 UTC = 17:00 HKT (after HKEX 16:08 close)
+    # Every weekday at 09:17 UTC = 17:17 HKT (after HKEX 16:08 close)
     - cron: "17 9 * * 1-5"
   workflow_dispatch:
   push:
     branches: ["main"]
     paths:
+      - ".github/workflows/main.yml"
       - "data/portfolio.json"
       - "public/index.html"
       - "public/styles.css"
@@ -24,17 +25,15 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  update-and-deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  build:
+    name: Update HKEX Data & Build Pages Artifact
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.12"
 
@@ -56,18 +55,36 @@ jobs:
         run: |
           git config user.name "Carl Portfolio Bot"
           git config user.email "actions@users.noreply.github.com"
+          REPORT_DATE=$(python3 -c 'import json; print(json.load(open("public/data/index.json"))["latestDate"])')
           git add public/data/
-          git diff --staged --quiet || git commit -m "chore: daily HKEX portfolio & news update ($(TZ=Asia/Hong_Kong date +%Y-%m-%d))"
-          git push
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: daily HKEX portfolio & news update (${REPORT_DATE})"
+            git pull --rebase -X theirs origin main
+            git push
+          fi
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload static dashboard artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: "public"
 
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait briefly for Pages artifact metadata propagation
+        run: sleep 5
+
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
+        with:
+          error_count: 10
+
