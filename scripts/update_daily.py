@@ -580,6 +580,8 @@ def compute_position_metrics(stock: dict[str, Any], live_quote: dict[str, Any] |
 
     est_annual_div_hkd = float(snap.get("estAnnualDivHkd", 0) or 0)
     est_annual_income = round(total_shares * est_annual_div_hkd)
+    last_div_hkd = float(snap.get("lastDivHkd", 0) or 0)
+    est_last_div_income = round(total_shares * last_div_hkd)
     div_yield_pct = round((est_annual_div_hkd / price) * 100, 2) if price > 0 else 0.0
     yield_on_cost_pct = round((est_annual_div_hkd / avg_cost) * 100, 2) if avg_cost > 0 else 0.0
 
@@ -599,7 +601,11 @@ def compute_position_metrics(stock: dict[str, Any], live_quote: dict[str, Any] |
         "pe": (live_quote.get("pe") if (live_quote and live_quote.get("pe")) else snap.get("pe")),
         "pb": (live_quote.get("pb") if (live_quote and live_quote.get("pb")) else snap.get("pb")),
         "exDivDate": snap.get("exDivDate", "N/A"),
+        "payDate": snap.get("payDate", "N/A"),
+        "divPeriod": snap.get("divPeriod", ""),
         "lastDividend": snap.get("lastDividend", "N/A"),
+        "lastDivHkd": last_div_hkd,
+        "estLastDivIncomeHkd": est_last_div_income,
         "estAnnualDivHkd": est_annual_div_hkd,
         "estAnnualIncomeHkd": est_annual_income,
         "divYieldPct": div_yield_pct,
@@ -1083,6 +1089,21 @@ def send_telegram_digest(summary: dict[str, Any], stocks: list[dict[str, Any]]) 
         print(f"[warn] Telegram digest failed: {exc}", file=sys.stderr)
 
 
+def effective_hkex_report_date(now_hkt: dt.datetime) -> str:
+    """Resolve the HKEX trading date represented by current market quotes.
+
+    GitHub Actions scheduled jobs can be delayed past midnight HKT. Before 09:00 HKT
+    (pre-open), market quotes still reflect the previous trading day's close, so roll
+    back one calendar day and skip weekends (Sat/Sun -> Fri).
+    """
+    target = now_hkt.date()
+    if now_hkt.hour < 9:
+        target -= dt.timedelta(days=1)
+    while target.weekday() >= 5:
+        target -= dt.timedelta(days=1)
+    return target.isoformat()
+
+
 def run_update(
     offline: bool = False,
     recalc_only: bool = False,
@@ -1102,7 +1123,7 @@ def run_update(
     }
 
     now = dt.datetime.now(HKT)
-    report_date = report_date_override or now.strftime("%Y-%m-%d")
+    report_date = report_date_override or effective_hkex_report_date(now)
     now_str = now.strftime("%Y-%m-%d %H:%M HKT")
 
     provider = resolve_ai_provider()

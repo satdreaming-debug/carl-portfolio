@@ -88,6 +88,82 @@ function sentimentBadge(sent) {
   return `<span class="badge badge-neutral">中性</span>`;
 }
 
+function getHktTodayUtcMs() {
+  try {
+    const parts = new Intl.DateTimeFormat("sv-SE", {
+      timeZone: "Asia/Hong_Kong",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).formatToParts(new Date());
+    const y = Number(parts.find((p) => p.type === "year")?.value || 2026);
+    const m = Number(parts.find((p) => p.type === "month")?.value || 1);
+    const d = Number(parts.find((p) => p.type === "day")?.value || 1);
+    return Date.UTC(y, m - 1, d);
+  } catch {
+    const now = new Date();
+    return Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  }
+}
+
+function parseDivDateMs(dateStr) {
+  if (!dateStr || dateStr === "N/A") return null;
+  const m = String(dateStr).trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})$/);
+  if (!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function getDividendInfo(s) {
+  const payDate = s.payDate && s.payDate !== "N/A" ? s.payDate : null;
+  const exDivDate = s.exDivDate && s.exDivDate !== "N/A" ? s.exDivDate : null;
+  const displayDate = payDate || exDivDate;
+  const dateLabelPrefix = payDate ? "派息" : exDivDate ? "除淨" : "";
+  const ms = parseDivDateMs(displayDate);
+  const todayMs = getHktTodayUtcMs();
+
+  let status = "none";
+  let daysUntil = null;
+  if (ms !== null) {
+    daysUntil = Math.round((ms - todayMs) / 86400000);
+    status = daysUntil >= 0 ? "upcoming" : "known";
+  }
+
+  const lastAmt =
+    Number(s.estLastDivIncomeHkd || 0) ||
+    Math.round(Number(s.totalShares || 0) * Number(s.lastDivHkd || 0));
+  const annualAmt = Number(s.estAnnualIncomeHkd || 0);
+
+  return {
+    status,
+    payDate,
+    exDivDate,
+    displayDate,
+    dateLabelPrefix,
+    ms: ms || 0,
+    daysUntil,
+    divPeriod: s.divPeriod || "",
+    lastAmt,
+    annualAmt,
+  };
+}
+
+function renderDividendDateBadge(s, compact = false) {
+  const info = getDividendInfo(s);
+  if (info.status === "none") {
+    return `<span class="badge badge-neutral">不派息</span>`;
+  }
+  if (info.status === "upcoming") {
+    const countdown =
+      info.daysUntil === 0
+        ? "今日派息"
+        : compact
+        ? `${info.displayDate}`
+        : `${info.displayDate} · 剩${info.daysUntil}日`;
+    return `<span class="badge badge-div-upcoming" title="即將派息日（除淨日：${esc(info.exDivDate || "—")}）">📅 ${esc(countdown)}</span>`;
+  }
+  return `<span class="badge badge-div-known" title="已知${esc(info.dateLabelPrefix)}日（除淨日：${esc(info.exDivDate || "—")}）">📅 ${esc(info.displayDate)}</span>`;
+}
+
 function showToast(msg, duration = 3200) {
   const el = $("toastBanner");
   el.textContent = msg;
@@ -144,7 +220,10 @@ function buildDraftFromData(data) {
         pe: s.pe,
         pb: s.pb,
         exDivDate: s.exDivDate,
+        payDate: s.payDate || "N/A",
+        divPeriod: s.divPeriod || "",
         lastDividend: s.lastDividend,
+        lastDivHkd: s.lastDivHkd || 0,
         estAnnualDivHkd: s.estAnnualDivHkd || 0,
       },
     })),
@@ -159,6 +238,7 @@ function recalcDatasetWithPortfolio(baseData, portfolio) {
     const change = prev ? prev.change : Number(cfg.snapshot?.change || 0);
     const changePct = prev ? prev.changePct : Number(cfg.snapshot?.changePct || 0);
     const estDiv = Number(cfg.snapshot?.estAnnualDivHkd ?? prev?.estAnnualDivHkd ?? 0);
+    const lastDivHkd = Number(cfg.snapshot?.lastDivHkd ?? prev?.lastDivHkd ?? 0);
 
     let totalShares = 0;
     let totalCost = 0;
@@ -192,6 +272,7 @@ function recalcDatasetWithPortfolio(baseData, portfolio) {
     const breakevenGainPct =
       price > 0 && price < avgCost ? Number((((avgCost - price) / price) * 100).toFixed(1)) : 0;
     const estAnnualIncomeHkd = Math.round(totalShares * estDiv);
+    const estLastDivIncomeHkd = Math.round(totalShares * lastDivHkd);
     const divYieldPct = price > 0 ? Number(((estDiv / price) * 100).toFixed(2)) : 0;
     const yieldOnCostPct = avgCost > 0 ? Number(((estDiv / avgCost) * 100).toFixed(2)) : 0;
 
@@ -208,7 +289,11 @@ function recalcDatasetWithPortfolio(baseData, portfolio) {
       pe: cfg.snapshot?.pe ?? prev?.pe ?? null,
       pb: cfg.snapshot?.pb ?? prev?.pb ?? null,
       exDivDate: cfg.snapshot?.exDivDate ?? prev?.exDivDate ?? "N/A",
+      payDate: cfg.snapshot?.payDate ?? prev?.payDate ?? "N/A",
+      divPeriod: cfg.snapshot?.divPeriod ?? prev?.divPeriod ?? "",
       lastDividend: cfg.snapshot?.lastDividend ?? prev?.lastDividend ?? "N/A",
+      lastDivHkd,
+      estLastDivIncomeHkd,
       estAnnualDivHkd: estDiv,
       estAnnualIncomeHkd,
       divYieldPct,
@@ -559,6 +644,67 @@ function renderOverview() {
     })
     .join("");
 
+  // 4b. Known Dividend Schedule & Approximate Payouts Card
+  const divRows = [...stocks]
+    .map((s) => ({ stock: s, info: getDividendInfo(s) }))
+    .sort((a, b) => {
+      // Upcoming first (soonest first), then known paid (most recent first), then non-paying
+      if (a.info.status === "upcoming" && b.info.status !== "upcoming") return -1;
+      if (b.info.status === "upcoming" && a.info.status !== "upcoming") return 1;
+      if (a.info.status === "upcoming" && b.info.status === "upcoming") return a.info.ms - b.info.ms;
+      if (a.info.status === "known" && b.info.status !== "known") return -1;
+      if (b.info.status === "known" && a.info.status !== "known") return 1;
+      return b.info.ms - a.info.ms;
+    });
+
+  const upcomingRows = divRows.filter((r) => r.info.status === "upcoming");
+  const upcomingTotal = upcomingRows.reduce((sum, r) => sum + (r.info.lastAmt || 0), 0);
+  const payingCount = divRows.filter((r) => r.info.status !== "none").length;
+
+  const summaryBadgesEl = $("divScheduleSummaryBadges");
+  if (summaryBadgesEl) {
+    summaryBadgesEl.innerHTML = `
+      ${
+        upcomingRows.length
+          ? `<span class="badge badge-div-upcoming">🔔 即將派息 ${upcomingRows.length} 隻 · 約 HK$${fmtMoney(upcomingTotal)}</span>`
+          : ""
+      }
+      <span class="badge badge-div-known">📅 已知派息 ${payingCount}/${stocks.length} 隻 · 全年約 HK$${fmtMoney(summary.estAnnualDividendHkd)}</span>
+    `;
+  }
+
+  const divGridEl = $("divScheduleGrid");
+  if (divGridEl) {
+    divGridEl.innerHTML = divRows
+      .map(({ stock: s, info }) => {
+        const isUp = info.status === "upcoming";
+        const statusTag =
+          info.status === "upcoming"
+            ? `<span class="badge badge-div-upcoming">即將派息 · 剩 ${info.daysUntil} 日</span>`
+            : info.status === "known"
+            ? `<span class="badge badge-div-known">已知派息日</span>`
+            : `<span class="badge badge-neutral">暫不派息</span>`;
+        return `<div class="div-cal-item ${isUp ? "is-upcoming" : ""}" data-open-stock="${esc(s.code)}">
+          <div class="div-cal-top">
+            <div>
+              <strong>${esc(s.name)}</strong> <span class="muted">${esc(s.code)}</span>
+              <div class="muted">${esc(info.divPeriod || s.sector)} · ${fmtMoney(s.totalShares)} 股</div>
+            </div>
+            ${statusTag}
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <div>${renderDividendDateBadge(s, true)}</div>
+            <span class="muted">${info.exDivDate ? `除淨 ${esc(info.exDivDate)}` : "無除淨紀錄"}</span>
+          </div>
+          <div class="div-cal-amounts">
+            <span>${info.lastAmt > 0 ? `該期約收 <strong class="num div-amount-highlight">HK$${fmtMoney(info.lastAmt)}</strong>` : `<span class="muted">該期 HK$0</span>`}</span>
+            <span class="num muted">${info.annualAmt > 0 ? `全年約 <strong>HK$${fmtMoney(info.annualAmt)}</strong>` : "年息 HK$0"}</span>
+          </div>
+        </div>`;
+      })
+      .join("");
+  }
+
   // 5. Today's Movers
   const movers = [...stocks].sort((a, b) => Math.abs(b.changePct) - Math.abs(a.changePct)).slice(0, 6);
   $("moversList").innerHTML = movers
@@ -650,6 +796,14 @@ function getFilteredStocks() {
 
   list.sort((a, b) => {
     if (sortBy === "score") return (b.analysis?.score || 0) - (a.analysis?.score || 0);
+    if (sortBy === "payDate") {
+      const ia = getDividendInfo(a);
+      const ib = getDividendInfo(b);
+      if (ia.status === "upcoming" && ib.status !== "upcoming") return -1;
+      if (ib.status === "upcoming" && ia.status !== "upcoming") return 1;
+      if (ia.status === "upcoming" && ib.status === "upcoming") return ia.ms - ib.ms;
+      return ib.ms - ia.ms;
+    }
     return Number(b[sortBy] || 0) - Number(a[sortBy] || 0);
   });
   return list;
@@ -660,7 +814,7 @@ function renderHoldingsTable() {
   const tbody = $("holdingsTableBody");
 
   if (!list.length) {
-    tbody.innerHTML = `<tr><td colspan="9" style="text-align:center;padding:30px" class="muted">未找到符合篩選條件的持股</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:30px" class="muted">未找到符合篩選條件的持股</td></tr>`;
     return;
   }
 
@@ -670,6 +824,7 @@ function renderHoldingsTable() {
       const isExpanded = state.expandAllLots || state.expandedLots.has(s.code);
       const score = s.analysis?.score || 60;
       const scoreColor = score >= 75 ? "var(--up)" : score >= 55 ? "var(--accent)" : "var(--down)";
+      const divInfo = getDividendInfo(s);
 
       const mainRow = `<tr class="stock-row" data-open-stock="${esc(s.code)}">
         <td>
@@ -707,6 +862,15 @@ function renderHoldingsTable() {
           <div class="${dirClass(s.pnlPct)}" style="font-size:12px">${fmtSignedPct(s.pnlPct, 1)}</div>
         </td>
         <td class="num">
+          <div class="div-cell">
+            ${renderDividendDateBadge(s, true)}
+            <div class="num" style="font-size:12px;font-weight:700;color:${divInfo.status === "upcoming" ? "var(--div-upcoming)" : divInfo.lastAmt > 0 ? "var(--div-known)" : "var(--text-muted)"}">
+              ${divInfo.lastAmt > 0 ? `該期約 HK$${fmtMoney(divInfo.lastAmt)}` : "—"}
+            </div>
+            <div class="muted" style="font-size:11.5px">${divInfo.annualAmt > 0 ? `全年約 HK$${fmtMoney(divInfo.annualAmt)}` : "不派息"}</div>
+          </div>
+        </td>
+        <td class="num">
           <div>PE ${s.pe ? s.pe.toFixed(1) : "—"} / PB ${s.pb ? s.pb.toFixed(2) : "—"}</div>
           <div class="muted">${s.divYieldPct > 0 ? `息率 ${s.divYieldPct.toFixed(1)}% (成本${s.yieldOnCostPct.toFixed(1)}%)` : "不派息"}</div>
         </td>
@@ -733,7 +897,7 @@ function renderHoldingsTable() {
                 <td class="num">${fmtMoney(l.shares)} 股</td>
                 <td class="num">市值 HK$${fmtMoney(l.marketValue)}</td>
                 <td class="num ${dirClass(l.pnl)}">${fmtSignedMoney(l.pnl)} (${fmtSignedPct(l.pnlPct, 1)})</td>
-                <td colspan="3" class="muted">該批成本 HK$${fmtMoney(l.cost)}</td>
+                <td colspan="4" class="muted">該批成本 HK$${fmtMoney(l.cost)}</td>
               </tr>`
               )
               .join("")
@@ -749,6 +913,7 @@ function renderAnalysisCards() {
   $("analysisCardsGrid").innerHTML = list
     .map((s) => {
       const a = s.analysis || {};
+      const divInfo = getDividendInfo(s);
       return `<article class="analysis-card" data-open-stock="${esc(s.code)}">
         <div class="ac-head">
           <div>
@@ -761,6 +926,13 @@ function renderAnalysisCards() {
               現價 HK$${s.price.toFixed(2)} ｜ 盈虧 ${fmtSignedPct(s.pnlPct, 1)}
             </div>
           </div>
+        </div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          ${renderDividendDateBadge(s)}
+          <span class="num muted" style="font-size:12px">
+            ${divInfo.lastAmt > 0 ? `該期約 <strong>HK$${fmtMoney(divInfo.lastAmt)}</strong> ｜ ` : ""}${divInfo.annualAmt > 0 ? `全年約 <strong>HK$${fmtMoney(divInfo.annualAmt)}</strong>` : "暫不派息"}
+          </span>
         </div>
 
         <div class="ac-verdict">${esc(a.headlineVerdict || "")}</div>
@@ -831,12 +1003,14 @@ function openStockDrawer(code) {
   if (!s) return;
   state.selectedStockCode = code;
   const a = s.analysis || {};
+  const divInfo = getDividendInfo(s);
 
   $("drawerTitleWrap").innerHTML = `
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
       <h2 style="margin:0;font-size:20px">${esc(s.name)}</h2>
       <span class="badge badge-neutral">${esc(s.code)}</span>
       <span class="badge ${ratingBadgeClass(a.ratingCode)}">${esc(a.rating || "—")} (${a.score || 0}分)</span>
+      ${renderDividendDateBadge(s)}
     </div>
     <div class="muted" style="margin-top:4px">${esc(s.sector)} ｜ 風險等級：${esc(a.riskLevel || "中")} ｜ 引擎：${esc(a.engine || "")}</div>
   `;
@@ -907,8 +1081,15 @@ function openStockDrawer(code) {
     <div class="analysis-block">
       <h4>2. 估值安全邊際與股息評估</h4>
       <p>${esc(a.valuation || "")}</p>
-      <div class="muted" style="margin-top:8px;font-size:12px">
-        最近除息日：${esc(s.exDivDate)} ｜ 對上一次股息：${esc(s.lastDividend)} ｜ 估算全年收息：HK$${fmtMoney(s.estAnnualIncomeHkd)}
+      <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        ${renderDividendDateBadge(s)}
+        <span class="num" style="font-size:12.5px;font-weight:700;color:${divInfo.status === "upcoming" ? "var(--div-upcoming)" : "var(--div-known)"}">
+          ${divInfo.lastAmt > 0 ? `該期約收 HK$${fmtMoney(divInfo.lastAmt)}` : "該期 HK$0"}
+        </span>
+        <span class="num muted" style="font-size:12px">｜ 全年估算約 HK$${fmtMoney(s.estAnnualIncomeHkd)}</span>
+      </div>
+      <div class="muted" style="margin-top:6px;font-size:12px">
+        ${divInfo.divPeriod ? `期別：${esc(divInfo.divPeriod)} ｜ ` : ""}除淨日：${esc(s.exDivDate)} ｜ 派息日：${esc(s.payDate || "N/A")} ｜ 每股股息：${esc(s.lastDividend)}
       </div>
     </div>
 

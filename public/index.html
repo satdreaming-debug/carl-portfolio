@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="Carl 投資組合" />
   <meta name="theme-color" content="#0f172a" />
   <title>Carl 港股投資組合智能分析系統｜每日新聞與深度評估</title>
-  <link rel="stylesheet" href="styles.css?v=20261216" />
+  <link rel="stylesheet" href="styles.css?v=20261228" />
 </head>
 <body data-theme="light" data-color-scheme="hk">
   <div class="app-shell">
@@ -99,6 +99,19 @@
           </div>
         </div>
 
+        <!-- Known Dividend Schedule & Payout Card -->
+        <div class="card div-schedule-card">
+          <div class="card-header">
+            <div>
+              <div class="eyebrow" style="color:var(--div-known)">DIVIDEND CALENDAR &amp; ESTIMATED PAYOUT</div>
+              <h3 class="card-title">已知派息日一覽與每隻大約股息金額</h3>
+              <p class="card-sub" id="divScheduleSub">以特別顏色標示即將派息（橙金）及已知派息日（紫藍），並估算該期及全年大約收息（港元）</p>
+            </div>
+            <div id="divScheduleSummaryBadges" class="div-summary-badges"></div>
+          </div>
+          <div id="divScheduleGrid" class="div-schedule-grid"></div>
+        </div>
+
         <!-- Today's Movers & Rating Overview -->
         <div class="two-col-grid">
           <div class="card">
@@ -146,6 +159,8 @@
               <option value="pnl">排序：帳面盈利由高至低</option>
               <option value="pnlPct">排序：盈利%由高至低</option>
               <option value="changePct">排序：今日升跌幅</option>
+              <option value="payDate">排序：派息日（即將／最新）</option>
+              <option value="estAnnualIncomeHkd">排序：估算全年股息</option>
               <option value="score">排序：AI綜合評分</option>
               <option value="divYieldPct">排序：現價股息率</option>
             </select>
@@ -164,6 +179,7 @@
                   <th class="num">持股 / 均價</th>
                   <th class="num">市值 / 佔比</th>
                   <th class="num">帳面盈虧</th>
+                  <th class="num">派息日 / 約收股息</th>
                   <th class="num">PE / PB / 股息率</th>
                   <th>每日評級與評分</th>
                   <th class="num">分析</th>
@@ -359,6 +375,6 @@
     </form>
   </div>
 
-  <script src="app.js?v=20261216" type="module"></script>
+  <script src="app.js?v=20261228" type="module"></script>
 </body>
 </html>

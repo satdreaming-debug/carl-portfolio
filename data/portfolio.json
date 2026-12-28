@@ -1,7 +1,7 @@
 {
   "portfolioName": "Carl",
   "currency": "HKD",
-  "lastManualUpdate": "2026-12-10 16:08",
+  "lastManualUpdate": "2026-12-28 15:38",
   "stocks": [
     {
       "code": "00005.HK",
@@ -20,7 +20,10 @@
         "pe": 13.57,
         "pb": 1.59,
         "exDivDate": "2026/11/05",
-        "lastDividend": "美元 0.1000 (可選擇英鎊或港元)",
+        "payDate": "2026/12/17",
+        "divPeriod": "2026第三次中期息",
+        "lastDividend": "美元 0.1000（約港元 0.7832，可選英鎊或港元）",
+        "lastDivHkd": 0.7832,
         "estAnnualDivHkd": 5.15
       }
     },
@@ -43,7 +46,10 @@
         "pe": 6.94,
         "pb": 0.61,
         "exDivDate": "2026/12/02",
-        "lastDividend": "人民幣 0.1190",
+        "payDate": "2027/01/22",
+        "divPeriod": "2026中期息",
+        "lastDividend": "人民幣 0.1190（約港元 0.1395）",
+        "lastDivHkd": 0.139458,
         "estAnnualDivHkd": 0.265
       }
     },
@@ -65,7 +71,10 @@
         "pe": 6.74,
         "pb": 0.62,
         "exDivDate": "2026/10/09",
-        "lastDividend": "人民幣 0.1511 (約相等於 0.177332 港元, 可選擇以人民幣或港幣收取股息)",
+        "payDate": "2026/11/25",
+        "divPeriod": "2026中期息",
+        "lastDividend": "人民幣 0.1511（約相等於 0.177332 港元）",
+        "lastDivHkd": 0.177332,
         "estAnnualDivHkd": 0.345
       }
     },
@@ -86,7 +95,10 @@
         "pe": 19.16,
         "pb": 1.86,
         "exDivDate": "2026/12/02",
+        "payDate": "2026/12/15",
+        "divPeriod": "2026第三次中期息",
         "lastDividend": "港元 0.6300",
+        "lastDivHkd": 0.63,
         "estAnnualDivHkd": 3.15
       }
     },
@@ -107,7 +119,10 @@
         "pe": 6.78,
         "pb": 0.67,
         "exDivDate": "2026/12/03",
-        "lastDividend": "人民幣 0.2010",
+        "payDate": "2027/01/26",
+        "divPeriod": "2026中期息",
+        "lastDividend": "人民幣 0.2010（約港元 0.2358）",
+        "lastDivHkd": 0.235758,
         "estAnnualDivHkd": 0.445
       }
     },
@@ -128,7 +143,10 @@
         "pe": 23.46,
         "pb": 2.25,
         "exDivDate": "2026/08/31",
+        "payDate": "2026/09/11",
+        "divPeriod": "2026中期息",
         "lastDividend": "港元 0.1200",
+        "lastDivHkd": 0.12,
         "estAnnualDivHkd": 0.35
       }
     },
@@ -149,7 +167,10 @@
         "pe": 13.44,
         "pb": 2.13,
         "exDivDate": "N/A",
+        "payDate": "N/A",
+        "divPeriod": "不派息",
         "lastDividend": "N/A",
+        "lastDivHkd": 0,
         "estAnnualDivHkd": 0
       }
     },
@@ -170,7 +191,10 @@
         "pe": 14.87,
         "pb": 0.58,
         "exDivDate": "2026/09/21",
-        "lastDividend": "人民幣 0.1050 (約相等於 0.1223 港元)",
+        "payDate": "2026/10/14",
+        "divPeriod": "2026中期息",
+        "lastDividend": "人民幣 0.1050（約相等於 0.1223 港元）",
+        "lastDivHkd": 0.1223,
         "estAnnualDivHkd": 0.30
       }
     },
@@ -191,7 +215,10 @@
         "pe": 10.67,
         "pb": 0.77,
         "exDivDate": "2026/09/02",
-        "lastDividend": "人民幣 0.1606 (約相等於 0.185633 港元)",
+        "payDate": "2026/10/13",
+        "divPeriod": "2026中期息",
+        "lastDividend": "人民幣 0.1606（約相等於 0.185633 港元）",
+        "lastDivHkd": 0.185633,
         "estAnnualDivHkd": 0.285
       }
     },
@@ -212,7 +239,10 @@
         "pe": 9.75,
         "pb": 0.95,
         "exDivDate": "2026/09/10",
-        "lastDividend": "人民幣 0.2600 (約相等於 0.30047 港元)",
+        "payDate": "2026/10/26",
+        "divPeriod": "2026中期息",
+        "lastDividend": "人民幣 0.2600（約相等於 0.30047 港元）",
+        "lastDivHkd": 0.30047,
         "estAnnualDivHkd": 0.54
       }
     },
@@ -233,7 +263,10 @@
         "pe": 13.18,
         "pb": 1.36,
         "exDivDate": "2026/06/10",
-        "lastDividend": "美元 0.1313",
+        "payDate": "2026/07/06",
+        "divPeriod": "2026末期息",
+        "lastDividend": "美元 0.1313（約港元 1.024）",
+        "lastDivHkd": 1.024,
         "estAnnualDivHkd": 1.02
       }
     },
@@ -254,7 +287,10 @@
         "pe": 18.86,
         "pb": 1.71,
         "exDivDate": "N/A",
+        "payDate": "N/A",
+        "divPeriod": "不派息",
         "lastDividend": "N/A",
+        "lastDivHkd": 0,
         "estAnnualDivHkd": 0
       }
     },
@@ -275,7 +311,10 @@
         "pe": 6.39,
         "pb": 1.00,
         "exDivDate": "2026/05/06",
-        "lastDividend": "人民幣 0.8000 (約相等於 0.913 港元)",
+        "payDate": "2026/06/05",
+        "divPeriod": "2025末期息",
+        "lastDividend": "人民幣 0.8000（約相等於 0.913 港元）",
+        "lastDivHkd": 0.913,
         "estAnnualDivHkd": 0.913
       }
     }
